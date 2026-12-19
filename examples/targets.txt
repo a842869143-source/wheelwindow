@@ -1,0 +1,9 @@
+# Example support contract for WheelWindow's pure Python wheel.
+# A minor version represents patch zero. The t suffix means free-threaded CPython.
+3.10@manylinux_2_17_x86_64
+3.11@macosx_11_0_arm64
+3.12@win_amd64
+3.13@manylinux_2_28_aarch64
+3.14t@musllinux_1_2_x86_64
+3.15@win_arm64
+3.15t@macosx_14_0_arm64

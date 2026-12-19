@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; img-src data:; connect-src __NETWORK__; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare Python wheel coverage before and after a release. Replay the upload order and see exactly when each Python and platform combination got a wheel.">
+<title>WheelWindow — Python wheel release inspector</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="gap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M3 18V6h7l2 3h8v3M3 19l3-7h16l-3 7z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6L9 15m0-9H5v13h13v-4"/></symbol>
+</svg>
+<header><div class="wrap head">
+  <a class="brand" href="https://github.com/a842869143-source/wheelwindow" target="_blank" rel="noreferrer">
+    <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#182e45" stroke-width="8" stroke-dasharray="75 34" transform="rotate(-18 22 22)"/><path d="M22 2v12M9.5 6.5l7.7 9.5M3.4 15l11.4 4.3" stroke="#008979" stroke-width="4"/><circle cx="22" cy="22" r="5" fill="#008979"/></svg>
+    <span>WheelWindow</span>
+    <small data-t="Python release inspector|Python 发版检查"></small>
+  </a>
+  <nav aria-label="Tools">
+    <button id="guide" class="quiet" data-t="Use the CLI|命令行用法"></button>
+    <button id="lang" class="quiet"></button>
+    <button id="openBtn" data-title="Open a local WheelWindow report|打开本地 WheelWindow 报告"><svg><use href="#open"/></svg><span data-t="Open JSON|打开报告"></span></button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button class="primary" id="liveBtn" hidden><svg><use href="#search"/></svg><span data-t="Check PyPI|查询 PyPI"></span></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <noscript>This file needs JavaScript for the interactive viewer. The CLI can also write JSON and Markdown.</noscript>
+  <div id="examples" aria-label="Examples" hidden></div>
+  <select id="casePicker" hidden></select>
+  <div id="notice" role="alert" hidden></div>
+  <div class="intro">
+    <div>
+      <div class="identity"><h1 id="title"></h1><span id="origin"></span></div>
+      <p id="deck"></p>
+    </div>
+    <div id="tools">
+      <a id="originLink" target="_blank" rel="noreferrer" hidden><span data-t="Source files|来源文件"></span><svg><use href="#ext"/></svg></a>
+      <button id="export"><svg><use href="#down"/></svg><span data-t="Save JSON|保存 JSON"></span></button>
+    </div>
+  </div>
+  <div id="filters" hidden>
+    <input id="targetSearch" type="search" autocomplete="off">
+    <select id="group"></select><span id="filtered"></span>
+  </div>
+  <div class="workspace">
+    <section class="board" aria-labelledby="boardTitle">
+      <div class="topline"><div><h2 id="boardTitle"></h2><span id="position"></span></div>
+        <div class="seek" id="seek">
+          <button id="prev" data-title="Previous upload|上一个文件"><svg><use href="#next"/></svg></button>
+          <button id="nextBtn" data-title="Next upload|下一个文件"><svg><use href="#next"/></svg></button>
+          <button id="reset" data-t="At check|检查时刻"></button>
+          <button id="end" data-t="Last file|最后文件"></button>
+        </div>
+      </div>
+      <div id="progress" class="progress"></div>
+      <div class="ruler lane" id="ruler">
+        <div id="elapsed"></div>
+        <div class="rangeBox"><input id="scrub" type="range" min="0" max="1" value="0" step="1"></div>
+        <span id="total"></span>
+      </div>
+      <div class="listhead lane" id="listhead">
+        <span data-t="Python · Platform|Python 与平台"></span>
+        <span id="axis"></span><span id="lastLabel"></span>
+      </div>
+      <div id="lanes"></div>
+      <div id="pages" hidden>
+        <button id="back" data-t="Previous|上一页"></button><span id="pageCount"></span>
+        <button id="more" data-t="Next|下一页"></button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="detail" id="detail" aria-labelledby="focusTitle">
+      <div id="evidence"></div>
+      <button id="copyEvidence"><svg><use href="#copy"/></svg><span data-t="Copy issue note|复制给维护者"></span></button>
+    </section>
+  </div>
+  <div id="decision"></div>
+  <details id="files"><summary id="filesTitle"></summary>
+    <div id="artifacts"></div>
+  </details>
+  <details><summary data-t="Method and scope|检查方法和适用范围"></summary>
+    <div id="method"></div>
+  </details>
+  <footer><span id="versions"></span><a href="https://github.com/a842869143-source/wheelwindow" target="_blank" rel="noreferrer">GitHub <svg><use href="#ext"/></svg></a></footer>
+</main>
+<dialog id="how">
+  <div class="dialogTitle"><h2 data-t="Check your release|检查自己的发行版"></h2>
+    <button data-close data-title="Close|关闭"><svg><use href="#close"/></svg></button></div>
+  <div id="instructions"></div>
+</dialog>
+<dialog id="lookup">
+  <div class="dialogTitle"><h2 data-t="Check a PyPI release|查看 PyPI 发行版"></h2>
+    <button data-close data-title="Close|关闭"><svg><use href="#close"/></svg></button></div>
+  <form id="query" autocomplete="off">
+    <label><span data-t="Public package|公开包名"></span><input id="project" required maxlength="100" spellcheck="false" value="pandas"></label>
+    <div class="two">
+      <label><span data-t="Exact version|准确版本"></span><input id="version" required maxlength="80" spellcheck="false" value="2.2.3"></label>
+      <label><span data-t="Compare with (optional)|对比版本（可选）"></span><input id="compare" maxlength="80" spellcheck="false"></label>
+    </div>
+    <label><span data-t="CPython version|CPython 版本"></span><select id="python"></select></label>
+    <p id="disclosure"></p>
+    <p id="liveError" role="alert" hidden></p>
+    <button id="submit" class="primary" type="submit" data-t="Fetch public metadata|获取公开元数据"></button>
+  </form>
+</dialog>
+<dialog id="fallback">
+  <div class="dialogTitle"><h2 data-t="Select and copy|选中后复制"></h2><button data-close data-title="Close|关闭"><svg><use href="#close"/></svg></button></div>
+  <textarea readonly id="clipboard"></textarea>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script type="application/json" id="payload">/*REPORTS*/</script>
+<script>/*JS*/</script>
+</body>
+</html>

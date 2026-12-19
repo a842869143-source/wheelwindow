@@ -1,0 +1,17 @@
+name: Workflow feedback
+description: Tell us about an issue in your release process or a missing capability.
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What were you trying to check?
+      description: Public examples or a small synthetic case help us reproduce the decision.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would change your release decision?
+      description: Please omit internal repository names, logs and access tokens.
+    validations:
+      required: true

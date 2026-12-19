@@ -1,0 +1,218 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "rapidfuzz",
+  "version": "3.14.4",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-macosx_10_9_x86_64.whl",
+      "sha256": "6b4c3adb7cecef32f6048387b8e1e817a14b3d59c98e400be563994c9ff71f9f",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:00.246805Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-macosx_11_0_arm64.whl",
+      "sha256": "175129b3ae19a24484e81f4ed67423d55e98d02eefcff8a23f5aa55d6cd56213",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:02.436470Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "12ae16ce1e1767e7b9316906b05258489b1d6507cb2ff041ba713d82f4cc6352",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:04.688839Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0ad99ca64fc8d556edf786a626298a944ef7128f55bf3c72bb5b33be8c9a0d46",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:06.935721Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-manylinux_2_39_riscv64.whl",
+      "sha256": "635d336eb1a7069ce82d8f0b98641e376355e3771a93a317e8d7a4c9cc52c7e8",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:08.895175Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-musllinux_1_2_aarch64.whl",
+      "sha256": "31387ad07fcfa96f5a1138d59b9ddc5e22add7a48607068dde1c5f3e5fbb4321",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:10.922556Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-musllinux_1_2_riscv64.whl",
+      "sha256": "2e7c56c2e88affe8a9a908f9fecfc1d94ddd5e76c6191bbad36e79775289a816",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:13.081882Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-musllinux_1_2_x86_64.whl",
+      "sha256": "9f5debdd7137f0d1f1ba5301618e962eaad59085ed225b91c68ed243fc5d14fc",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:15.885910Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-win32.whl",
+      "sha256": "c313b3943508b0b38475c8b1cfa7c4b15b89017fe61836fc4fda65d1962cd746",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:18.256070Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-win_amd64.whl",
+      "sha256": "4c8380441ab7c4310f92bcb5dc52c6d1c9e61e5b63b69200647e68fa5b861f7a",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:20.316071Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp310-cp310-win_arm64.whl",
+      "sha256": "cac83d50e3abe14f7ed134c98b0f72a7116e41d1ac080556baef814509935565",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:22.483740Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-macosx_10_9_x86_64.whl",
+      "sha256": "ce41a3a8ff4c672007e65c68f0e70662fac69469e57dfb5241e886ba3b536430",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:24.593875Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-macosx_11_0_arm64.whl",
+      "sha256": "3ea968514d4377f85fd65719d14d1a694cf4336f69bde4bd917b4a02b7433e6d",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:26.591699Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "6888bfae9d6efe3846cbb37a56c5883b3f738bb2de81060a9e7f17a145f91b26",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:28.561175Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9766370de1cef0fe2867abbf3669500f19c664b9d682385d3e905b8fc3b9feb0",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:30.630859Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-manylinux_2_39_riscv64.whl",
+      "sha256": "4ccd1f37abefdd1e3d45ea6d65ff57192f76b2fd7ca1c6976314bbb65c85c7f3",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:32.337627Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-musllinux_1_2_aarch64.whl",
+      "sha256": "0c1cf90fbea5d6e992d2d3d4ff66212e7eb703ba7e4f1300f0a06717b91a21b3",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:34.312148Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-musllinux_1_2_riscv64.whl",
+      "sha256": "fe1011ccba99a83adfe47c089d1c4ce002a3368eb4cb03959e95a57ece6f59e0",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:36.631226Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-musllinux_1_2_x86_64.whl",
+      "sha256": "f5b3c1c7ac2a4bd5b38c1b5e4c6fb594df55085d3d478c00e68ab7e397537517",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:39.086787Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-win32.whl",
+      "sha256": "e8e50e7ffe682e4b343ec0927e8fd305d03ba9edf68f6f458f753855e0eb8f5d",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:41.243580Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-win_amd64.whl",
+      "sha256": "2f525b81cd6d5132ec713f4369b8f05ba9bf42a54d1d0c349461f18f59242b42",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:43.154219Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp311-cp311-win_arm64.whl",
+      "sha256": "89ea914e81d0c1863c99fe9dfbee6010eecfc61cefa4f88e2af6ce976b171f9c",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:44.901229Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-macosx_10_13_x86_64.whl",
+      "sha256": "efdc67c5b2eb58e4e74ec1069b67c3df681e4ab07c1436f0a78f915a5ce97444",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:47.200089Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-macosx_11_0_arm64.whl",
+      "sha256": "d66ac238f8b30c9e71456533c993b88487fcba9366b1e95f5f836c93efb0ba38",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:48.977297Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "fe0b2895971834d5f59d2efd193810534834a131a5482333f9112c0cec2bd7af",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:50.701148Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "893c172f170ab401f52082505d240f166c338b3b16f962acd12b31e2462a3008",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:53.152551Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-manylinux_2_39_riscv64.whl",
+      "sha256": "5fb9d58e8cfce5c5f9021da76924f2d5e86a21cb25bc4d694aa336b617a063e5",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:55.066742Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-musllinux_1_2_aarch64.whl",
+      "sha256": "ca4449bc19e73a32279820ac0412dd1da66c2d6a5ae83f8abbf40ef77d793f03",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:57.019544Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-musllinux_1_2_riscv64.whl",
+      "sha256": "e1487b9ac54cdf835625d6347786b7b5df4e8f99102c8f5b2d221ab8229d1b50",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:00:58.935297Z",
+      "yanked": true
+    },
+    {
+      "filename": "rapidfuzz-3.14.4-cp312-cp312-musllinux_1_2_x86_64.whl",
+      "sha256": "38798a4cead67dd04917c5d63e3108f4bb8a1ca0ba022deef383d808908dec9e",
+      "requires_python": ">=3.10",
+      "uploaded": "2026-04-07T00:01:01.077563Z",
+      "yanked": true
+    }
+  ]
+}

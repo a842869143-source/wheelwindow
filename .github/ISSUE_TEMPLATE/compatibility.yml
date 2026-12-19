@@ -1,0 +1,34 @@
+name: Wheel compatibility discrepancy
+description: Report a missed match, incorrect match or unexpected release decision.
+title: "[compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use only public data or a minimal synthetic example. Avoid credentials, private package names and unredacted logs. 中文反馈也可以。
+  - type: input
+    id: source
+    attributes:
+      label: Public project and exact version or synthetic filename
+      placeholder: pandas 2.2.3
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Python version, thread mode and platform
+      placeholder: 3.12@manylinux_2_28_aarch64
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the sanitized issue note, any relevant UTC cutoff and installer version.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WheelWindow version and interface
+      placeholder: 0.1.0 CLI, GitHub Action or browser preview

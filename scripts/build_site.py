@@ -1,0 +1,64 @@
+"""Build the GitHub Pages viewer and the offline exhibit from the same reports."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import packaging
+
+import wheelwindow
+from wheelwindow.examples import CASES, demo
+from wheelwindow.render import html
+from wheelwindow.targets import PLATFORMS, PYTHONS, higher_platforms, parse_target, platforms
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def catalog() -> dict:
+    models = {}
+    for py in PYTHONS:
+        sample = parse_target(py + "@win_amd64")
+        models[py] = {
+            key: [f"{t.interpreter}-{t.abi}" for t in sample.ordered if t.platform == platform]
+            for key, platform in (("specific", "win_amd64"), ("universal", "any"))
+        }
+        for os in PLATFORMS:
+            actual = [str(t) for t in parse_target(f"{py}@{os}").ordered]
+            compact = [f"{pair}-{p}" for pair in models[py]["specific"] for p in platforms(os)]
+            compact.extend(f"{pair}-any" for pair in models[py]["universal"])
+            if compact != actual:
+                raise ValueError(f"Cannot compact tags for {py}@{os}")
+    return {
+        "engine": {"wheelwindow": wheelwindow.__version__, "packaging": packaging.__version__},
+        "pythons": models,
+        "platforms": {os: platforms(os) for os in PLATFORMS},
+        "higher": {os: higher_platforms(os) for os in PLATFORMS},
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", type=Path, help="Also save the self-contained offline exhibit")
+    parser.add_argument("--check", action="store_true", help="Check for a stale site")
+    args = parser.parse_args()
+    data = json.dumps(catalog(), separators=(",", ":"))
+    core = (ROOT / "scripts/preview.js").read_text("utf8")
+    ui = (ROOT / "scripts/web_query.js").read_text("utf8").replace("/*CATALOG*/", data)
+    reports = [demo(case) for case in CASES]
+    page = html(reports, live_script=core + "\n" + ui)
+    path = ROOT / "docs/index.html"
+    if args.check:
+        if path.read_text("utf8") != page:
+            raise SystemExit("Stale website. Run python scripts/build_site.py with packaging 26.4.")
+    else:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(page, encoding="utf8", newline="\n")
+    if args.offline:
+        args.offline.write_text(html(reports), encoding="utf8", newline="\n")
+    print(f"{len(reports)} replays, {len(PYTHONS) * len(PLATFORMS)} preview targets")
+
+
+if __name__ == "__main__":
+    main()

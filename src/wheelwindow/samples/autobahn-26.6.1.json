@@ -1,0 +1,155 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "autobahn",
+  "version": "26.6.1",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "autobahn-26.6.1-cp311-cp311-macosx_15_0_arm64.whl",
+      "sha256": "64f43cd3cbe1f19555baa250d7d4704b6f49f7231404de6b684d3f4e18b03893",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:20.276252Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "5415a06a1e9a19a54270319753e147b9b65e91825b4e599d0af61938204c3beb",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:22.122766Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "d30597c75b9f0ff95ce1cb5feff249486b9ea5aebb420467547c0d845c640f0e",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:23.508238Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp311-cp311-win_amd64.whl",
+      "sha256": "216efa3149658c11a6918f1106dd79a207b06aa37f9db3d29a8eea885375f7f3",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:24.950567Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp312-cp312-macosx_15_0_arm64.whl",
+      "sha256": "2bcaa243dae5b7883bec16903b7bb321e7078e075e7a08e48a52a735e2ecc155",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:26.730392Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "7870e43f7353afd8cf5b25c02edc433d78efa52064e00f3c9bd93dc7d4e82cb7",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:29.186036Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8a4d92e90884f93fb21099619786e96bc7bb670d034b2cacb3f35c2968449e52",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:30.691853Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp312-cp312-win_amd64.whl",
+      "sha256": "6d1054b59a9561fd997fdd594bfc8fb8bf60adb181c8879714a3e014f3303141",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:32.016566Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp313-cp313-macosx_15_0_arm64.whl",
+      "sha256": "467574d63b454fab218bf337fda37dc56c8830bd26e5ef784c212c298bdbbfb3",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:33.412756Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "ba63825ef2a00dce1dee3aeb399d843d897712385bfd824ea9b06eb9424e9752",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:35.520534Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "7b9cd56eb84cab0c9d7c8242cb8877704a3db5de7bcff61b513b6527fa69d6ca",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:37.003521Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp313-cp313-win_amd64.whl",
+      "sha256": "8fd8f01db6076c158a322abaaf77f0fd52cdf8bb3404285331b94695b143a571",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:38.295343Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp314-cp314-macosx_15_0_arm64.whl",
+      "sha256": "ee8e9321793c0d91677bb9657fc9b7e877955326686444a42c00b3c1be96e02e",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:39.728917Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "90bf685f62dfda2c0ffa1115a80a63fa49dce866d4df00e72139605d1a30d545",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:41.144541Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp314-cp314-win_amd64.whl",
+      "sha256": "75a6591ef97c2184ff4502d4582897455b87523fbc922875b97d556e6bc0524d",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:42.448283Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "22a8c75abf9a73581b1884e58d8251486ab5d87240d04222b6fe5ab98a7d64f5",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:43.698870Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-pp311-pypy311_pp73-macosx_15_0_arm64.whl",
+      "sha256": "40bceb89e876486b5da9457179e59a5a7f05fa05fa26ea5aa200a998f591c77c",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:44.988666Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-pp311-pypy311_pp73-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "d545aaff9e2d0e93e27e9ad9c9f28a84a379321628847398605c82f42ce2fd58",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:46.212840Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-pp311-pypy311_pp73-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "91c0d2fbe742d00180bc428cec4b93cb03768eb514e8be9fe9fd11b4f1bcd69b",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:47.793363Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1-pp311-pypy311_pp73-win_amd64.whl",
+      "sha256": "04904f25c02672fa1b3643fb3637277a1bbffeecde29d9a8d73be53b469f1ad0",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:49.165791Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-26.6.1.tar.gz",
+      "sha256": "66b27e066a8ea265541eb07fd964e3116e2b8f51d797eea8a46b55c07fd81a07",
+      "requires_python": ">=3.11",
+      "uploaded": "2026-06-18T07:50:50.867713Z",
+      "yanked": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+name: WheelWindow release check
+description: Compare Python wheel coverage and reconcile published files against a staged build.
+author: WheelWindow contributors
+branding:
+  color: blue
+  icon: package
+inputs:
+  source:
+    description: 'A distribution directory, snapshot path, or pypi:project==version.'
+    required: true
+  base:
+    description: 'Previous version as a snapshot, distribution directory or pypi:project==version.'
+  built:
+    description: 'Expected dist directory or build snapshot for the same version.'
+  targets:
+    description: 'One target per line, e.g. 3.13@manylinux_2_28_aarch64.'
+  targets-file:
+    description: 'Path to a plain text targets file.'
+  policy:
+    description: 'Choose require, preserve or any. Defaults follow the CLI.'
+  require-sdist:
+    description: 'Require a source distribution.'
+    default: 'false'
+  after:
+    description: 'Check the published inventory as of N seconds after the first file.'
+  offline:
+    description: 'Use preinstalled packaging 26.4 and reject network sources.'
+    default: 'false'
+outputs:
+  receipt:
+    description: Snapshot JSON path
+    value: ${{ steps.check.outputs.receipt }}
+  report:
+    description: Full JSON report path
+    value: ${{ steps.check.outputs.report }}
+  html:
+    description: Standalone HTML path
+    value: ${{ steps.check.outputs.html }}
+  passed:
+    description: True if the release check passed
+    value: ${{ steps.check.outputs.passed }}
+  lost:
+    description: Number of previously covered targets that lost their wheel
+    value: ${{ steps.check.outputs.lost }}
+runs:
+  using: composite
+  steps:
+    - name: Compare release inventories
+      id: check
+      shell: bash
+      env:
+        WW_SOURCE: ${{ inputs.source }}
+        WW_BASE: ${{ inputs.base }}
+        WW_BUILT: ${{ inputs.built }}
+        WW_TARGETS: ${{ inputs.targets }}
+        WW_LIST: ${{ inputs.targets-file }}
+        WW_POLICY: ${{ inputs.policy }}
+        WW_REQUIRE_SDIST: ${{ inputs.require-sdist }}
+        WW_AFTER: ${{ inputs.after }}
+        WW_OFFLINE: ${{ inputs.offline }}
+      run: python -I "$GITHUB_ACTION_PATH/scripts/action.py"

@@ -1,0 +1,127 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "autobahn",
+  "version": "25.12.2",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "autobahn-25.12.2-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "16df879672c60f1f3fe452138c80f0fd221b3cb2ee5a14390c80f33b994104c1",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:12:58.167216Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "6ffe28048ef96eb0f925f24c2569bd72332e120f4cb31cd6c40dd66718a5f85e",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:00.089734Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp311-cp311-win_amd64.whl",
+      "sha256": "3ec6a3719a00fd57b044e4694f3d6e9335892f4ef21f045f090495da7385d240",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:01.504910Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "220748f21e91bd4a538d2d3de640cc17ee30b79f1c04a6c3dcdef321d531ee1c",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:02.865768Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp312-cp312-win_amd64.whl",
+      "sha256": "ba1867aafdbe585d3d4a5abd35238a78ab54ab3de5bd12a21bca20379c9f512b",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:03.950002Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp313-cp313-macosx_15_0_arm64.whl",
+      "sha256": "bc17f6cab9438156d2701c293c76fd02a144f9be0a992c065dfee1935ce4845b",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:05.007644Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "b5297a782fc7d0a26842438ef1342549ceee29496cda52672ac44635c79eeb94",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:06.052939Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c0c3f1d5dafda52f8dc962ab583b6f3473b7b7186cab082d05372ed43a8261a5",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:07.527056Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp313-cp313-win_amd64.whl",
+      "sha256": "e9e2a962f2de0bc4c53b452916458417a15f5137c956245ac6d0a783a83fa1f7",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:08.890041Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp314-cp314-macosx_15_0_arm64.whl",
+      "sha256": "c840ee136bfaf6560467160129b0b25a0e33c9a51e2b251e98c5474f27583915",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:10.183733Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9abda5cf817c0f8a19a55a67a031adf2fc70ed351719b5bd9e6fa0f5f4bc8f89",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:11.367805Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-cp314-cp314-win_amd64.whl",
+      "sha256": "18b12e8af7fc115487715afa10b3f5b5a4b5989bebbe05b71722cf9fce7b1bfb",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:12.461279Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-pp311-pypy311_pp73-macosx_15_0_arm64.whl",
+      "sha256": "0c226329ddec154c6f3b491ea3e4713035f0326c96ebfd6b305bf90f27a2fba1",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:13.581485Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-pp311-pypy311_pp73-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "5f079393a7626eb448c8accf21151f5f206d02f8e9cee4313d62a5ca30a3aaed",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:14.945272Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-pp311-pypy311_pp73-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "9b3a6c7d54a9f0434a435d88b86555510e5d0a84aa87042e292f29f707cab237",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:15.881219Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2-pp311-pypy311_pp73-win_amd64.whl",
+      "sha256": "0ad4c10c897ad67d31be2ef8547ed2922875d90ddb95553787cc46c271f822de",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:17.422523Z",
+      "yanked": false
+    },
+    {
+      "filename": "autobahn-25.12.2.tar.gz",
+      "sha256": "754c06a54753aeb7e8d10c5cbf03249ad9e2a1a32bca8be02865c6f00628a98c",
+      "requires_python": ">=3.11",
+      "uploaded": "2025-12-15T11:13:19.086624Z",
+      "yanked": false
+    }
+  ]
+}
