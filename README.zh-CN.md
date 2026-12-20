@@ -1,6 +1,8 @@
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh">
     <picture>
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark-small.webp">
+      <source media="(max-width: 640px)" srcset="docs/images/cover-zh-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark.webp">
       <img src="docs/images/cover-zh-light.webp" width="100%" alt="WheelWindow · 发布前，找出缺失的 Python wheel">
     </picture>
@@ -23,6 +25,8 @@
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin">
     <picture>
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/matrix-zh-dark-small.webp">
+      <source media="(max-width: 640px)" srcset="docs/images/matrix-zh-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-zh-dark.webp">
       <img src="docs/images/matrix-zh-light.webp" width="100%" alt="cargo-xwin 在 Python 3.12 上的六个版本。五分钟时分别匹配 3、3、8、5、5 和 8 个环境。0.22.0 另有五项约在 45 分钟时补齐。">
     </picture>

@@ -63,6 +63,29 @@ async function artwork(browser) {
     const dest = path.join(root,"docs/images",name);
     const data = await sharp(image).webp({lossless:true,effort:6}).toFile(dest);
     console.log(name,data.width,data.height,data.size);
+    // Preserve every result on narrow screens, with larger symbols instead of tiny times.
+    await p.evaluate(lang=>{
+      const table = document.querySelector("#matrix");
+      table.style.minWidth="0";
+      table.querySelectorAll("td button").forEach(b=>b.replaceChildren(b.querySelector("svg")));
+      document.querySelector(".subtitle").textContent = lang==="zh" ? "CPython 3.12   /   上传 5 分钟后" : "CPython 3.12   /   +5 min";
+      document.querySelector(".board").append(document.querySelector(".legend"));
+      const style=document.createElement("style");
+      style.textContent=[
+        ".board{width:403px;padding:13px 10px 14px;border-radius:13px}",
+        ".tools{padding:1px 3px 11px}#boardTitle{width:100%;font-size:20px;gap:6px}",
+        "#boardTitle svg{width:18px}.subtitle{font-size:13px;margin-left:auto}",
+        "th,td{padding:2px;font-size:12px}th:first-child{width:99px}",
+        "th:first-child>span{padding-right:0}thead th{font-size:12px}thead th small{font-size:11px}",
+        "thead th:first-child{font-size:12px;padding-top:14px}td button{height:26px;border-radius:5px}",
+        "td button svg{width:17px;height:17px;stroke-width:2.7}",
+        ".legend{margin-top:11px;padding:0 2px;justify-content:space-between;font-size:12px;gap:6px}"
+      ].join("\n");
+      document.head.append(style);
+    },lang);
+    const compact = await p.locator(".board").screenshot({omitBackground:true});
+    const small = await sharp(compact).webp({lossless:true,effort:6}).toFile(dest.replace(".webp","-small.webp"));
+    console.log(name,"mobile",small.width,small.height,small.size);
     await p.close();
   }
 }

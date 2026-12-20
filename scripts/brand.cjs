@@ -6,9 +6,10 @@ const sharp = require("sharp");
 const root = path.resolve(__dirname,"..");
 const font = fs.readFileSync(path.join(root,"docs/type/space-grotesk-latin.woff2")).toString("base64");
 
-function paint({dark, social, zh, art}) {
+function paint({dark, social, zh, art, mobile}) {
   const ctx = document.querySelector("canvas").getContext("2d");
-  const W = social ? 1280 : art ? 516 : 980, H = social ? 640 : art ? 404 : 284;
+  const W = mobile ? 420 : social ? 1280 : art ? 516 : 980;
+  const H = mobile ? 170 : social ? 640 : art ? 404 : 284;
   const dpr = social ? 1 : 2;
   const tau = Math.PI * 2;
   ctx.canvas.width = W*dpr;
@@ -42,8 +43,8 @@ function paint({dark, social, zh, art}) {
     }
   }
   ctx.save();
-  ctx.translate(art?W*.49:W*.764,art?H*.52:H*.521);
-  const factor = social ? 1.35 : art ? 1.12 : .877;
+  ctx.translate(art?W*.49:mobile?W*.799:W*.764,art?H*.52:H*.521);
+  const factor = mobile ? .48 : social ? 1.35 : art ? 1.12 : .877;
   ctx.scale(factor,factor);
   ctx.rotate(-.37);
   const point=(angle,r,z)=>[Math.cos(angle)*r,.69*Math.sin(angle)*r+z];
@@ -126,17 +127,22 @@ function paint({dark, social, zh, art}) {
   ctx.restore();
   ctx.restore();
   if(!art){
-    const x=social?82:48,y=social?H*.49:H*.49;
+    const x=mobile?21:social?82:48,y=mobile?(zh?77:65):H*.49;
     ctx.fillStyle=dark?"#f4f7ff":"#111939";
-    const size=social?94:73;
+    const size=mobile?37:social?94:73;
     ctx.font="700 "+size+"px Space";
     ctx.letterSpacing=-size*.059+"px";
     ctx.fillText("WheelWindow",x-3,y+6);
-    ctx.font=zh?"600 "+(social?30:22)+"px Microsoft YaHei, sans-serif":
-      "500 "+(social?30:22)+"px Space";
+    ctx.font=zh?"600 "+(mobile?14:social?30:22)+"px Microsoft YaHei, sans-serif":
+      "500 "+(mobile?16:social?30:22)+"px Space";
     ctx.letterSpacing=zh?"0.1px":"-0.64px";
     ctx.fillStyle=dark?"#c4cee8":"#33466a";
-    ctx.fillText(zh?"发布前，找出缺失的 Python wheel":"Catch missing Python wheels before release.",x,y+(social?73:52));
+    if (mobile && !zh) {
+      ctx.fillText("Catch missing Python wheels",x,y+36);
+      ctx.fillText("before release.",x,y+57);
+    } else {
+      ctx.fillText(zh?"发布前，找出缺失的 Python wheel":"Catch missing Python wheels before release.",x,y+(mobile?36:social?73:52));
+    }
   }
   return ctx.canvas.toDataURL("image/png").split(",")[1];
 }
@@ -159,6 +165,7 @@ function paint({dark, social, zh, art}) {
     };
     for(const dark of [true,false])for(const zh of [false,true]){
       await save("cover-"+(zh?"zh":"en")+"-"+(dark?"dark":"light"),{dark,zh});
+      await save("cover-"+(zh?"zh":"en")+"-"+(dark?"dark":"light")+"-small",{dark,zh,mobile:true});
     }
     await save("social",{dark:true,social:true});
     await save("wheel",{dark:true,art:true});

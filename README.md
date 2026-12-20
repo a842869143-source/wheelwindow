@@ -1,6 +1,8 @@
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en">
     <picture>
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark-small.webp">
+      <source media="(max-width: 640px)" srcset="docs/images/cover-en-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark.webp">
       <img src="docs/images/cover-en-light.webp" width="100%" alt="WheelWindow — Catch missing Python wheels before release.">
     </picture>
@@ -23,6 +25,8 @@ WheelWindow checks the Python wheels in `dist/`, shows when each platform got a 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
     <picture>
+      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/matrix-en-dark-small.webp">
+      <source media="(max-width: 640px)" srcset="docs/images/matrix-en-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-en-dark.webp">
       <img src="docs/images/matrix-en-light.webp" width="100%" alt="cargo-xwin on CPython 3.12, five minutes in. The six versions cover 3, 3, 8, 5, 5 and 8 of 8 targets. In 0.22.0 five more targets match after about 45 minutes.">
     </picture>
