@@ -10,12 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1"><strong>试试自己的包</strong></a> &nbsp;·&nbsp;
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh"><strong>浏览 14 个项目</strong></a> &nbsp;·&nbsp;
-  <a href="#quickstart"><strong>快速开始</strong></a> &nbsp;·&nbsp;
-  <a href="docs/action.md"><strong>GitHub Actions</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a> &nbsp;·&nbsp;
-  <a href="README.md"><strong>English</strong></a>
+  <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1"><strong>查询&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh"><strong>14&nbsp;个项目</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>快速开始</strong></a> &emsp;
+  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a>&nbsp;·&nbsp;<a href="README.md"><strong>English</strong></a>
 </p>
 
 用户升级 Python 包后，原本可以直接安装的环境突然要本地编译。WheelWindow 帮你核对构建目录和 PyPI 文件，查清哪些环境缺少预构建包、哪些文件晚到了，以及上传前后文件内容是否一致。

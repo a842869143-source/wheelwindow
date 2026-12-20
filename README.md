@@ -10,12 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1"><strong>Check PyPI</strong></a> &nbsp;·&nbsp;
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en"><strong>Explore 14 projects</strong></a> &nbsp;·&nbsp;
-  <a href="#quickstart"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
-  <a href="docs/action.md"><strong>GitHub Actions</strong></a> &nbsp;·&nbsp;
-  <a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a> &nbsp;·&nbsp;
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1"><strong>Check&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en"><strong>14&nbsp;demos</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>Quickstart</strong></a> &emsp;
+  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a>&nbsp;·&nbsp;<a href="README.zh-CN.md"><strong>中文</strong></a>
 </p>
 
 WheelWindow checks the Python wheels in `dist/`, shows when each platform got a match on PyPI, and compares the published files with your build. It runs as a CLI, a GitHub Action or a [browser replay](https://a842869143-source.github.io/wheelwindow/?lang=en#delay).
