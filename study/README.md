@@ -33,6 +33,8 @@ Six pairs gained a loss finding. No pair with a previous loss became clear. The 
 
 The [interactive cases](projects.json) use smaller, fixed [target lists](../examples/targets) and 67 selected releases. Their 511 cells answer focused questions. This differs from automatic discovery, which can select different targets for each pair. For example, checking an unchanged but incomplete immediate predecessor can miss a repeated gap. [See the three pilot examples](../docs/pilots.md).
 
+**From build to upload** · [How 45 SedonaDB wheel filenames in GitHub Actions compare with 35 on PyPI](sedonadb.md). This follow-up uses the release commit's build archives alongside the PyPI snapshot. Its file counts are separate from the target comparisons above.
+
 ## Reproduce offline
 
 Check out the [v0.2.0 source](https://github.com/a842869143-source/wheelwindow/tree/v0.2.0). Place `WheelWindow-study.zip` at the repository root and check its digest against the published [SHA256SUMS.txt](https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/SHA256SUMS.txt). Use separate clean environments with packaging 26.4 and either the [0.1.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.1.0) or the [0.2.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0). Run the following from the source root in **each** environment.

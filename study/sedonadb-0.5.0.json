@@ -1,0 +1,133 @@
+{
+  "project": "sedonadb",
+  "version": "0.5.0",
+  "checked_utc": "2026-12-20",
+  "repository": "https://github.com/apache/sedona-db",
+  "tag": "apache-sedona-db-0.5.0",
+  "commit": "751453f04cd6e09842adf3073b2b3dac7d1777bc",
+  "run": "https://github.com/apache/sedona-db/actions/runs/36963643983",
+  "run_result": "failure",
+  "artifact_index": "https://api.github.com/repos/apache/sedona-db/actions/runs/36963643983/artifacts",
+  "artifacts_expire_utc": "2026-12-31T04:14:03Z",
+  "scope": "The five release-wheels-* ZIP directories at this commit. Values in files are the wheel sizes in bytes from the ZIP directory. Contents and digests of individual built wheels were not read or checked.",
+  "artifacts": [
+    {
+      "id": 11209912371,
+      "artifact": "release-wheels-linux-arm64",
+      "archive_bytes": 648309778,
+      "files": {
+        "sedonadb-0.5.0-cp310-cp310-manylinux_2_28_aarch64.whl": 72446239,
+        "sedonadb-0.5.0-cp311-cp311-manylinux_2_28_aarch64.whl": 72435350,
+        "sedonadb-0.5.0-cp312-cp312-manylinux_2_28_aarch64.whl": 72413831,
+        "sedonadb-0.5.0-cp313-cp313-manylinux_2_28_aarch64.whl": 72414137,
+        "sedonadb-0.5.0-cp314-cp314-manylinux_2_28_aarch64.whl": 72434605,
+        "sedonadb-0.5.0-cp314-cp314t-manylinux_2_28_aarch64.whl": 72416384,
+        "sedonadb-0.5.0-cp315-cp315-manylinux_2_28_aarch64.whl": 72436319,
+        "sedonadb-0.5.0-cp315-cp315t-manylinux_2_28_aarch64.whl": 72417798,
+        "sedonadb-0.5.0-cp39-cp39-manylinux_2_28_aarch64.whl": 72448515
+      }
+    },
+    {
+      "id": 11210321618,
+      "artifact": "release-wheels-macOS-arm64",
+      "archive_bytes": 541062405,
+      "files": {
+        "sedonadb-0.5.0-cp310-cp310-macosx_12_0_arm64.whl": 60289112,
+        "sedonadb-0.5.0-cp311-cp311-macosx_12_0_arm64.whl": 60285094,
+        "sedonadb-0.5.0-cp312-cp312-macosx_12_0_arm64.whl": 60278095,
+        "sedonadb-0.5.0-cp313-cp313-macosx_12_0_arm64.whl": 60279070,
+        "sedonadb-0.5.0-cp314-cp314-macosx_12_0_arm64.whl": 60276443,
+        "sedonadb-0.5.0-cp314-cp314t-macosx_12_0_arm64.whl": 60266375,
+        "sedonadb-0.5.0-cp315-cp315-macosx_12_0_arm64.whl": 60277093,
+        "sedonadb-0.5.0-cp315-cp315t-macosx_12_0_arm64.whl": 60267120,
+        "sedonadb-0.5.0-cp39-cp39-macosx_12_0_arm64.whl": 60291865
+      }
+    },
+    {
+      "id": 11210504151,
+      "artifact": "release-wheels-linux-x86_64",
+      "archive_bytes": 631625474,
+      "files": {
+        "sedonadb-0.5.0-cp310-cp310-manylinux_2_28_x86_64.whl": 70501548,
+        "sedonadb-0.5.0-cp311-cp311-manylinux_2_28_x86_64.whl": 70505096,
+        "sedonadb-0.5.0-cp312-cp312-manylinux_2_28_x86_64.whl": 70495932,
+        "sedonadb-0.5.0-cp313-cp313-manylinux_2_28_x86_64.whl": 70496308,
+        "sedonadb-0.5.0-cp314-cp314-manylinux_2_28_x86_64.whl": 70503480,
+        "sedonadb-0.5.0-cp314-cp314t-manylinux_2_28_x86_64.whl": 70493144,
+        "sedonadb-0.5.0-cp315-cp315-manylinux_2_28_x86_64.whl": 70503885,
+        "sedonadb-0.5.0-cp315-cp315t-manylinux_2_28_x86_64.whl": 70482936,
+        "sedonadb-0.5.0-cp39-cp39-manylinux_2_28_x86_64.whl": 70503922
+      }
+    },
+    {
+      "id": 11211138989,
+      "artifact": "release-wheels-macOS-amd64",
+      "archive_bytes": 593376124,
+      "files": {
+        "sedonadb-0.5.0-cp310-cp310-macosx_12_0_x86_64.whl": 66086072,
+        "sedonadb-0.5.0-cp311-cp311-macosx_12_0_x86_64.whl": 66104057,
+        "sedonadb-0.5.0-cp312-cp312-macosx_12_0_x86_64.whl": 66092722,
+        "sedonadb-0.5.0-cp313-cp313-macosx_12_0_x86_64.whl": 66092924,
+        "sedonadb-0.5.0-cp314-cp314-macosx_12_0_x86_64.whl": 66112458,
+        "sedonadb-0.5.0-cp314-cp314t-macosx_12_0_x86_64.whl": 66107553,
+        "sedonadb-0.5.0-cp315-cp315-macosx_12_0_x86_64.whl": 66118288,
+        "sedonadb-0.5.0-cp315-cp315t-macosx_12_0_x86_64.whl": 66108024,
+        "sedonadb-0.5.0-cp39-cp39-macosx_12_0_x86_64.whl": 66088216
+      }
+    },
+    {
+      "id": 11211740907,
+      "artifact": "release-wheels-windows-x86_64",
+      "archive_bytes": 557367028,
+      "files": {
+        "sedonadb-0.5.0-cp310-cp310-win_amd64.whl": 60705641,
+        "sedonadb-0.5.0-cp311-cp311-win_amd64.whl": 60702662,
+        "sedonadb-0.5.0-cp312-cp312-win_amd64.whl": 60697573,
+        "sedonadb-0.5.0-cp313-cp313-win_amd64.whl": 60697982,
+        "sedonadb-0.5.0-cp314-cp314-win_amd64.whl": 63746183,
+        "sedonadb-0.5.0-cp314-cp314t-win_amd64.whl": 63739923,
+        "sedonadb-0.5.0-cp315-cp315-win_amd64.whl": 63747212,
+        "sedonadb-0.5.0-cp315-cp315t-win_amd64.whl": 63738956,
+        "sedonadb-0.5.0-cp39-cp39-win_amd64.whl": 60708675
+      }
+    }
+  ],
+  "pypi_url": "https://pypi.org/pypi/sedonadb/0.5.0/json",
+  "pypi_files": {
+    "sedonadb-0.5.0-cp310-cp310-macosx_12_0_arm64.whl": 60289112,
+    "sedonadb-0.5.0-cp310-cp310-macosx_12_0_x86_64.whl": 66086072,
+    "sedonadb-0.5.0-cp310-cp310-manylinux_2_28_aarch64.whl": 72446239,
+    "sedonadb-0.5.0-cp310-cp310-manylinux_2_28_x86_64.whl": 70501548,
+    "sedonadb-0.5.0-cp311-cp311-macosx_12_0_arm64.whl": 60285094,
+    "sedonadb-0.5.0-cp311-cp311-macosx_12_0_x86_64.whl": 66104057,
+    "sedonadb-0.5.0-cp311-cp311-manylinux_2_28_aarch64.whl": 72435350,
+    "sedonadb-0.5.0-cp311-cp311-manylinux_2_28_x86_64.whl": 70505096,
+    "sedonadb-0.5.0-cp312-cp312-macosx_12_0_arm64.whl": 60278095,
+    "sedonadb-0.5.0-cp312-cp312-macosx_12_0_x86_64.whl": 66092722,
+    "sedonadb-0.5.0-cp312-cp312-manylinux_2_28_aarch64.whl": 72413831,
+    "sedonadb-0.5.0-cp312-cp312-manylinux_2_28_x86_64.whl": 70495932,
+    "sedonadb-0.5.0-cp313-cp313-macosx_12_0_arm64.whl": 60279070,
+    "sedonadb-0.5.0-cp313-cp313-macosx_12_0_x86_64.whl": 66092924,
+    "sedonadb-0.5.0-cp313-cp313-manylinux_2_28_aarch64.whl": 72414137,
+    "sedonadb-0.5.0-cp313-cp313-manylinux_2_28_x86_64.whl": 70496308,
+    "sedonadb-0.5.0-cp314-cp314-macosx_12_0_arm64.whl": 60276443,
+    "sedonadb-0.5.0-cp314-cp314-macosx_12_0_x86_64.whl": 66112458,
+    "sedonadb-0.5.0-cp314-cp314-manylinux_2_28_aarch64.whl": 72434605,
+    "sedonadb-0.5.0-cp314-cp314-manylinux_2_28_x86_64.whl": 70503480,
+    "sedonadb-0.5.0-cp314-cp314t-macosx_12_0_arm64.whl": 60266375,
+    "sedonadb-0.5.0-cp314-cp314t-macosx_12_0_x86_64.whl": 66107553,
+    "sedonadb-0.5.0-cp314-cp314t-manylinux_2_28_aarch64.whl": 72416384,
+    "sedonadb-0.5.0-cp314-cp314t-manylinux_2_28_x86_64.whl": 70493144,
+    "sedonadb-0.5.0-cp315-cp315-macosx_12_0_arm64.whl": 60277093,
+    "sedonadb-0.5.0-cp315-cp315-macosx_12_0_x86_64.whl": 66118288,
+    "sedonadb-0.5.0-cp315-cp315-manylinux_2_28_aarch64.whl": 72436319,
+    "sedonadb-0.5.0-cp315-cp315-manylinux_2_28_x86_64.whl": 70503885,
+    "sedonadb-0.5.0-cp315-cp315t-macosx_12_0_arm64.whl": 60267120,
+    "sedonadb-0.5.0-cp315-cp315t-macosx_12_0_x86_64.whl": 66108024,
+    "sedonadb-0.5.0-cp315-cp315t-manylinux_2_28_aarch64.whl": 72417798,
+    "sedonadb-0.5.0-cp315-cp315t-manylinux_2_28_x86_64.whl": 70482936,
+    "sedonadb-0.5.0-cp39-cp39-macosx_12_0_x86_64.whl": 66088216,
+    "sedonadb-0.5.0-cp39-cp39-manylinux_2_28_aarch64.whl": 72448515,
+    "sedonadb-0.5.0-cp39-cp39-manylinux_2_28_x86_64.whl": 70503922
+  }
+}

@@ -64,19 +64,19 @@
     "focus": "0.5.0",
     "sdist": false,
     "title": [
-      "35 files before and after. Eight older targets disappeared.",
-      "两版都有 35 个文件，八个原有环境却失去了匹配。"
+        "45 wheel files in the build. 35 on PyPI.",
+        "构建中有 45 个 wheel，PyPI 上有 35 个。"
     ],
     "body": [
-      "In 0.5.0 the new 3.15 builds offset seven Windows matches and one Python 3.9 macOS ARM64 match lost from 0.4.1. This view samples ten targets.",
-      "0.5.0 新增的 3.15 构建在数量上抵消了 0.4.1 原有的七个 Windows 匹配和一个 Python 3.9 macOS ARM64 匹配。此处选取十个环境。"
+        "Nine Windows wheels and one macOS ARM64 wheel appear only in the 0.5.0 build archives. The ten targets below show which matches changed since 0.4.1.",
+        "0.5.0 构建产物中有 9 个 Windows 文件和 1 个 macOS ARM64 文件未出现在 PyPI 上。下表按 10 个环境对比，其中 8 个在 0.4.1 有匹配，到 0.5.0 失去匹配。"
     ],
     "why": [
-      "Check the stable release separately. Nightly uploads intentionally allow partial builds. Review Python 3.9 retirement before enforcing.",
-      "正式发布单独检查。夜间版本允许部分构建完成就上传，设为强制前需确认 Python 3.9 的支持周期。"
+        "The team later switched to the stable ABI and raised the minimum to Python 3.10. Open the workflow review to see the file lists and a four-target trial for stable releases.",
+        "项目后来改用稳定 ABI，最低版本升至 Python 3.10。打开「参考发布流程」查看构建文件清单，以及适用于正式版的四项检查。"
     ],
     "issue": "https://github.com/apache/sedona-db/issues/1497",
-    "workflow": "https://github.com/apache/sedona-db/blob/3d1995c3a83d8075fa99a9a93836f0274e60c0cb/.github/workflows/python-wheels.yml#L351-L367"
+      "workflow": "https://github.com/a842869143-source/wheelwindow/blob/main/study/sedonadb.md"
   },
   "numkong": {
     "label": "NumKong",
