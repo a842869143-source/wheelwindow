@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
 import packaging
+from packaging.utils import parse_wheel_filename
 from packaging.version import Version
 
 from . import __version__
@@ -147,6 +149,24 @@ def reconcile(built: Release, actual: Release, cutoff: datetime | None) -> list[
     return differences
 
 
+def equivalent_wheels(files: list[File], include_yanked: bool) -> list[dict]:
+    """Advisory only. Reordering compressed tags can change a name but not its targets."""
+    groups: dict[tuple, list[File]] = defaultdict(list)
+    for file in files:
+        if not file.tags or (file.yanked and not include_yanked):
+            continue
+        build = parse_wheel_filename(file.filename, validate_order=False)[2]
+        groups[build, file.tags, file.specifier].append(file)
+    return [
+        {
+            "filenames": [file.filename for file in group],
+            "same_digest": len({file.sha256 for file in group}) == 1,
+        }
+        for group in groups.values()
+        if len(group) > 1
+    ]
+
+
 def change(previous: dict | None, available: bool) -> str:
     if not previous:
         return "covered" if available else "missing"
@@ -263,4 +283,5 @@ def check(
         },
         "rows": rows,
         "differences": differences,
+        "equivalent_tags": equivalent_wheels(observed, include),
     }

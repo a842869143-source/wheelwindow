@@ -1,0 +1,10 @@
+# wheelwindow-project: cargo-xwin
+# Review these sample targets before enforcing them. This is not an upstream policy.
+3.12@win_amd64
+3.12@win32
+3.12@manylinux_2_17_armv7l
+3.12@manylinux_2_5_i686
+3.12@manylinux_2_5_x86_64
+3.12@manylinux_2_17_aarch64
+3.12@macosx_11_0_arm64
+3.12@macosx_10_12_x86_64

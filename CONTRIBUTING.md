@@ -19,11 +19,12 @@ python -m pip install --no-deps -e .
 python -B -m unittest discover -s tests -v
 python scripts/check_preview.py
 python scripts/build_site.py --check
+python scripts/build_trials.py --check
 ```
 
-The preview check needs Node.js 20 or later. It compares browser decisions with the Python engine across real and synthetic inventories. To rebuild the website run `python scripts/build_site.py`. Edit the templates in `src/wheelwindow/assets` or the browser preview in `scripts`. Avoid editing the generated `docs/index.html` by hand.
+The preview check needs Node.js 20 or later. It compares browser decisions with the Python engine across real and synthetic inventories. Run `python scripts/build_site.py` to regenerate `docs/index.html` and `python scripts/build_trials.py` for `docs/trials.html`. The templates live in `src/wheelwindow/assets`. The study uses [pinned evidence](study/README.md). Run `python scripts/build_trials.py --archive WheelWindow-study.zip --check` to recompute the matches from release metadata.
 
-The optional `node scripts/test_viewer.cjs` check expects Playwright for Node and a local Chrome installation. It uses saved responses for the PyPI query. Add `--screenshots` only when refreshing the README images. Ruff can format and lint the Python files using `pyproject.toml`.
+Run `node scripts/test_viewer.cjs` and `node scripts/test_trials.cjs` with Playwright for Node and a local Chrome installation. The first uses saved PyPI responses. The second checks every example cell at three cutoffs, keyboard controls, shared links and offline reports. Add `--screenshots` to refresh the images. Matrix exports and `node scripts/brand.cjs` also use Sharp. The brand script renders original artwork with the bundled [Space Grotesk font](docs/type/OFL.txt) and a local Chinese system font. Rebuild the site after changing the wheel illustration. Ruff can format and lint the Python files using `pyproject.toml`.
 
 ## Review guide
 

@@ -20,6 +20,9 @@ def option(key: str) -> bool:
 
 def run() -> int:
     offline = option("OFFLINE")
+    mode = os.environ.get("WW_MODE", "enforce").strip().lower()
+    if mode not in ("enforce", "warn"):
+        raise ValueError("mode must be enforce or warn")
     output = Path(tempfile.mkdtemp(prefix="wheelwindow-", dir=os.environ["RUNNER_TEMP"]))
     if not offline:
         # Do not add packages to the caller's environment or install from their checkout.
@@ -69,6 +72,9 @@ def run() -> int:
         ("POLICY", "policy"),
         ("LIST", "targets"),
         ("AFTER", "after"),
+        ("FILE_LIMIT", "file-limit"),
+        ("PROJECT_LIMIT", "project-limit"),
+        ("PROJECT_USED", "project-used"),
     ):
         value = os.environ.get("WW_" + key, "").strip()
         if value:
@@ -81,7 +87,15 @@ def run() -> int:
     if not source:
         raise ValueError("Specify a source")
     args = parser().parse_args([*argv, "--", source])
-    if not (args.target or args.targets or args.base or args.built or args.policy):
+    if not (
+        args.target
+        or args.targets
+        or args.base
+        or args.built
+        or args.policy
+        or args.file_limit
+        or args.project_limit
+    ):
         raise ValueError("Supply targets, a baseline, a build receipt or an explicit policy")
     report = evaluate(args)
     receipt, result, html = (
@@ -97,14 +111,21 @@ def run() -> int:
         "html": html,
         "passed": str(summary["passed"]).lower(),
         "lost": summary["lost"],
+        "missing": len(summary["missing_targets"]),
+        "differences": len(report["differences"]),
     }
     with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf8") as stream:
         for name, value in outputs.items():
             stream.write(f"{name}={value}\n")
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf8") as stream:
-        stream.write(render.markdown(report))
+        if mode == "warn":
+            stream.write("**Advisory check. Policy failures do not block this job.**\n\n")
+        stream.write(render.markdown(report, compact=True))
     print(render.title(report))
     print("\n".join(render.description(report)))
+    if not summary["passed"] and mode == "warn":
+        print("::warning::WheelWindow found a release discrepancy. See the job summary.")
+        return 0
     return 0 if summary["passed"] else 1
 
 

@@ -1,0 +1,9 @@
+# wheelwindow-project: gseapy
+# Review these sample targets before enforcing them. This is not an upstream policy.
+# The study also uses --require-sdist.
+3.13@win_amd64
+3.13@manylinux_2_17_aarch64
+3.13@manylinux_2_17_x86_64
+3.13@macosx_11_0_arm64
+3.12@win_amd64
+3.11@manylinux_2_17_x86_64

@@ -12,6 +12,14 @@ $("liveBtn").onclick = () => {
   $("lookup").showModal();
   $("project").select();
 };
+if (params.get("check") === "1") {
+  $("liveBtn").click();
+  if (location.protocol.startsWith("http")) {
+    const clean = new URL(location.href);
+    clean.searchParams.delete("check");
+    history.replaceState(null,"",clean);
+  }
+}
 let pending = null;
 $("lookup").addEventListener("close",() => {if (pending) pending.abort();});
 $("query").onsubmit = async event => {

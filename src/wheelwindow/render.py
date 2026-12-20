@@ -32,6 +32,9 @@ FAILURES = {
     "required-targets": "One or more required targets lack a wheel.",
     "missing-sdist": "Source distribution required but absent.",
     "artifact-drift": "Published files differ from the build receipt.",
+    "file-limit": "One or more staged files exceed the specified file limit.",
+    "project-limit": "Estimated project usage exceeds the specified total limit.",
+    "filename-conflict": "An indexed filename already exists with different bytes.",
 }
 
 
@@ -50,12 +53,35 @@ def description(report: dict) -> list[str]:
         lines.append(f"Baseline: {report['base']['project']} {report['base']['version']}.")
     if report["built"]:
         lines.append(f"Build comparison: {len(report['differences'])} differing files.")
+    if budget := report.get("budget"):
+        lines.append(
+            f"Pending upload: {budget['pending']:,} bytes. Largest pending file: "
+            f"{budget['largest_pending']:,} bytes. Already on index: {len(budget['already_present'])} verified."
+        )
+        if budget["file_limit"] is not None:
+            lines.append(f"File limit: {budget['file_limit']:,} bytes.")
+        if budget["remaining"] is not None:
+            lines.append(
+                f"Estimated project usage ({budget['usage_source']}): {budget['used']:,} bytes before upload. "
+                f"Limit: {budget['project_limit']:,} bytes. Remaining after upload: "
+                f"{budget['remaining']:,} bytes. Confirm limits in project settings."
+            )
+        for key, label in (("oversized", "Over file limit"), ("conflicts", "Filename conflict")):
+            if budget[key]:
+                lines.append(f"{label} ({len(budget[key])}): " + ", ".join(budget[key][:8]))
     if report["cutoff"]:
         lines.append(f"Upload cutoff: {report['cutoff']} (inclusive).")
     if report["include_yanked"]:
         lines.append("Structural comparison only. Includes files currently marked yanked.")
     if report["unrepresented"]:
         lines.append(f"{len(report['unrepresented'])} reference wheels have no selected target.")
+    if groups := report.get("equivalent_tags"):
+        changed = sum(not group["same_digest"] for group in groups)
+        lines.append(
+            f"Advisory: {len(groups)} groups share the same build number, tags and Python specifier. "
+            f"{changed} groups have different digests. Review the build and upload history."
+        )
+        lines.extend("Same tags: " + " / ".join(group["filenames"][:2]) for group in groups[:2])
     lines.extend(FAILURES[code] for code in summary["failures"])
     return lines
 
@@ -111,17 +137,23 @@ def console(report: dict, *, all_rows: bool = False) -> str:
     return "\n".join(lines) + "\n"
 
 
-def markdown(report: dict) -> str:
+def markdown(report: dict, *, compact: bool = False) -> str:
     lines = [f"### WheelWindow · {title(report)}", "", *("- " + d for d in description(report)), ""]
-    lines += ["| Target | Change | Wheel | Next check |", "|---|---|---|---|"]
     ordered = sorted(report["rows"], key=lambda row: not _important(row))
-    for row in ordered[:80]:
+    if compact:
+        ordered = [row for row in ordered if _important(row)]
+    limit = 15 if compact else 80
+    if ordered:
+        lines += ["| Target | Change | Wheel | Next check |", "|---|---|---|---|"]
+    for row in ordered[:limit]:
         info = REASONS[row["release"]["status"]]
+        if row["release"]["status"] == "later":
+            info += f" at {row['release']['uploaded']}"
         if alt := row["release"].get("higher_target"):
             info += f". Full set matches `{alt}`"
         lines.append(f"| `{row['target']}` | {row['change']} | {info} | {CHECKS[row['inspect']]} |")
-    if len(ordered) > 80:
-        lines += ["", "First 80 targets only. See the full report for all rows."]
+    if len(ordered) > limit:
+        lines += ["", f"First {limit} targets only. See the full report for all rows."]
     if report["differences"]:
         lines += ["", "#### Artifact differences", ""]
         for item in report["differences"][:40]:

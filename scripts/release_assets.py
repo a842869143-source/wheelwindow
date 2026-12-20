@@ -9,7 +9,7 @@ from wheelwindow import __version__
 from wheelwindow.sources import file_hash, load
 
 
-def main(dist: Path, demo: Path, receipt: Path, output: Path) -> None:
+def main(dist: Path, demo: Path, receipt: Path, output: Path, study: Path | None = None) -> None:
     build = load(str(dist), offline=True)
     if build.project != "wheelwindow" or build.version != __version__:
         raise SystemExit("Use the wheelwindow version being released")
@@ -20,6 +20,15 @@ def main(dist: Path, demo: Path, receipt: Path, output: Path) -> None:
     if "connect-src 'none';" not in demo.read_text("utf-8"):
         raise SystemExit("Expected the offline HTML viewer")
     assets = [*(dist / f.filename for f in build.files), demo, receipt]
+    if study:
+        from study import DATA_HASH, read_archive
+
+        if (
+            study.name != "WheelWindow-study.zip"
+            or read_archive(study)[1] != DATA_HASH.read_text().strip()
+        ):
+            raise SystemExit("Study archive does not match the reviewed data")
+        assets.append(study)
     if len({p.name for p in [*assets, output]}) != len(assets) + 1:
         raise SystemExit("Asset names must be distinct")
     lines = [f"{file_hash(p)}  {p.name}\n" for p in sorted(assets, key=lambda p: p.name)]

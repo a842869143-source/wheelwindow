@@ -240,9 +240,20 @@ class History(unittest.TestCase):
         self.assertEqual(row["release"]["higher_target"], "3.12@macosx_12_0_x86_64")
         self.assertIn("x86_64", row["release"]["filename"])
 
-    def test_rapidfuzz_fix_restores_baseline(self):
+    def test_rapidfuzz_follow_up_restores_sample_but_changes_architectures(self):
         a, b = sample("rapidfuzz-3.14.3"), sample("rapidfuzz-3.14.5")
-        outcome = check(b, discover(a), base=a, options=Options("preserve", require_sdist=True))
-        self.assertTrue(outcome["summary"]["passed"])
-        self.assertEqual(outcome["summary"]["covered"], 91)
+        outcome = check(
+            b, discover(a, candidate=b), base=a, options=Options("preserve", require_sdist=True)
+        )
+        self.assertTrue(demo("recovery")["summary"]["passed"])
+        self.assertEqual(outcome["summary"]["failures"], ["required-targets"])
+        self.assertEqual(outcome["summary"]["lost"], 14)
+        self.assertEqual(outcome["summary"]["gained"], 14)
+        self.assertTrue(all(t.endswith("_armv7l") for t in outcome["summary"]["missing_targets"]))
+        self.assertTrue(
+            all(
+                r["target"].endswith("_riscv64") for r in outcome["rows"] if r["change"] == "gained"
+            )
+        )
+        self.assertEqual(len(a.files), len(b.files))
         self.assertTrue(all(f.yanked for f in sample("rapidfuzz-3.14.4").files))

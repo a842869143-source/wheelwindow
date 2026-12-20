@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "wheelwindow"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find lost wheel coverage, reconcile uploads with your build and replay PyPI release timing."
 readme = "README.md"
 license = "MIT"
@@ -24,7 +24,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://a842869143-source.github.io/wheelwindow/"
+Homepage = "https://a842869143-source.github.io/wheelwindow/trials.html"
 Repository = "https://github.com/a842869143-source/wheelwindow"
 Issues = "https://github.com/a842869143-source/wheelwindow/issues"
 Changelog = "https://github.com/a842869143-source/wheelwindow/blob/main/CHANGELOG.md"

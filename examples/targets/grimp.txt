@@ -1,0 +1,10 @@
+# wheelwindow-project: grimp
+# Review these sample targets before enforcing them. This is not an upstream policy.
+3.15@macosx_11_0_arm64
+3.15t@macosx_11_0_arm64
+3.15@macosx_10_12_x86_64
+3.15t@macosx_10_12_x86_64
+3.15@manylinux_2_17_aarch64
+3.15t@manylinux_2_17_aarch64
+3.14@macosx_11_0_arm64
+3.14@macosx_10_12_x86_64

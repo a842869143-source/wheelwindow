@@ -7,13 +7,23 @@ A target passes when one wheel in the selected release has a compatible filename
 - `pypi:distribution==version` sends one release-specific [PyPI JSON API](https://docs.pypi.org/api/json/#get-a-release) query with bounded retries on transient errors. The CLI never follows file URLs. It reads the `urls` array and per-file metadata. The project-level `info.requires_python` cannot establish the requirements of every wheel.
 - A flat distribution directory contains one project and version. Only `.whl`, `.tar.gz` and `.zip` files enter the inventory. Gather platform artifacts from nested job directories first. Links, empty files, mixed releases, invalid wheel metadata and unsupported archive names fail the check. Keep unrelated ZIP files elsewhere.
 - WheelWindow reads the sole top-level `.dist-info/METADATA` header block in each wheel and checks name and version. It hashes local files and treats source archives as opaque bytes. It does not check internal `WHEEL` tags, validate `RECORD`, inspect native libraries, run builds or import the inspected project.
-- A snapshot stores normalized project and version, origin, filenames, SHA-256, per-file Python requirements, upload timestamps and yank flags. The build receipt has no upload dates. Its digest is meaningful only if you trust the receipt and the index response.
+- A snapshot stores normalized project and version, origin, filenames, SHA-256, per-file Python requirements, upload timestamps and yank flags. New build receipts also record file sizes. Old receipts without sizes still work for digest comparisons. The build receipt has no upload dates. Its digest is meaningful only if you trust the receipt and the index response.
 - A `host` profile records the current interpreter's release triple and [packaging.tags.sys_tags](https://packaging.pypa.io/en/stable/tags.html#packaging.tags.sys_tags). It does not query the user's pip installation. Prerelease suffixes are omitted, and pip may bundle a different version of packaging. Inspect the file before sharing it.
+
+### Compare several releases
+
+`wheelwindow plan pypi:project==version --python 3.12 -o targets.txt` drafts a list using eligible wheels in one reference release. Repeat `--python` to include multiple minors. It keeps the lowest matching modeled floors within a platform family when their tag sets nest. One universal2 wheel can cover two targets. A pure Python wheel can cover many. A minor with no match is rejected. Review the proposed targets, especially Python versions, planned retirements and files outside the model. The `# wheelwindow-project:` comment prevents accidental use on a different project. Plain target lists remain valid.
+
+`wheelwindow history pypi:project --targets targets.txt --last 6 --html history.html` reads one public [Index API](https://docs.pypi.org/api/index-api/) project listing. It uses up to 24 stable versions by PEP 440 order, retaining yanked releases as evidence. `--versions` takes exact versions in the supplied order, including prereleases. Unrecognized filenames across the listing are counted. An explicitly requested version with no recognized files is an error. Alternatively, pass up to 24 same-project PyPI snapshot paths, or exact `pypi:project==version` inputs. A build directory has no public upload time.
+
+The list of targets stays fixed. `--after` defaults to 300 seconds for history. `--require-sdist` adds one requirement. **Ready** means all requirements matched at that point, **late** means the full record fills all remaining gaps, **gap** means at least one is still absent and **yanked** means every listed file is currently yanked. A gap can coexist with late uploads. The completion time is measured to the last of the first eligible matches. It can precede the last file. History is an informational report and returns 0 even for gaps. Use `check` to enforce a policy.
+
+The standalone HTML matrix includes filenames, timestamps and any selected host labels, plus a copy button for an individual result. Its data is embedded, with no live queries. `--json` emits `wheelwindow.history/v1` with `first_matches` (filename and UTC time per matched requirement), `later` and `missing` for each version. `--markdown` provides a short summary. Keep outputs separate from inputs.
 
 ### Three independent checks
 
 1. `--base` compares eligible targets with the previous release. A consolidated `abi3` wheel can preserve coverage even when several files disappear.
-2. `--built` compares the candidate against the same-version local build. This is a strict file-set check over in-scope artifacts. An unexpected file, missing file, changed digest, different wheel specifier set or current yank is a discrepancy. Even `--include-yanked` cannot silence receipt drift.
+2. `--built` compares the candidate against the same-version local build. The source `pypi:from-build` gets the exact name and version from this receipt. This is a strict file-set check over in-scope artifacts. An unexpected file, missing file, changed digest, different wheel specifier set or current yank is a discrepancy. Even `--include-yanked` cannot silence receipt drift.
 3. `--require-sdist` checks the presence of at least one source archive under the selected time and yank filters. Source buildability and Python suitability are separate questions.
 
 Use an explicit target list as the supported contract. With explicit targets, `require` is the default. Without explicit targets, `--base` selects `preserve`. A baseline with no matching targets fails closed. With neither option, `any` only checks for one match in the generated list. A planned retirement can be expressed by checking the new support list and keeping a separate baseline report for review.
@@ -25,8 +35,9 @@ A synthetic target has the form `3.13.2t@manylinux_2_28_aarch64`. `t` selects a 
 | Family | Scope |
 | --- | --- |
 | Interpreter | CPython 3.9 through 3.15, free-threaded 3.13t through 3.15t. No implicit debug ABI. |
-| Linux/glibc | `manylinux_2_N_x86_64` from 2.5 and `manylinux_2_N_aarch64` from 2.17. Includes applicable manylinux1, 2010 and 2014 aliases. |
-| Linux/musl | `musllinux_1_N_x86_64` and `musllinux_1_N_aarch64`. Tags for glibc and musl stay separate. |
+| Linux/glibc | `manylinux_2_N_ARCH` from 2.5 on x86_64 and i686, or 2.17 on other modeled CPUs. Includes applicable manylinux1, 2010 and 2014 aliases. |
+| Linux/musl | `musllinux_1_N_ARCH`. Tags for glibc and musl stay separate. |
+| Linux architectures | x86_64, i686, aarch64, armv7l, ppc64, ppc64le, s390x, riscv64, loongarch64. |
 | macOS | `macosx_10_9_x86_64` through 10.15, then major versions 11 through 29 at minor zero on x86_64 and arm64. Universal2 expansion uses packaging. |
 | Windows | `win32`, `win_amd64` and `win_arm64`. |
 
@@ -36,9 +47,22 @@ Synthetic Linux targets include native `linux_ARCH` tags that packaging may acce
 
 The default grid has 81 combinations. It pairs 3.10–3.15 and 3.13t–3.15t with glibc 2.17 x64, glibc 2.28 x64 and ARM64, musl 1.2 x64 and ARM64, Windows x64 and ARM64, and macOS 12 x64 and ARM64.
 
-Without explicit targets, the CLI also derives probes from supported platform-specific wheel tags in the baseline, or the candidate when there is no baseline. It expands legacy aliases and universal2, tries modeled interpreter and ABI combinations including 3.9, and keeps only probes that actually match the reference file. It does not discover arbitrary patch boundaries or infer platforms from a universal `any` wheel. The report lists reference wheels with no probe in `unrepresented`. Discovery is a sample, not an exhaustive support guarantee.
+Without explicit targets, the CLI also derives probes from supported platform-specific wheel tags in the baseline and candidate. It expands legacy aliases and universal2, tries modeled interpreter and ABI combinations including 3.9, and keeps only probes that actually match a file used for discovery. It does not discover arbitrary patch boundaries or infer platforms from a universal `any` wheel. The report lists reference wheels with no probe in `unrepresented`. These probes cannot cover every possible environment.
 
 When a platform is missing, the checker looks for a higher same-family, same-architecture target that matches an eligible wheel in the full candidate set. If found, `higher_target` records the lowest such modeled version. This does not propose changing the user's OS. It gives the maintainer a concrete deployment tag to review.
+
+## Upload budgets
+
+These checks are optional. Confirm the project's current [PyPI storage limits](https://docs.pypi.org/project-management/storage-limits/) before setting thresholds. Example values below are illustrative.
+
+```sh
+wheelwindow check dist/ --targets wheels.txt --file-limit 100MiB --project-limit 10GiB --project-used pypi
+wheelwindow check built.json --offline --targets wheels.txt --project-limit 10GiB --project-used 8200MiB
+```
+
+- Use a flat local directory or a build receipt containing byte sizes. Whole numbers in bytes, B, KB, MB, GB, KiB, MiB and GiB are accepted. Decimal and binary units differ. An exact fit passes.
+- A manual usage figure adds every staged file to that figure. `pypi` estimates existing usage across the public index, including yanked and older file types. An identical filename, size and SHA-256 counts only once on a retry. An existing filename with conflicting size or digest fails. The file limit applies to pending files.
+- The estimate cannot know private account settings, simultaneous uploads or server-side accounting. A failed query is an error. Use a manual value for a new project. A successful estimate cannot guarantee PyPI acceptance. PyPI's [14-day policy](https://blog.pypi.org/posts/2026-07-22-releases-now-reject-new-files-after-14-days/) can also prevent late additions.
 
 ## Time and yanks
 
@@ -50,7 +74,7 @@ The [file yanking specification](https://packaging.python.org/en/latest/specific
 
 ## Machine-readable output
 
-`wheelwindow snapshot` produces `wheelwindow.snapshot/v1`. `wheelwindow host` produces `wheelwindow.target/v1`. Only `wheelwindow check --json FILE` and the viewer's export are `wheelwindow.report/v1`. Open the latter with **Open JSON**. Source metadata and reports have different schemas.
+`wheelwindow snapshot` produces `wheelwindow.snapshot/v1`. `wheelwindow host` produces `wheelwindow.target/v1`. `wheelwindow check --json FILE`, `demo --json FILE` and the upload viewer's export use `wheelwindow.report/v1`. Open these with **Open JSON**. History JSON has its own schema. Source metadata and reports have different schemas.
 
 | Field | Meaning |
 | --- | --- |
@@ -59,7 +83,9 @@ The [file yanking specification](https://packaging.python.org/en/latest/specific
 | `rows[].inspect` | Suggested next check. A missing build match cannot distinguish a failed job from an artifact collection mistake. |
 | `rows[].release.filename` | First eligible file, first later match, or one rejected example from the full set. |
 | `differences` | Discrepancies against the build receipt, independent of target count. |
-| `summary.failures` | `required-targets`, `empty-baseline`, `no-coverage`, `missing-sdist` or `artifact-drift`. |
+| `equivalent_tags` | Review groups with the same build tag, expanded tag set and Python specifier set among visible, eligible wheels. A different digest identifies different archive bytes. The check does not compare extracted contents or fail the policy. |
+| `budget` | Optional staged sizes, estimated headroom, previously present, conflicting and oversized filenames. |
+| `summary.failures` | `required-targets`, `empty-baseline`, `no-coverage`, `missing-sdist`, `artifact-drift`, `file-limit`, `project-limit` or `filename-conflict`. |
 | `engine` | WheelWindow and packaging versions used to compute the report. |
 
 The CLI accepts at most 256 targets, 4,096 files per inventory, 512 expanded tags per filename, 24 MiB of input JSON and a 4 MiB wheel metadata entry. HTML and JSON include full file evidence. Markdown caps the row and discrepancy tables at 80 and 40 respectively.

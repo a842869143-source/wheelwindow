@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Generate a reviewable target list with `plan` and compare up to 24 releases with `history`. Export Markdown, JSON or an interactive, offline HTML matrix.
+- Check the exact release recorded in a build receipt with `pypi:from-build`. Optionally check staged file sizes and projected storage. Old receipts still work for comparisons without budgets.
+- Add `mode: warn` and the `missing` and `differences` outputs to the GitHub Action. The default remains enforcing.
+- Expand Linux platform modeling and derive additional targets from both inventories. A previously passing automatic comparison can now find losses. Use explicit targets to specify the intended support policy.
+- Flag groups of equivalent wheel tags for review. The advisory does not change the policy decision.
+- Add six cargo-xwin snapshots, an updated upload timeline, a bilingual [14-project explorer](https://a842869143-source.github.io/wheelwindow/trials.html) and a [40-project frozen study](study/README.md).
+
 ## 0.1.0
 
 - Compare two Python releases by interpreter, ABI, platform and per-file Python requirements. Derive additional targets from the reference wheel tags.

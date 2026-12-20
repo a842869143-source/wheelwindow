@@ -1,11 +1,13 @@
-"""Read one exact PyPI release, a local dist directory, or a frozen snapshot."""
+"""Read PyPI metadata, a local dist directory, or a frozen snapshot."""
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
 import time
+import zlib
 from email.parser import BytesHeaderParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -83,19 +85,39 @@ def fetch_pypi(spec: str) -> Release:
     name = canonicalize_name(parts[0], validate=True)
     version = str(Version(parts[1]))
     url = f"https://pypi.org/pypi/{name}/{quote(version, safe='')}/json"
-    request = Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
+    data = _request(url, "application/json", f"{name}=={version}")
+    return pypi_release(data, name, version)
+
+
+def fetch_index(project: str) -> dict:
+    """A single public Index API lookup. File URLs in the result are never followed."""
+    name = canonicalize_name(project, validate=True)
+    data = _request(f"https://pypi.org/simple/{name}/", "application/vnd.pypi.simple.v1+json", name)
+    require(canonicalize_name(data["name"], validate=True) == name, "Wrong project in index")
+    require(isinstance(data["files"], list), "Invalid index file list")
+    return data
+
+
+def _request(url: str, accept: str, label: str) -> dict:
+    request = Request(
+        url, headers={"Accept": accept, "User-Agent": USER_AGENT, "Accept-Encoding": "gzip"}
+    )
     client = build_opener(_NoRedirect())
     for attempt in range(3):
         try:
             with client.open(request, timeout=18) as response:
-                data = decode(response.read(MAX_JSON + 1))
-            return pypi_release(data, name, version)
+                if response.headers.get("Content-Encoding") == "gzip":
+                    with gzip.GzipFile(fileobj=response) as stream:
+                        return decode(stream.read(MAX_JSON + 1))
+                return decode(response.read(MAX_JSON + 1))
         except HTTPError as exc:
             if exc.code not in (500, 502, 503, 504) or attempt == 2:
-                raise ValueError(f"PyPI HTTP {exc.code} for {name}=={version}") from exc
+                raise ValueError(f"PyPI HTTP {exc.code} for {label}") from exc
+        except (gzip.BadGzipFile, EOFError, zlib.error) as exc:
+            raise ValueError(f"Invalid compressed PyPI response for {label}") from exc
         except (TimeoutError, URLError) as exc:
             if attempt == 2:
-                raise ValueError(f"Could not reach PyPI for {name}=={version}") from exc
+                raise ValueError(f"Could not reach PyPI for {label}") from exc
         time.sleep(2**attempt)
     raise AssertionError("unreachable")
 
@@ -149,10 +171,11 @@ def read_dist(directory: Path) -> Release:
     files = []
     for path in paths:
         require(not path.is_symlink() and path.is_file(), "Expected a regular distribution file")
-        require(path.stat().st_size > 0, f"Empty distribution: {path.name}")
+        size = path.stat().st_size
+        require(size > 0, f"Empty distribution: {path.name}")
         _, _, tags = identity(path.name)
         spec = wheel_requirement(path) if tags else None
-        files.append(File(path.name, file_hash(path), spec))
+        files.append(File(path.name, file_hash(path), spec, size=size))
     return Release(files[0].name, str(files[0].version), "dist", tuple(files))
 
 

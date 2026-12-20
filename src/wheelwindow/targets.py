@@ -10,6 +10,7 @@ from itertools import chain
 from pathlib import Path
 
 from packaging.tags import Tag, compatible_tags, cpython_tags, mac_platforms, sys_tags
+from packaging.utils import canonicalize_name
 from packaging.version import Version
 
 from .model import Release, require
@@ -29,7 +30,11 @@ PLATFORMS = (
 )
 DEFAULTS = tuple(f"{py}@{platform}" for py in PYTHONS for platform in PLATFORMS)
 LIMIT = 256
-_LINUX = re.compile(r"(manylinux_2|musllinux_1)_(0|[1-9]\d?)_(x86_64|aarch64)")
+_LINUX = re.compile(
+    r"(manylinux_2|musllinux_1)_(0|[1-9]\d?)_"
+    r"(x86_64|aarch64|i686|armv7l|ppc64|ppc64le|s390x|riscv64|loongarch64)",
+    re.ASCII,
+)
 _MAC = re.compile(r"macosx_(1\d|2\d)_(0|[1-9]\d?)_(x86_64|arm64)")
 _PYTHON = re.compile(r"3\.(9|1[0-5])(?:\.(0|[1-9]\d{0,2}))?(t?)", re.ASCII)
 
@@ -51,7 +56,7 @@ def platforms(text: str) -> tuple[str, ...]:
     if match:
         family, minor, arch = match.groups()
         musl = family == "musllinux_1"
-        floor = 0 if musl else (5 if arch == "x86_64" else 17)
+        floor = 0 if musl else (5 if arch in ("x86_64", "i686") else 17)
         require(int(minor) >= floor, f"Unsupported platform floor: {text}")
         aliases = {17: "manylinux2014", 12: "manylinux2010", 5: "manylinux1"}
         tags = []
@@ -134,10 +139,15 @@ def read_host(obj: dict) -> Target:
     return Target(f"host-{py}@{tags[0]}", Version(py), tuple(tags), "host")
 
 
-def target_lines(path: Path) -> list[str]:
+def target_lines(path: Path, project: str | None = None) -> list[str]:
     require(path.stat().st_size <= 65536, "Targets file exceeds 64 KiB")
-    lines = [line.partition("#")[0].strip() for line in path.read_text("utf-8-sig").splitlines()]
-    values = [line for line in lines if line]
+    values = []
+    for line in path.read_text("utf-8-sig").splitlines():
+        if line.strip().startswith("# wheelwindow-project:") and project:
+            name = canonicalize_name(line.partition(":")[2].strip(), validate=True)
+            require(name == project, f"Targets file is for {name}, got {project}")
+        if target := line.partition("#")[0].strip():
+            values.append(target)
     require(values, "Targets file is empty")
     return values
 
@@ -196,14 +206,21 @@ def higher_platforms(platform: str) -> dict[str, tuple[int, str]]:
     return result
 
 
-def discover(reference: Release, include_yanked: bool = False) -> list[Target]:
+@lru_cache(maxsize=1)
+def _grid() -> tuple[Target, ...]:
+    return tuple(parse_target(t, source="grid") for t in DEFAULTS)
+
+
+def discover(
+    reference: Release, include_yanked: bool = False, *, candidate: Release | None = None
+) -> list[Target]:
     """Add witnesses from actual tags so fixed modern CI images don't hide a floor bump."""
-    standard = [parse_target(t, source="grid") for t in DEFAULTS]
+    standard = list(_grid())
     # ABI pairs are independent of platform on the modeled CPython builds.
     versions = {t.label.split("@")[0]: t for t in standard}
     versions["3.9"] = parse_target("3.9@win_amd64")
     extra: dict[str, Target] = {}
-    for f in reference.files:
+    for f in chain(reference.files, candidate.files if candidate else ()):
         if f.yanked and not include_yanked:
             continue
         for tag in sorted(f.tags, key=str):

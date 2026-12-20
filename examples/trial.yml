@@ -1,0 +1,32 @@
+# Copy into .github/workflows/wheelwindow-trial.yml to run by hand.
+# Try cargo-xwin 0.24.2 and 0.25.0 first. No checkout or publishing credentials.
+name: Inspect a public PyPI release
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Public project and exact version
+        required: true
+        type: string
+        default: cargo-xwin==0.24.2
+      target:
+        description: One required Python and platform pair
+        required: true
+        type: string
+        default: 3.12@win_amd64
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: a842869143-source/wheelwindow@v0.2.0
+        with:
+          mode: warn
+          source: pypi:${{ inputs.release }}
+          targets: ${{ inputs.target }}

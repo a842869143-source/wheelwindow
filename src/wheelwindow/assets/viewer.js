@@ -11,6 +11,7 @@
     recovery: ["Follow-up release", "后续修复"],
     arm: ["Threading mismatch", "线程模式不同"],
     floor: ["macOS minimum", "macOS 最低版本"],
+    repeat: ["Repeated gaps", "连续缺失"],
   };
   const sketches = {
     delay: [
@@ -32,6 +33,10 @@
     floor: [
       "The release has more files, but the macOS minimum changed. Select a target to compare.",
       "发布的文件更多了，macOS 最低版本也变了。点选一个环境，对照两个版本的文件。"
+    ],
+    repeat: [
+      "Both 0.24.1 and 0.24.2 lack the same three targets. Use 0.23.1 as a fixed reference to see them.",
+      "0.24.1 和 0.24.2 连续缺少同样三个环境。改用 0.23.1 作为固定参考，就能看到这三个缺口。"
     ]
   };
   const statuses = {
@@ -65,6 +70,9 @@
     "empty-baseline": ["Baseline has no coverage", "基线未覆盖任何所选环境"],
     "no-coverage": ["No matching wheel", "没有匹配文件"],
     "artifact-drift": ["File mismatch", "产物不一致"],
+    "file-limit": ["Staged file too large", "文件超出指定大小"],
+    "project-limit": ["Over project budget", "预计超出项目配额"],
+    "filename-conflict": ["Existing filename has different bytes", "索引中同名文件的内容不同"],
   };
   const sources = {
     partial: "https://github.com/rapidfuzz/RapidFuzz/issues/478",
@@ -151,7 +159,8 @@
       const [, family, major, minor, arch] = parts;
       const base = family === "macosx" ? "macOS" : family === "manylinux" ? "glibc" : "musl";
       const display = family === "macosx" && minor === "0" ? major : major + "." + minor;
-      os = `${base} ${display} ${arch === "x86_64" ? "x64" : "ARM64"}`;
+      const cpu = ({x86_64:"x64", aarch64:"ARM64", arm64:"ARM64", i686:"x86"})[arch] || arch;
+      os = `${base} ${display} ${cpu}`;
     } else {
       os = ({win32:"Windows x86", win_amd64:"Windows x64", win_arm64:"Windows ARM64"})[platform] || platform;
     }
@@ -206,6 +215,9 @@
       $("casePicker").append(extra);
     }
     $("examples").replaceChildren(el("span", tr("Replays", "历史回放")));
+    const trials = $("trials");
+    trials.href = "https://a842869143-source.github.io/wheelwindow/trials.html?lang=" +
+      (zh ? "zh" : "en") + (report.example === "repeat" ? "#cargo-xwin" : "");
     for (const r of reports) {
       if (!Object.hasOwn(labels, r.example)) continue;
       const button = el("button", tr(...labels[r.example]));
@@ -264,7 +276,7 @@
     $("legend").replaceChildren(el("span", tr("First match","首次匹配"),"ready"));
     if (hasTime()) $("legend").append(el("span",tr("Later upload","稍后上传"),"later"));
     $("legend").append(el("span",tr("No match","无匹配"),"missing"));
-    if (hasTime()) $("legend").append(tr("Spacing follows events, not elapsed time.","间距按事件排列，与实际时长不成比例。"));
+    if (hasTime()) $("legend").append(tr("Spacing follows upload order.","横轴按上传事件排列。"));
     drawLanes();
     drawDecision();
     drawFiles();
@@ -389,8 +401,8 @@
         row.base.status === "ready" ? row.base.filename : tr(...statuses[row.base.status]));
     if (row.built) fact(tr("Assembled build","构建产物"),
         row.built.status === "ready" ? row.built.filename : tr(...statuses[row.built.status]));
-    if (row.source === "wheel") facts.append(el("p",tr("This target came from a reference wheel tag.",
-      "由参考版本的 wheel 标签自动补充此环境。"),"note"));
+    if (row.source === "wheel") facts.append(el("p",tr("This target came from an observed wheel tag.",
+      "根据文件清单中的 wheel 标签自动补充此环境。"),"note"));
     if (facts.childNodes.length) detail.append(facts);
     $("copyEvidence").onclick = () => {
       const note = [`${report.release.project} ${report.release.version} / ${row.target}`];
@@ -425,6 +437,19 @@
     if (report.cutoff) msg.append(tr("  ·  Through ","  ·  截至 ") + moment(report.cutoff));
     if (report.require_sdist || report.cutoff) msg.append(tr("  ·  Source archives ","  ·  源码包 ") + summary.sdists.length);
     if (report.include_yanked) msg.append(tr("  ·  Counts yanked files","  ·  含已撤回文件"));
+    if (Array.isArray(report.equivalent_tags) && report.equivalent_tags.length) {
+      const count = report.equivalent_tags.length;
+      msg.append(tr(`  ·  Review ${count} groups with equivalent tags in the file list`,
+                    `  ·  请在清单中核对 ${count} 组兼容标签相同的文件`));
+    }
+    if (Number.isSafeInteger(report.budget?.pending)) {
+      const value = report.budget.pending.toLocaleString(zh ? "zh" : "en");
+      msg.append(tr(`  ·  ${value} pending bytes`, `  ·  待上传 ${value} 字节`));
+      if (Number.isSafeInteger(report.budget.remaining)) {
+        const bytes = report.budget.remaining.toLocaleString(zh ? "zh" : "en");
+        msg.append(tr(`  ·  ${bytes} bytes estimated remaining`, `  ·  预计剩余 ${bytes} 字节`));
+      }
+    }
     if (Object.hasOwn(sources,report.example)) {
       msg.append("  ·  ",link(sources[report.example],tr("Maintainer discussion","维护者讨论")));
     }
@@ -437,6 +462,15 @@
     $("filesTitle").textContent = tr(`File inventory (${count})`,`完整文件清单（${count}）`);
     const body = $("artifacts");
     body.replaceChildren();
+    if (Array.isArray(report.equivalent_tags) && report.equivalent_tags.length) {
+      body.append(el("h3", tr("Same build tag, wheel tags and Python requirement", "构建编号、兼容标签与 Python 版本要求相同")));
+      for (const g of report.equivalent_tags) {
+        if (!Array.isArray(g?.filenames)) continue;
+        const p = el("p",g.same_digest ? tr("Same digest", "摘要相同") : tr("Different digests", "摘要不同"));
+        for (const name of g.filenames) p.append(el("br"),el("code",name));
+        body.append(p);
+      }
+    }
     if (report.built) {
       body.append(el("h3",tr("Build compared with published files at check time","检查时刻的构建与发布文件差异")));
       if (!report.differences.length) body.append(el("p",tr("No differences found.","未发现差异。")));
@@ -463,6 +497,11 @@
         const row = el("tr");
         const cell = el("td");
         cell.append(el("code",f.filename),el("br"),el("code",f.sha256));
+        if (Number.isSafeInteger(f.size)) cell.append(el("br"),el("small", f.size.toLocaleString() + " B"));
+        if (Array.isArray(report.budget?.oversized) && report.budget.oversized.includes(f.filename))
+          cell.prepend(el("strong",tr("Over file limit ", "超出文件上限 ")));
+        if (Array.isArray(report.budget?.conflicts) && report.budget.conflicts.includes(f.filename))
+          cell.prepend(el("strong",tr("Filename conflict ", "文件名冲突 ")));
         if (f.yanked) cell.prepend(el("strong",tr("Yanked ","已撤回 ")));
         row.append(el("td",f.uploaded ? moment(f.uploaded).slice(0,19) : "—"),cell,el("td",f.requires_python || "—"));
         rows.append(row);
@@ -510,7 +549,7 @@
     }
     const repo = "https://github.com/a842869143-source/wheelwindow";
     command(tr("Install from GitHub","从 GitHub 安装"),
-      "python -m pip install " + repo + "/releases/download/v0.1.0/wheelwindow-0.1.0-py3-none-any.whl");
+      "python -m pip install " + repo + "/releases/download/v0.2.0/wheelwindow-0.2.0-py3-none-any.whl");
     if (Object.hasOwn(labels,report.example)) {
       command(tr("Replay offline","离线回放"),"wheelwindow demo " + report.example + " --html replay.html");
     }
@@ -580,7 +619,15 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href),1500);
   };
-  $("lang").onclick = () => {zh = !zh; draw();};
+  $("lang").onclick = () => {
+    zh = !zh;
+    if (location.protocol.startsWith("http")) {
+      const url = new URL(location.href);
+      url.searchParams.set("lang",zh ? "zh" : "en");
+      history.replaceState(null,"",url);
+    }
+    draw();
+  };
   $("guide").onclick = () => $("how").showModal();
   document.querySelectorAll("[data-close]").forEach(button => button.onclick = () => button.closest("dialog").close());
   $("scrub").oninput = () => {index = Number($("scrub").value); refresh();};
@@ -613,6 +660,10 @@
   }
   $("targetSearch").oninput = filterRows;
   $("group").onchange = filterRows;
+  window.addEventListener("hashchange",() => {
+    const selected = reports.find(r=>r.example && r.example === location.hash.slice(1));
+    if (selected || !location.hash) selectReport(selected || reports[0]);
+  });
 
   /*LIVE*/
   selectReport(report);

@@ -1,0 +1,8 @@
+# wheelwindow-project: doppler-dsp
+# Review these sample targets before enforcing them. This is not an upstream policy.
+# The study also uses --require-sdist.
+3.9@win_amd64
+3.9@manylinux_2_28_x86_64
+3.9@manylinux_2_28_aarch64
+3.9@macosx_11_0_arm64
+3.13@manylinux_2_28_x86_64

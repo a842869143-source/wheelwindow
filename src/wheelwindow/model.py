@@ -56,6 +56,7 @@ class File:
     requires_python: str | None = None
     uploaded: datetime | None = None
     yanked: bool = False
+    size: int | None = None
     tags: frozenset[Tag] = field(init=False, repr=False)
     name: str = field(init=False, repr=False)
     version: Version = field(init=False, repr=False)
@@ -68,6 +69,10 @@ class File:
             f"Missing or invalid SHA-256 for {self.filename}",
         )
         require(type(self.yanked) is bool, f"Invalid yank flag for {self.filename}")
+        require(
+            self.size is None or (type(self.size) is int and 0 < self.size <= 2**53 - 1),
+            f"Invalid byte size for {self.filename}",
+        )
         if self.requires_python is not None:
             value = self.requires_python
             require(
@@ -89,6 +94,7 @@ class File:
             "requires_python": self.requires_python,
             "uploaded": iso(self.uploaded),
             "yanked": self.yanked,
+            **({"size": self.size} if self.size is not None else {}),
         }
 
 
@@ -151,6 +157,7 @@ class Release:
                     row["requires_python"],
                     timestamp(when) if when is not None else None,
                     row["yanked"],
+                    row.get("size"),
                 )
             )
         return cls(obj["project"], obj["version"], obj["origin"], tuple(files))

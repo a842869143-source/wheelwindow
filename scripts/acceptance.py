@@ -6,6 +6,7 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
+from wheelwindow.budget import apply_budget, assess
 from wheelwindow.engine import Options, check
 from wheelwindow.model import Release
 from wheelwindow.sources import load
@@ -35,6 +36,22 @@ def main(dist: str, receipt: str) -> None:
         if result["failures"] != reasons or result["covered"] != ready:
             raise SystemExit(f"{label}: unexpected result {result}")
         print(label, result["covered"], result["failures"])
+    total = sum(f.size for f in build.files)
+    largest = max(f.size for f in build.files)
+    for offset in (0, -1):
+        report = check(observed, systems)
+        budget = assess(
+            observed,
+            file_limit=str(largest + offset),
+            project_limit=str(total + offset),
+            project_used="0",
+            offline=True,
+        )
+        apply_budget(report, budget)
+        expected = [] if not offset else ["file-limit", "project-limit"]
+        if report["summary"]["failures"] != expected or budget["remaining"] != offset:
+            raise SystemExit("Unexpected result for byte limits")
+        print("size headroom", offset, "bytes", expected)
 
 
 if __name__ == "__main__":

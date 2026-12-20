@@ -1,109 +1,111 @@
-# WheelWindow
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark.webp">
+      <img src="docs/images/cover-en-light.webp" width="100%" alt="WheelWindow — Catch missing Python wheels before release.">
+    </picture>
+  </a>
+</p>
 
-**Find out who lost a Python wheel, when it arrived, and whether it left your build directory.**
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1"><strong>Check PyPI</strong></a> &nbsp;·&nbsp;
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en"><strong>Explore 14 projects</strong></a> &nbsp;·&nbsp;
+  <a href="#quickstart"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
+  <a href="docs/action.md"><strong>GitHub Actions</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a> &nbsp;·&nbsp;
+  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+</p>
 
-[Check a public release](https://a842869143-source.github.io/wheelwindow/?lang=en) · [中文文档](README.zh-CN.md) · [Offline replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.1.0/WheelWindow-offline.html) · [GitHub Action](#github-action) · [Method](docs/method.md)
+WheelWindow checks the Python wheels in `dist/`, shows when each platform got a match on PyPI, and compares the published files with your build. It runs as a CLI, a GitHub Action or a [browser replay](https://a842869143-source.github.io/wheelwindow/?lang=en#delay).
 
-Five minutes after the first recorded pandas 2.2.3 upload, Linux x86-64 already had a CPython 3.12 wheel. The corresponding ARM64 wheel is timestamped **5 h 53 min 21 s** after that first file. A maintainer looking at the finished release could easily miss that gap. [Replay the eight selected targets](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) or [inspect the PyPI file records](https://pypi.org/pypi/pandas/2.2.3/json).
+**What if the previous release was missing the same wheels?** Comparing cargo-xwin 0.24.2 with 0.24.1 passes. Checking both against the same eight targets reveals three gaps. Windows x64, Windows x86 and Linux ARMv7 all return in 0.25.0.
 
-[![Replay of pandas 2.2.3 showing four Linux targets ready and four waiting for ARM64 uploads](docs/images/replay-en.png)](https://a842869143-source.github.io/wheelwindow/?lang=en#delay)
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-en-dark.webp">
+      <img src="docs/images/matrix-en-light.webp" width="100%" alt="cargo-xwin on CPython 3.12, five minutes in. The six versions cover 3, 3, 8, 5, 5 and 8 of 8 targets. In 0.22.0 five more targets match after about 45 minutes.">
+    </picture>
+  </a>
+</p>
 
-WheelWindow compares three inventories. Start with whichever ones you have.
+[Open the matrix](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin) and switch to **All uploads**. The five amber cells in 0.22.0 turn green. The gaps in 0.24.1 and 0.24.2 remain. Select any cell to share its exact version, target and cutoff.
 
-| Evidence | Question it answers |
-| --- | --- |
-| Previous release | Which Python and platform combinations had a compatible wheel? |
-| Assembled `dist/` | Did we build and collect those wheels before publishing? |
-| Published release | Did the expected files arrive with the same hashes? Was a matching wheel uploaded later? |
+## Quickstart
 
-If a target disappears from the build, check the build matrix and collection step. If the build contains a wheel that PyPI lacks, check the upload. With no build receipt, the cause stays open. The tool never uploads packages.
-
-## Try a known failure
-
-Use Python 3.10+ in a virtual environment. The CLI has one runtime dependency, [packaging](https://packaging.pypa.io/en/stable/).
-
-```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.1.0/wheelwindow-0.1.0-py3-none-any.whl
-wheelwindow demo delay --html delay.html
-```
-
-Open `delay.html` and move from **At check** to **Last file**. Select a row to copy an issue note with its filename, upload time and target. There is no server to run. The standalone report works offline.
-
-| Frozen replay | What to inspect |
-| --- | --- |
-| [`delay`](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) | Four of eight Linux targets at five minutes, all eight by the last upload. |
-| [`partial`](https://a842869143-source.github.io/wheelwindow/?lang=en#partial) | RapidFuzz 3.14.4 has three of eight selected matches, counting currently yanked files for inspection. The source archive is absent. |
-| [`recovery`](https://a842869143-source.github.io/wheelwindow/?lang=en#recovery) | 3.14.5 restores those eight matches relative to 3.14.3. |
-| [`arm`](https://a842869143-source.github.io/wheelwindow/?lang=en#arm) | The selected Autobahn release adds a free-threaded 3.14 ARM64 wheel. Standard 3.14 still lacks a match. |
-| [`floor`](https://a842869143-source.github.io/wheelwindow/?lang=en#floor) | PyArrow 18 has more files than 17. The minimum macOS tags still move up. |
-
-These replays use [frozen public metadata and linked maintenance discussions](docs/cases.md). They exercise the checker without installing those packages. The projects have no implied affiliation with WheelWindow.
-
-## Check a real release
+Use Python 3.10+ in a virtual environment. The CLI depends only on [packaging](https://packaging.pypa.io/en/stable/). The wheel is distributed through [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0).
 
 ```sh
-wheelwindow check pypi:rapidfuzz==3.14.5 --base pypi:rapidfuzz==3.14.3 --require-sdist
-wheelwindow check pypi:pandas==2.2.3 --target 3.12@manylinux_2_28_aarch64 --after 300 --html arm.html
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/wheelwindow-0.2.0-py3-none-any.whl
+wheelwindow demo repeat --html replay.html
 ```
 
-The second command should exit **1** against the recorded file set. Use `--at 2024-09-20T13:13:42Z` for a specific incident time. A later matching file is labeled `later`. The timeline uses upload order and shows actual elapsed time separately.
+Open `replay.html` locally, or [download six offline replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/WheelWindow-offline.html) without installing anything.
 
-### Before and after your own upload
+### Check a run of releases
 
-Replace `widget` and the versions below. Put a single release in a flat `dist/` directory. Gather all platform jobs before taking the snapshot.
+Start from a version you trust. Review the generated list once, then keep it in version control. Regenerating it from every build can silently accept a gap.
+
+```sh
+wheelwindow plan pypi:cargo-xwin==0.23.1 --python 3.12 -o wheels.txt
+wheelwindow history pypi:cargo-xwin --versions 0.22.0 0.23.0 0.23.1 0.24.1 0.24.2 0.25.0 --targets wheels.txt --html history.html
+```
+
+Open **`history.html`** to explore the same matrix offline. Select a cell to copy its evidence. Replace `--versions` and the version list with `--last 6` for recent stable versions. Use `check` for a pass/fail decision.
+
+### Before and after publishing
+
+Put one release in a flat `dist/` directory. Use your own project's list in `wheels.txt`. Take a receipt **before** uploading.
 
 ```sh
 wheelwindow snapshot dist/ --offline -o built.json
-wheelwindow check built.json --base pypi:widget==1.3.0 --require-sdist --html before.html
+wheelwindow check built.json --targets wheels.txt --offline
 ```
 
-Publish with your existing workflow. Keep `built.json` outside `dist/` and pass the exact receipt to the next check.
+Publish with your existing workflow. The receipt supplies the exact project and version for the next command.
 
 ```sh
-wheelwindow check pypi:widget==1.4.0 --base pypi:widget==1.3.0 --built built.json --json after.json --markdown summary.md --html after.html
+wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html after.html
 ```
 
-`--built` compares the file set, SHA-256 digests, wheel `Requires-Python` and current yank flags even when target coverage is unchanged. `--base` can point to a directory or a saved snapshot. Use `--offline` to reject all `pypi:` inputs.
-
-### Reproduce an environment
-
-```sh
-wheelwindow host -o target.json
-wheelwindow check pypi:pandas==2.2.3 --host target.json
-```
-
-The host file contains the Python version and ordered installer tags. Review it before sharing. For a one-off local check, use `--target local`. For a support contract, repeat `--target` or use `--targets targets.txt`. [Example targets](examples/targets.txt) include free-threaded Python, Windows ARM, macOS, glibc and musl. A minor version means patch zero. Use `3.12.8@win_amd64` to specify a patch.
+If a target was absent from the build, inspect the build matrix and artifact collection. If the build had it, check the upload. Even when coverage is unchanged, `--built` catches missing or unexpected files, changed SHA-256 digests, changed wheel Python requirements and yanks.
 
 ## GitHub Action
 
-Run after gathering your files. Python 3.10+ with pip and Bash must be on the runner. For reproducible use, pin the action to a reviewed commit from the [release](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.1.0).
+Try a read-only job after collecting the release files. Replace the example targets with yours. `warn` writes policy failures to the job summary and sets `passed=false`. Invalid inputs and operational errors still fail the step.
 
 ```yaml
-- name: Check the assembled release
+- name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.1.0
+  uses: a842869143-source/wheelwindow@v0.2.0
   with:
+    mode: warn
     source: dist/
     targets: |
       3.12@manylinux_2_28_aarch64
       3.13@win_amd64
-    require-sdist: 'true'
 ```
 
-The action writes a job summary and exposes `receipt`, `report`, `html`, `passed` and `lost`. Files live on the current runner. To compare across jobs, carry the receipt as a private build artifact when appropriate. [Complete two-stage example and offline mode](docs/action.md).
+[Try a manual check](examples/trial.yml) · [Carry a receipt across jobs](docs/action.md) · [Check upload sizes](docs/method.md#upload-budgets) · [Review a proposed integration](docs/pilots.md)
 
-## Read the result
+## What the evidence can tell you
 
-| Default when running `check` | Policy | Passing condition |
-| --- | --- | --- |
-| Explicit targets or host file | `require` | Every selected target has a wheel. |
-| `--base`, no explicit targets | `preserve` | At least one baseline match and none lost. Adds platform floors from reference wheels to the grid. |
-| Neither | `any` | At least one modeled target has a wheel. This is a quick inventory check. |
+| Question | Inspect the files |
+| --- | --- |
+| Was the wheel late? | [pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) had four of eight Linux matches at five minutes. The 3.12 ARM64 wheel arrived after 5 h 53 min. |
+| Did the same number of files cover the same targets? | [SedonaDB](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sedonadb) listed 35 files in both versions. Eight previously matching targets lost coverage. |
+| Can a different filename still work? | [sgp4](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sgp4) has a `cp311-abi3` wheel that matches ordinary CPython 3.14. |
 
-Override with `--policy`. Receipt and sdist requirements are additional conditions. **0** means the chosen policy passed, **1** means a check failed, **2** means input or operation error. `demo` returns 0 when it reproduces the saved outcome, including expected failures.
+These are selected examples from public metadata. The projects have no implied affiliation. A match checks tags, `Requires-Python`, time and current yank flags. Installability, dependencies, native libraries, deleted files and historical yank states are outside scope. [Read the method](docs/method.md) or [reproduce the 40-project study](study/README.md).
 
-A wheel match only checks tags and the file's Python requirement. It cannot prove that native libraries load, dependencies resolve or an sdist builds. Snapshot yank flags apply throughout the replay. Deleted files, previous yank states and mirror delays are unknown. Read the [scope and failure codes](docs/method.md) before making a check mandatory.
+<details>
+<summary><strong>Policies, exit codes and exact environments</strong></summary>
 
-## Contribute
+- Explicit targets default to `require`. Every listed target must match. A minor version means patch zero. Use `3.12.8@win_amd64` for an exact patch or `3.14t` for free-threaded Python.
+- With just a baseline, `preserve` requires a nonempty baseline and zero lost matches. With neither, `any` accepts one match on a modeled target. Add `--require-sdist` if you ship a source archive.
+- `check` returns **0** on success, **1** on a policy failure and **2** on an input or operational error. `history` is informational. `demo` returns 0 when it reproduces a saved result, including an expected failure.
+- Run `wheelwindow host -o host.json` on the affected system, review the file, then use `wheelwindow check pypi:pandas==2.2.3 --host host.json`. For the current machine use `--target local`.
 
-Found a discrepancy? Share a public version and a target, ideally with the smallest pair of filenames that exposes it. [Contribution guide](CONTRIBUTING.md) · [Security and privacy](SECURITY.md) · [Release history](CHANGELOG.md) · [MIT license](LICENSE)
+</details>
+
+[Replay notes](docs/cases.md) · [Contributing](CONTRIBUTING.md) · [Privacy](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)

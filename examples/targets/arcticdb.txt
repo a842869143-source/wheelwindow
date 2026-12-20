@@ -1,0 +1,9 @@
+# wheelwindow-project: arcticdb
+# Review these sample targets before enforcing them. This is not an upstream policy.
+3.13@win_amd64
+3.14@win_amd64
+3.13@manylinux_2_17_x86_64
+3.14@manylinux_2_17_x86_64
+3.13@macosx_15_0_arm64
+3.14@macosx_15_0_arm64
+3.12@win_amd64

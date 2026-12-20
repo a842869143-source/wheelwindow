@@ -66,14 +66,33 @@ jobs:
           wheelwindow demo delay --html example.html
           python scripts/check_preview.py
           python scripts/build_site.py --check --offline WheelWindow-offline.html
+          python scripts/build_trials.py --check
       - name: Check release with the local action
         uses: ./
         id: audit
         with:
           source: dist/
           targets-file: examples/targets.txt
+          file-limit: 1MiB
           require-sdist: 'true'
           offline: 'true'
+      - name: Exercise a non-blocking check on an incomplete release
+        uses: ./
+        id: advisory
+        with:
+          source: src/wheelwindow/samples/cargo-xwin-0.24.2.json
+          targets-file: examples/targets/cargo-xwin.txt
+          mode: warn
+          offline: 'true'
+      - name: Verify the outcome and the three gaps
+        env:
+          PASSED: ${{ steps.advisory.outputs.passed }}
+          MISSING: ${{ steps.advisory.outputs.missing }}
+          READY: ${{ steps.audit.outputs.passed }}
+        run: |
+          test "$READY" = true
+          test "$PASSED" = false
+          test "$MISSING" = 3
       - name: Positive and negative handoff tests
         run: python scripts/acceptance.py dist "${{ steps.audit.outputs.receipt }}"
       - name: Print digests for independent release verification

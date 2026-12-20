@@ -1,0 +1,22 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "cargo-xwin",
+  "version": "0.23.0",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "cargo_xwin-0.23.0-py3-none-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl",
+      "sha256": "2e27cb6184da9ce59b1f43d4958bd50d760776f304d3e6df444f6bc8a279a4bd",
+      "requires_python": null,
+      "uploaded": "2026-06-16T15:21:29.974585Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.23.0-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "30bfc2229c716dfa1b263337a10d009ecdbf97b8ae4e1139f638248c57f584ab",
+      "requires_python": null,
+      "uploaded": "2026-06-16T15:21:32.062930Z",
+      "yanked": false
+    }
+  ]
+}

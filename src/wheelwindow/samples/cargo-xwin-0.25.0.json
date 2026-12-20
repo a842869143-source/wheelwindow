@@ -1,0 +1,57 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "cargo-xwin",
+  "version": "0.25.0",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl",
+      "sha256": "5141f373cbf0b196ef5f062771abd53384f9217d5c0a641ffb6c926866dc48e7",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:16.359886Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-manylinux1_i686.manylinux_2_5_i686.whl",
+      "sha256": "2239cb1ee7cd19f637504d3d303a3ea069f0ca31d26a921d0194e8a843e8af72",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:18.223736Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "66b63da76bffe0d695380eaf924e23cb5a246997d6c278eacb90043c3254c093",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:19.716493Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "dd1bf5201dc759863259a098c6bef445d5fbdb73268ee2600ac99a306e1c6057",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:21.163962Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl",
+      "sha256": "594d337f311a1895f2a9b58a14e814a7d9de51e5e6088a7251e8df64228f6fe9",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:23.227885Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-win32.whl",
+      "sha256": "9c8988d4c699c135a2e69dab38148a73bc33a6b1278051d094c09f78d5faab40",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:24.448390Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.25.0-py3-none-win_amd64.whl",
+      "sha256": "761ff7e97081bf1abb1b6767a87dddf8cc747d613498c7febf760c6a50f38154",
+      "requires_python": null,
+      "uploaded": "2026-12-13T05:37:25.884542Z",
+      "yanked": false
+    }
+  ]
+}

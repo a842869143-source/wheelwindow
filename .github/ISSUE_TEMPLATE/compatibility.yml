@@ -31,4 +31,4 @@ body:
     id: version
     attributes:
       label: WheelWindow version and interface
-      placeholder: 0.1.0 CLI, GitHub Action or browser preview
+      placeholder: 0.2.0 CLI, GitHub Action or browser preview

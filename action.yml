@@ -6,8 +6,17 @@ branding:
   icon: package
 inputs:
   source:
-    description: 'A distribution directory, snapshot path, or pypi:project==version.'
+    description: 'A distribution directory, snapshot path, pypi:project==version or pypi:from-build with built.'
     required: true
+  mode:
+    description: 'enforce fails on policy violations. warn records them without blocking. Operational errors always fail.'
+    default: 'enforce'
+  file-limit:
+    description: 'Maximum size per staged file, e.g. 100MiB.'
+  project-limit:
+    description: 'Maximum total size after upload, e.g. 10GiB. Requires project-used.'
+  project-used:
+    description: 'Current usage as a byte count or size. Set pypi to estimate from public metadata.'
   base:
     description: 'Previous version as a snapshot, distribution directory or pypi:project==version.'
   built:
@@ -42,6 +51,12 @@ outputs:
   lost:
     description: Number of previously covered targets that lost their wheel
     value: ${{ steps.check.outputs.lost }}
+  missing:
+    description: Number of missing required targets
+    value: ${{ steps.check.outputs.missing }}
+  differences:
+    description: Number of differences from the build receipt
+    value: ${{ steps.check.outputs.differences }}
 runs:
   using: composite
   steps:
@@ -50,6 +65,10 @@ runs:
       shell: bash
       env:
         WW_SOURCE: ${{ inputs.source }}
+        WW_MODE: ${{ inputs.mode }}
+        WW_FILE_LIMIT: ${{ inputs.file-limit }}
+        WW_PROJECT_LIMIT: ${{ inputs.project-limit }}
+        WW_PROJECT_USED: ${{ inputs.project-used }}
         WW_BASE: ${{ inputs.base }}
         WW_BUILT: ${{ inputs.built }}
         WW_TARGETS: ${{ inputs.targets }}

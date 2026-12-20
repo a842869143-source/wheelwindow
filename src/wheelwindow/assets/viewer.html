@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10162f">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; img-src data:; connect-src __NETWORK__; base-uri 'none'; form-action 'none';">
 <meta name="description" content="Compare Python wheel coverage before and after a release. Replay the upload order and see exactly when each Python and platform combination got a wheel.">
+<!-- live-assets -->
 <title>WheelWindow — Python wheel release inspector</title>
 <style>/*CSS*/</style>
 </head>
@@ -25,11 +27,19 @@
 </svg>
 <header><div class="wrap head">
   <a class="brand" href="https://github.com/a842869143-source/wheelwindow" target="_blank" rel="noreferrer">
-    <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="none" stroke="#182e45" stroke-width="8" stroke-dasharray="75 34" transform="rotate(-18 22 22)"/><path d="M22 2v12M9.5 6.5l7.7 9.5M3.4 15l11.4 4.3" stroke="#008979" stroke-width="4"/><circle cx="22" cy="22" r="5" fill="#008979"/></svg>
+    <svg viewBox="0 0 48 48" width="31" height="31" aria-hidden="true">
+      <defs><linearGradient id="rim" x1="3" y1="0" x2="44" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#3de2bc"/><stop offset=".45" stop-color="#1baabb"/><stop offset="1" stop-color="#5254e6"/></linearGradient></defs>
+      <g fill="none" stroke-width="8" transform="rotate(-30 24 24)">
+        <circle cx="24" cy="24" r="19.5" stroke="url(#rim)" stroke-dasharray="19 5.5 19 5.5 19 5.5 19 30"/>
+        <circle cx="24" cy="24" r="19.5" stroke="#ff9560" stroke-dasharray="19 200" stroke-dashoffset="-98"/>
+        <circle cx="24" cy="24" r="9" stroke="#6470ec" stroke-width="6" stroke-dasharray="40 20"/>
+      </g>
+    </svg>
     <span>WheelWindow</span>
-    <small data-t="Python release inspector|Python 发版检查"></small>
+    <small data-t="Upload replay|上传回放"></small>
   </a>
   <nav aria-label="Tools">
+    <a id="trials" data-t="Release history|多版本实测" href="https://a842869143-source.github.io/wheelwindow/trials.html"></a>
     <button id="guide" class="quiet" data-t="Use the CLI|命令行用法"></button>
     <button id="lang" class="quiet"></button>
     <button id="openBtn" data-title="Open a local WheelWindow report|打开本地 WheelWindow 报告"><svg><use href="#open"/></svg><span data-t="Open JSON|打开报告"></span></button>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#10162f">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; img-src data:; font-src __FONT__; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WheelWindow • Python wheel release history</title>
+<meta name="description" content="Replay Python wheel uploads. Compare platforms across releases and inspect filenames.">
+<!-- social -->
+<meta property="og:title" content="WheelWindow • Python wheel release history">
+<meta property="og:image" content="https://a842869143-source.github.io/wheelwindow/images/social.png">
+<meta property="og:description" content="Which Python wheels arrived late? Which never matched? Explore 67 releases using frozen PyPI metadata.">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end social -->
+<link rel="icon" href="__MARK__">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="yes" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="yank" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-3-2 2-2a4.95 4.95 0 1 1 7 7l-3 3M6 9l-3 3a4.95 4.95 0 0 0 7 7l2-2"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6h11v11"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m8 0h8"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://github.com/a842869143-source/wheelwindow"><img src="__MARK__" alt="" width="31" height="31">WheelWindow</a>
+    <nav>
+      <a id="history" aria-current="page" href="trials.html" data-t="Release history|多版本实测"></a>
+      <a id="replay" href="index.html" data-t="Upload replay|上传回放"></a>
+    </nav>
+    <div class="header-right">
+      <a class="repo" href="https://github.com/a842869143-source/wheelwindow">GitHub<svg><use href="#external"/></svg></a>
+      <button id="lang"></button>
+      <a id="query" href="index.html?check=1"><svg><use href="#search"/></svg><span data-t="Check PyPI|查询 PyPI"></span></a>
+    </div>
+  </div>
+  <div class="wrap lead">
+    <div class="flight"><img src="__WHEEL__" alt="" width="760" height="595"></div>
+    <div class="switcher">
+      <label class="pick">
+        <span id="name"></span><svg><use href="#right"/></svg>
+        <select id="project"></select>
+      </label>
+      <button id="prev"><svg><use href="#right"/></svg></button>
+      <button id="next"><svg><use href="#right"/></svg></button>
+      <span id="count"></span>
+    </div>
+    <h1 id="headline"></h1>
+    <p id="intro"></p>
+  </div>
+</header>
+<noscript>Enable JavaScript to view these snapshots or download the <a href="https://github.com/a842869143-source/wheelwindow/tree/main/study">study data</a>.</noscript>
+<main class="wrap">
+  <div class="workspace">
+    <section class="paper board" aria-labelledby="boardTitle">
+      <div class="tools">
+        <h2 id="boardTitle"><svg><use href="#layers"/></svg><span data-t="Target coverage|环境覆盖情况"></span></h2>
+        <div id="cutoffs" class="segmented" role="group">
+          <button data-time="300" data-t="+5 min|5 分钟"></button>
+          <button data-time="3600" data-t="+1 hr|1 小时"></button>
+          <button data-time="all" data-t="All uploads|全部上传"></button>
+        </div>
+      </div>
+      <p id="hint" data-t="↔ Scroll across to compare versions. Select a cell for details.|↔ 左右滑动对比版本，点选单元格查看依据。" hidden></p>
+      <div class="grid-scroll">
+        <table id="matrix" aria-labelledby="boardTitle" aria-describedby="help"></table>
+      </div>
+      <div class="legend">
+        <span><i class="ok"><svg><use href="#yes"/></svg></i><span data-t="Matched|已匹配"></span></span>
+        <span><i class="late"><svg><use href="#time"/></svg></i><span data-t="Arrived later|稍后上传"></span></span>
+        <span><i class="gap"><svg><use href="#minus"/></svg></i><span data-t="No match|未匹配"></span></span>
+        <span id="yankKey"><i class="yanked"><svg><use href="#yank"/></svg></i><span data-t="Yanked|已撤回"></span></span>
+        <span id="help" data-t="Select a cell for details|点选单元格查看依据"></span>
+      </div>
+    </section>
+    <aside class="paper inspect" aria-labelledby="details">
+      <div class="top"><h2 id="details" data-t="File evidence|匹配依据"></h2>
+        <button id="share"><svg><use href="#link"/></svg><span data-t="Share|分享"></span></button>
+      </div>
+      <div id="evidence" aria-live="polite"></div>
+      <a id="pypi" target="_blank" rel="noreferrer"><span data-t="View files on PyPI|查看 PyPI 文件"></span><svg><use href="#external"/></svg></a>
+    </aside>
+  </div>
+  <p id="scope" data-t="Each column starts at its first listed upload. Times show the first eligible match, rounded down. Current yank flags apply. The selected targets are examples. Runtime behavior was not tested.|每列从该版本首个现存文件起算，时间向下取整，表示首次匹配。按快照中的撤回标记判断。示例环境由我们选取，未测试实际运行。"></p>
+  <section class="try">
+    <div>
+      <h2 data-t="Try the same check|复现这次检查"></h2>
+      <p id="why"></p>
+      <div class="links">
+        <a id="issue" target="_blank" rel="noreferrer"><span data-t="Related issue|相关讨论"></span><svg><use href="#external"/></svg></a>
+        <a id="workflow" target="_blank" rel="noreferrer"><span data-t="Reviewed workflow|参考发布流程"></span><svg><use href="#external"/></svg></a>
+      </div>
+    </div>
+    <div class="commands">
+      <div class="command-head">
+        <div class="segmented" id="snippets" role="group">
+          <button data-kind="cli"><svg><use href="#terminal"/></svg>CLI</button>
+          <button data-kind="ci">GitHub Actions</button>
+        </div>
+        <button id="copyCode"><svg><use href="#copy"/></svg><span data-t="Copy|复制"></span></button>
+      </div>
+      <pre><code id="code"></code></pre>
+      <div class="command-foot">
+        <a id="downloadList"><svg><use href="#download"/></svg><span></span></a>
+        <a id="more" href="https://github.com/a842869143-source/wheelwindow#quickstart"><span data-t="Install|安装"></span><svg><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <p id="note"></p>
+  <footer>
+    <span id="edition"></span>
+    <a href="https://github.com/a842869143-source/wheelwindow/tree/main/study" data-t="Data &amp; method|数据与方法"></a>
+    <a href="https://github.com/a842869143-source/wheelwindow" class="github">GitHub<svg><use href="#external"/></svg></a>
+  </footer>
+</main>
+<dialog id="fallback"><button id="close" data-t="Close|关闭"></button><textarea readonly id="text"></textarea></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -47,7 +47,20 @@ def main() -> None:
     core = (ROOT / "scripts/preview.js").read_text("utf8")
     ui = (ROOT / "scripts/web_query.js").read_text("utf8").replace("/*CATALOG*/", data)
     reports = [demo(case) for case in CASES]
-    page = html(reports, live_script=core + "\n" + ui)
+    # Serve type and social art only on Pages. Exported reports are self-contained.
+    live = (
+        '<link rel="icon" href="images/mark.svg">\n'
+        '<meta property="og:image" content="https://a842869143-source.github.io/'
+        'wheelwindow/images/social.png">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        "<style>@font-face{font-family:Space;font-weight:300 700;font-display:swap;"
+        "src:url(type/space-grotesk-latin.woff2) format('woff2')}</style>"
+    )
+    page = (
+        html(reports, live_script=core + "\n" + ui)
+        .replace("img-src data:", "font-src 'self'; img-src 'self' data:")
+        .replace("<!-- live-assets -->", live)
+    )
     path = ROOT / "docs/index.html"
     if args.check:
         if path.read_text("utf8") != page:

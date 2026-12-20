@@ -1,0 +1,6 @@
+# wheelwindow-project: lancedb
+# Review these sample targets before enforcing them. This is not an upstream policy.
+3.12@win_amd64
+3.12@manylinux_2_28_x86_64
+3.12@manylinux_2_28_aarch64
+3.12@macosx_11_0_arm64

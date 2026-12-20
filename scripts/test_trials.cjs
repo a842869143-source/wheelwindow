@@ -1,0 +1,191 @@
+// Optional browser checks against static Pages files. Add --screenshots to render README art.
+const {chromium} = require("playwright");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs");
+const {execFileSync} = require("node:child_process");
+const {pathToFileURL} = require("node:url");
+const root = path.resolve(__dirname,"..");
+const local = pathToFileURL(path.join(root,"docs/trials.html")).href;
+const cases = JSON.parse(fs.readFileSync(path.join(root,"study/projects.json"),"utf8"));
+const archive = JSON.parse(fs.readFileSync(path.join(root,"study/matches.json"),"utf8"));
+const releaseLink = "https://a842869143-source.github.io/wheelwindow/trials.html";
+
+function standalone(after) {
+  const snapshots=cases["cargo-xwin"].versions.map(v=>"src/wheelwindow/samples/cargo-xwin-"+v+".json");
+  return execFileSync(process.env.PYTHON || "python",[
+    "-B","-X","utf8","-m","wheelwindow","history",...snapshots,"--offline",
+    "--targets","examples/targets/cargo-xwin.txt","--after",String(after),"--html","-"
+  ],{cwd:root,encoding:"utf8",env:{...process.env,PYTHONPATH:path.join(root,"src")}});
+}
+
+async function artwork(browser) {
+  // A compact export of the real table. No hand-transcribed results or interactive controls.
+  const sharp = require("sharp");
+  for (const lang of ["en","zh"]) for (const colorScheme of ["light","dark"]) {
+    const p = await browser.newPage({colorScheme,deviceScaleFactor:2,viewport:{width:1280,height:900}});
+    await p.goto(local+"?lang="+lang+"#cargo-xwin");
+    await p.evaluate(async lang=>{
+      await document.fonts.ready;
+      const element = document.querySelector(".board");
+      const title = document.querySelector("#boardTitle span");
+      title.textContent = "cargo-xwin";
+      const sub = document.createElement("span");
+      sub.textContent = lang==="zh" ? "CPython 3.12   /   上传 5 分钟后" : "CPython 3.12   /   5 min after first upload";
+      sub.className = "subtitle";
+      title.parentElement.append(sub);
+      element.querySelector(".segmented").remove();
+      document.querySelector("thead th:first-child").textContent = lang==="zh" ? "匹配数" : "Matched";
+      document.querySelectorAll("tbody th small").forEach(node=>node.remove());
+      document.querySelectorAll(".focused").forEach(node=>node.classList.remove("focused"));
+      document.querySelectorAll("td button").forEach(node=>node.removeAttribute("aria-pressed"));
+      const key = element.querySelector(".legend");
+      key.querySelector("#help").remove();
+      element.querySelector(".tools").append(key);
+      document.querySelectorAll("body > *:not(.symbols)").forEach(node=>node.remove());
+      document.body.append(element);
+      const style = document.createElement("style");
+      style.textContent = [
+        "body{background:transparent!important}",
+        ".board{width:880px;box-shadow:none;padding:17px 19px 15px;border-radius:16px}",
+        ".tools{padding:0 3px 13px;border-bottom:1px solid var(--line)}",
+        ".grid-scroll{margin:7px -3px 0} .legend{border:0;padding:0;margin:0;font-size:13px}",
+        "#boardTitle{font-size:22px}.subtitle{font:500 14px system-ui,sans-serif;color:var(--sub);letter-spacing:0;margin-left:5px}",
+        "th,td{padding:2px 3px;font-size:14px}th:first-child{width:157px}thead th{font-size:16px}",
+        "thead th:first-child{padding-top:18px;font-size:14px}thead th small{font-size:13px}",
+        "td button{height:26px;border-radius:6px;font-size:14px}"
+      ].join("\n");
+      document.head.append(style);
+      await document.fonts.ready;
+    },lang);
+    const name = "matrix-"+lang+"-"+colorScheme+".webp";
+    const image = await p.locator(".board").screenshot({omitBackground:true});
+    const dest = path.join(root,"docs/images",name);
+    const data = await sharp(image).webp({lossless:true,effort:6}).toFile(dest);
+    console.log(name,data.width,data.height,data.size);
+    await p.close();
+  }
+}
+
+async function run() {
+  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||"chrome",headless:true,chromiumSandbox:true});
+  try {
+    const p=await browser.newPage({locale:"en-US",viewport:{width:1440,height:980}});
+    p.setDefaultTimeout(5000);
+    const errors=[], network=[];
+    p.on("pageerror",e=>errors.push(e.message));
+    p.on("console",m=>{if (m.type()==="error") errors.push(m.text());});
+    await p.route(/^https?:\/\//,route=>{
+      network.push(route.request().url());
+      return route.abort();
+    });
+    await p.addInitScript(()=>{
+      Object.defineProperty(navigator,"clipboard",{value:{writeText:async value=>{window.copied=value;}}});
+    });
+    await p.goto(local+"?lang=en");
+    const text=s=>p.locator(s).innerText();
+    const headers=()=>p.locator("thead small").allTextContents();
+    const switchTo=key=>p.selectOption("#project",key);
+    const cutoff=value=>p.click('[data-time="'+value+'"]');
+    const copy=async selector=>{await p.click(selector);return p.evaluate(()=>window.copied);};
+    assert.deepEqual((await headers()).slice(1),["3 / 8","3 / 8","8 / 8","5 / 8","5 / 8","8 / 8"]);
+    assert((await text("#evidence")).includes("Windows x64"));
+    await cutoff("3600");
+    assert.equal((await headers())[1],"8 / 8");
+    assert.equal(await p.locator("td .gap").count(),11);
+    await cutoff("300");
+    assert.equal(await p.locator("td .late").count(),5);
+    const active = "td button[aria-pressed=true]";
+    await p.locator(active).press("ArrowRight");
+    assert((await text("#evidence")).includes("win_amd64.whl"));
+    await p.locator(active).press("ArrowDown");
+    assert((await text("#evidence")).includes("win32.whl"));
+    await p.click("#lang");
+    assert((await text("#evidence")).includes("首次匹配"));
+    const shared = await copy("#share");
+    assert(shared.startsWith(releaseLink+"?lang=zh"));
+    await p.goto(shared.replace(releaseLink,local));
+    assert((await text("#evidence")).includes("win32.whl"));
+    await p.click("#prev");
+    assert.equal(await text("#name"),"sgp4");
+    assert((await text("#evidence")).includes("cp311-abi3"));
+    await p.click("#next");
+    assert.equal(await text("#name"),"cargo-xwin");
+    await switchTo("lancedb");
+    assert((await text("#evidence")).includes("+88:05:52"));
+    await cutoff("all");
+    assert((await text("#evidence")).includes("已匹配"));
+    await switchTo("rapidfuzz");
+    assert.equal(await p.locator("td .yanked").count(),7);
+    await switchTo("grimp");
+    await p.locator("tbody tr").first().locator("button").nth(2).click();
+    assert((await text("#evidence")).includes("42"));
+    let count=0, layouts=0;
+    for (const [name, sample] of Object.entries(cases)) {
+      await switchTo(name);
+      const {targets,releases}=archive[name];
+      const list=decodeURIComponent((await p.locator("#downloadList").getAttribute("href")).split(",")[1]);
+      assert.equal(list,fs.readFileSync(path.join(root,"examples/targets",name+".txt"),"utf8").replaceAll("\r\n","\n"));
+      await p.click('[data-kind="ci"]');
+      const action = await copy("#copyCode");
+      assert(action.includes("mode: warn") && action.includes("targets-file: "+name+".txt"));
+      assert.equal(action.includes("require-sdist"),sample.sdist);
+      await p.click('[data-kind="cli"]');
+      for(const value of ["300","3600","all"]){
+        await cutoff(value);
+        const actual=await p.locator("td button").evaluateAll(buttons=>buttons.map(b=>b.className));
+        const expected=targets.flatMap((_,i)=>sample.versions.map(v=>{
+          const release=releases[v], [filename,utc]=release.cells[i];
+          if (!filename) return utc==="yanked" || release.files===release.yanked ? "yanked":"gap";
+          return value!=="all" && Date.parse(utc)-Date.parse(release.first)>Number(value)*1000 ? "late":"ok";
+        }));
+        assert.deepEqual(actual,expected,name+" at "+value);
+        count+=actual.length;
+        const command=await copy("#copyCode");
+        assert(command.includes("history pypi:"+name+" --versions "+sample.versions.join(" ")));
+        assert(command.endsWith("--html "+name+"-history.html"));
+        assert.equal(command.includes("--require-sdist"),sample.sdist);
+      }
+      for (const width of [1440,1100,1051,930,765,621,600,390,360,320]) {
+        await p.setViewportSize({width,height:900});
+        const problems=await p.evaluate(()=>{
+          const result=[];
+          if (document.documentElement.scrollWidth>window.innerWidth) result.push("document");
+          for(const node of document.querySelectorAll(".switcher,th:first-child,.top,.command-head,.tools,nav")) {
+            if (node.scrollWidth>node.clientWidth+2) result.push(node.className||node.tagName);
+          }
+          return result;
+        });
+        assert.deepEqual(problems,[],name+" at "+width);
+        layouts++;
+      }
+      await p.setViewportSize({width:1280,height:950});
+      await p.click("#lang");
+    }
+    assert.equal(count,1533);
+    for(const after of [0,300,3600,1234567890]) {
+      const raw = standalone(after);
+      assert(raw.includes("connect-src 'none'"));
+      assert(!raw.includes("@font-face"));
+      assert(!raw.includes("og:image"));
+      await p.goto("about:blank");
+      await p.setContent(raw);
+      assert.equal(await text("#headline"),"cargo-xwin");
+      assert(await p.locator("#query").isHidden());
+      assert(await p.locator(".try").isHidden());
+      assert(await p.locator(".flight img").evaluate(img=>img.naturalWidth>0));
+      assert.equal(await p.locator("#cutoffs [aria-pressed=true]").getAttribute("data-time"),String(after));
+      const note = await copy("#share");
+      assert(note.includes("cargo-xwin 0.25.0"));
+      assert(note.includes("+"+after+"s"));
+      assert(!note.includes("https://"));
+      await cutoff("all");
+      assert.deepEqual((await headers()).slice(1),["8 / 8","3 / 8","8 / 8","5 / 8","5 / 8","8 / 8"]);
+    }
+    assert.deepEqual(network,[]);
+    assert.deepEqual(errors,[]);
+    console.log(count+" matching states, "+layouts+" layouts, 14 CLI and Action recipes, target files, deep links, keyboard and offline HTML passed.");
+    if (process.argv.includes("--screenshots")) await artwork(browser);
+  } finally { await browser.close(); }
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

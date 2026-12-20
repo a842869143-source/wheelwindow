@@ -1,0 +1,9 @@
+# wheelwindow-project: rapidfuzz
+# Review these sample targets before enforcing them. This is not an upstream policy.
+# The study also uses --require-sdist.
+3.12@manylinux_2_31_armv7l
+3.12@musllinux_1_2_armv7l
+3.12@manylinux_2_39_riscv64
+3.12@musllinux_1_2_riscv64
+3.12@manylinux_2_28_x86_64
+3.12@win_amd64

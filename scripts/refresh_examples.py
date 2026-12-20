@@ -17,6 +17,12 @@ SAMPLES = (
     "pyarrow==17.0.0",
     "pyarrow==18.0.0",
     "pandas==2.2.3",
+    "cargo-xwin==0.22.0",
+    "cargo-xwin==0.23.0",
+    "cargo-xwin==0.23.1",
+    "cargo-xwin==0.24.1",
+    "cargo-xwin==0.24.2",
+    "cargo-xwin==0.25.0",
 )
 
 

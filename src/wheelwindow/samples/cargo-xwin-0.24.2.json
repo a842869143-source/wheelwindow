@@ -1,0 +1,36 @@
+{
+  "schema": "wheelwindow.snapshot/v1",
+  "project": "cargo-xwin",
+  "version": "0.24.2",
+  "origin": "pypi",
+  "files": [
+    {
+      "filename": "cargo_xwin-0.24.2-py3-none-macosx_10_12_universal2.macosx_10_12_x86_64.macosx_11_0_arm64.whl",
+      "sha256": "40d107ecc917a50de8f1806a45c327ba71aec5c5af1b85147dad8d0451e67d3a",
+      "requires_python": null,
+      "uploaded": "2026-11-26T12:13:11.534867Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.24.2-py3-none-manylinux1_i686.manylinux_2_5_i686.whl",
+      "sha256": "95174bdba5c997c6cfd6fd856500e64ff1fb4ad20a8f7a9f9dddfc35a22a3eff",
+      "requires_python": null,
+      "uploaded": "2026-11-26T12:13:13.518812Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.24.2-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "c6af455be8b06dbbebad89b029a18eb7d428997dcfbd659b94d0222240de0ea2",
+      "requires_python": null,
+      "uploaded": "2026-11-26T12:13:14.915690Z",
+      "yanked": false
+    },
+    {
+      "filename": "cargo_xwin-0.24.2-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "sha256": "fc042ced6d4e1d5e56b2f471c934a672e2d3489450a40d6e4fd8c1b5ce4c3cc5",
+      "requires_python": null,
+      "uploaded": "2026-11-26T12:13:16.371510Z",
+      "yanked": false
+    }
+  ]
+}

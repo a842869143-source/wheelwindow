@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <title>WheelWindow</title>
+  <defs>
+    <linearGradient id="rim" x1="3" y1="0" x2="44" y2="45" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3de2bc"/><stop offset=".45" stop-color="#1baabb"/><stop offset="1" stop-color="#5254e6"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="8" transform="rotate(-30 24 24)">
+    <circle cx="24" cy="24" r="19.5" stroke="url(#rim)" stroke-dasharray="19 5.5 19 5.5 19 5.5 19 30"/>
+    <circle cx="24" cy="24" r="19.5" stroke="#ff9560" stroke-dasharray="19 200" stroke-dashoffset="-98"/>
+    <circle cx="24" cy="24" r="9" stroke="#6470ec" stroke-width="6" stroke-dasharray="40 20"/>
+  </g>
+</svg>

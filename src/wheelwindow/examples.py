@@ -60,6 +60,25 @@ CASES = {
         "options": Options(),
         "expected": (4, 4, 0, False),
     },
+    "repeat": {
+        "name": "cargo-xwin-0.24.2",
+        "base": "cargo-xwin-0.23.1",
+        "targets": [
+            f"3.12@{platform}"
+            for platform in (
+                "win_amd64",
+                "win32",
+                "manylinux_2_17_armv7l",
+                "manylinux_2_17_aarch64",
+                "manylinux_2_5_i686",
+                "manylinux_2_5_x86_64",
+                "macosx_11_0_arm64",
+                "macosx_10_12_x86_64",
+            )
+        ],
+        "options": Options(),
+        "expected": (5, 3, 0, False),
+    },
 }
 
 

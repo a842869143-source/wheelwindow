@@ -86,6 +86,9 @@ async function run() {
       assert((await text("#boardTitle")).startsWith(title));
     }
     assert((await text("#evidence")).includes("3.12@macosx_12_0_x86_64"));
+    await example(5);
+    assert((await text("#boardTitle")).startsWith("5 of 8"));
+    assert((await text("#title")).includes("cargo-xwin"));
     await p.click("#guide");
     assert(await p.locator("#how").isVisible());
     await p.keyboard.press("Escape");
@@ -106,7 +109,7 @@ async function run() {
     await p.fill("#targetSearch","");
     await p.selectOption("#group","all");
     await p.click("#more");
-    assert.equal(await text("#pageCount"),"2 / 10");
+    assert.equal(await text("#pageCount"),"2 / "+Math.ceil(JSON.parse(raw).rows.length/10));
     await p.click("#back");
     await upload("{}");
     await p.locator("#notice").waitFor();
@@ -154,8 +157,15 @@ async function run() {
     assert.equal(await p.locator(".run").count(),8);
     assert(await p.locator("#liveBtn").isHidden());
     assert.equal(requests.length,2);
+    await p.goto(pageURL+"?lang=zh&check=1#repeat");
+    assert(await p.locator("#lookup").isVisible());
+    await p.keyboard.press("Escape");
+    assert((await text("#title")).includes("cargo-xwin"));
+    await p.goto(pageURL+"?lang=zh&check=1#delay");
+    await p.waitForFunction(()=>document.title.includes("pandas"));
+    assert.equal(requests.length,2);
     assert.deepEqual(errors,[]);
-    console.log("Viewer passed: slider, five replays, local imports, evidence, filters, query, 18 layouts and offline view.");
+    console.log("Viewer passed: slider, six replays, local imports, evidence, filters, query, 18 layouts and offline view.");
   } finally {
     await browser.close();
   }
