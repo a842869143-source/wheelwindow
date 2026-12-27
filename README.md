@@ -18,8 +18,12 @@ WheelWindow checks the wheels in `dist/` against PyPI and shows when each platfo
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
     <picture>
+      <source media="(prefers-reduced-motion: no-preference) and (max-width: 680px) and (prefers-color-scheme: dark), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark-small.svg#play">
+      <source media="(prefers-reduced-motion: no-preference) and (max-width: 680px), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-en-light-small.svg#play">
       <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark-small.svg">
       <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-en-light-small.svg">
+      <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark.svg#play">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="docs/images/coverage-en-light.svg#play">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark.svg">
       <img src="docs/images/coverage-en-light.svg" width="100%" alt="cargo-xwin on CPython 3.12. In an hour, 0.22.0 goes from 3 to 8 matches. Versions 0.24.1 and 0.24.2 stay at 5 of 8. All eight match again in 0.25.0. Open the six-release comparison.">
     </picture>

@@ -1,5 +1,6 @@
 // Generate the README example from the same first-match inventory as the viewer.
-// No script, network requests or timers are necessary inside the SVG.
+// The outer <picture> selects #play when motion is welcome. An embedded SVG
+// can see a different motion preference than its host page. Plain URLs stay still.
 const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
@@ -88,7 +89,7 @@ function make(zh, mobile, dark) {
       const enter = steps[i],
         leave = steps[i + 1] ?? 100;
       css.push(
-        `.${cls}{animation:${cls} 11s steps(1,end) 2 both}@keyframes ${cls}{` +
+        `svg:target .${cls}{animation:${cls} 11s steps(1,end) 2 both}@keyframes ${cls}{` +
           (i === 0 ? "" : "0%{opacity:0}") +
           `${enter}%{opacity:1}` +
           (leave < 100 ? `${leave}%,100%{opacity:0}` : "100%{opacity:1}") +
@@ -112,7 +113,7 @@ function make(zh, mobile, dark) {
     const key = "arrival" + platform;
     const tick = steps[cuts.indexOf(Math.ceil(at))];
     css.push(
-      `.${key}{animation:${key} 11s steps(1,end) 2 both}@keyframes ${key}{0%{opacity:0}${tick}%,100%{opacity:1}}`,
+      `svg:target .${key}{animation:${key} 11s steps(1,end) 2 both}@keyframes ${key}{0%{opacity:0}${tick}%,100%{opacity:1}}`,
     );
     return draw("late") + `<g class="${key}" opacity="0">${draw("ok")}</g>`;
   }
@@ -230,14 +231,12 @@ function make(zh, mobile, dark) {
       `<path d="M${W - 37} ${fy + 4}l10 -10m-9 0h9v9" fill="none" stroke="${p.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`,
     );
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="caption">
+  return `<svg id="play" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="caption">
 <title id="caption">${t("cargo-xwin on eight CPython 3.12 targets. After an hour 0.22.0 covers all eight, 0.24.1 and 0.24.2 still cover five, and 0.25.0 covers all eight.", "cargo-xwin 在八个 CPython 3.12 环境的文件匹配情况。1 小时后，0.22.0 和 0.25.0 全部匹配，0.24.1 和 0.24.2 仍然只匹配五个。")}</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
 text[font-family]{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
-@media (prefers-reduced-motion:no-preference){
 ${css.join("\n")}
-}
 </style>
 <defs>
 <path id="ok" d="M-7 0l4.5 4.5L7 -5" fill="none" stroke="${p.ok[1]}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>

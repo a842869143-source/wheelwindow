@@ -18,8 +18,12 @@ WheelWindow 核对 `dist/` 和 PyPI 里的文件，回放每个平台何时有�
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin">
     <picture>
+      <source media="(prefers-reduced-motion: no-preference) and (max-width: 680px) and (prefers-color-scheme: dark), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark-small.svg#play">
+      <source media="(prefers-reduced-motion: no-preference) and (max-width: 680px), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-zh-light-small.svg#play">
       <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark-small.svg">
       <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-zh-light-small.svg">
+      <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark.svg#play">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="docs/images/coverage-zh-light.svg#play">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark.svg">
       <img src="docs/images/coverage-zh-light.svg" width="100%" alt="cargo-xwin 在八个 CPython 3.12 环境中的记录。0.22.0 一小时内从 3 项增至 8 项，0.24.1 和 0.24.2 一直是 5 项，0.25.0 恢复到 8 项。点击对比六个版本。">
     </picture>

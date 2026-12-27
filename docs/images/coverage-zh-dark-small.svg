@@ -1,29 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 396 468" width="396" height="468" role="img" aria-labelledby="caption">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 396 468" width="396" height="468" role="img" aria-labelledby="caption">
 <title id="caption">cargo-xwin 在八个 CPython 3.12 环境的文件匹配情况。1 小时后，0.22.0 和 0.25.0 全部匹配，0.24.1 和 0.24.2 仍然只匹配五个。</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
 text[font-family]{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
-@media (prefers-reduced-motion:no-preference){
-.clock0{animation:clock0 11s steps(1,end) 2 both}@keyframes clock0{0%{opacity:1}27%,100%{opacity:0}}
-.clock1{animation:clock1 11s steps(1,end) 2 both}@keyframes clock1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
-.clock2{animation:clock2 11s steps(1,end) 2 both}@keyframes clock2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
-.clock3{animation:clock3 11s steps(1,end) 2 both}@keyframes clock3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
-.clock4{animation:clock4 11s steps(1,end) 2 both}@keyframes clock4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
-.clock5{animation:clock5 11s steps(1,end) 2 both}@keyframes clock5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
-.clock6{animation:clock6 11s steps(1,end) 2 both}@keyframes clock6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
-.score0{animation:score0 11s steps(1,end) 2 both}@keyframes score0{0%{opacity:1}27%,100%{opacity:0}}
-.score1{animation:score1 11s steps(1,end) 2 both}@keyframes score1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
-.score2{animation:score2 11s steps(1,end) 2 both}@keyframes score2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
-.score3{animation:score3 11s steps(1,end) 2 both}@keyframes score3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
-.score4{animation:score4 11s steps(1,end) 2 both}@keyframes score4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
-.score5{animation:score5 11s steps(1,end) 2 both}@keyframes score5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
-.score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
-.arrival0{animation:arrival0 11s steps(1,end) 2 both}@keyframes arrival0{0%{opacity:0}59%,100%{opacity:1}}
-.arrival1{animation:arrival1 11s steps(1,end) 2 both}@keyframes arrival1{0%{opacity:0}51%,100%{opacity:1}}
-.arrival2{animation:arrival2 11s steps(1,end) 2 both}@keyframes arrival2{0%{opacity:0}27%,100%{opacity:1}}
-.arrival3{animation:arrival3 11s steps(1,end) 2 both}@keyframes arrival3{0%{opacity:0}35%,100%{opacity:1}}
-.arrival4{animation:arrival4 11s steps(1,end) 2 both}@keyframes arrival4{0%{opacity:0}43%,100%{opacity:1}}
-}
+svg:target .clock0{animation:clock0 11s steps(1,end) 2 both}@keyframes clock0{0%{opacity:1}27%,100%{opacity:0}}
+svg:target .clock1{animation:clock1 11s steps(1,end) 2 both}@keyframes clock1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+svg:target .clock2{animation:clock2 11s steps(1,end) 2 both}@keyframes clock2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+svg:target .clock3{animation:clock3 11s steps(1,end) 2 both}@keyframes clock3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+svg:target .clock4{animation:clock4 11s steps(1,end) 2 both}@keyframes clock4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+svg:target .clock5{animation:clock5 11s steps(1,end) 2 both}@keyframes clock5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+svg:target .clock6{animation:clock6 11s steps(1,end) 2 both}@keyframes clock6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+svg:target .score0{animation:score0 11s steps(1,end) 2 both}@keyframes score0{0%{opacity:1}27%,100%{opacity:0}}
+svg:target .score1{animation:score1 11s steps(1,end) 2 both}@keyframes score1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+svg:target .score2{animation:score2 11s steps(1,end) 2 both}@keyframes score2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+svg:target .score3{animation:score3 11s steps(1,end) 2 both}@keyframes score3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+svg:target .score4{animation:score4 11s steps(1,end) 2 both}@keyframes score4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+svg:target .score5{animation:score5 11s steps(1,end) 2 both}@keyframes score5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+svg:target .score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+svg:target .arrival0{animation:arrival0 11s steps(1,end) 2 both}@keyframes arrival0{0%{opacity:0}59%,100%{opacity:1}}
+svg:target .arrival1{animation:arrival1 11s steps(1,end) 2 both}@keyframes arrival1{0%{opacity:0}51%,100%{opacity:1}}
+svg:target .arrival2{animation:arrival2 11s steps(1,end) 2 both}@keyframes arrival2{0%{opacity:0}27%,100%{opacity:1}}
+svg:target .arrival3{animation:arrival3 11s steps(1,end) 2 both}@keyframes arrival3{0%{opacity:0}35%,100%{opacity:1}}
+svg:target .arrival4{animation:arrival4 11s steps(1,end) 2 both}@keyframes arrival4{0%{opacity:0}43%,100%{opacity:1}}
 </style>
 <defs>
 <path id="ok" d="M-7 0l4.5 4.5L7 -5" fill="none" stroke="#62dbb6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
