@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 396 468" width="396" height="468" role="img" aria-labelledby="caption">
+<title id="caption">cargo-xwin 在八个 CPython 3.12 环境的文件匹配情况。1 小时后，0.22.0 和 0.25.0 全部匹配，0.24.1 和 0.24.2 仍然只匹配五个。</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+text[font-family]{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-reduced-motion:no-preference){
+.clock0{animation:clock0 11s steps(1,end) 2 both}@keyframes clock0{0%{opacity:1}27%,100%{opacity:0}}
+.clock1{animation:clock1 11s steps(1,end) 2 both}@keyframes clock1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+.clock2{animation:clock2 11s steps(1,end) 2 both}@keyframes clock2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+.clock3{animation:clock3 11s steps(1,end) 2 both}@keyframes clock3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+.clock4{animation:clock4 11s steps(1,end) 2 both}@keyframes clock4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+.clock5{animation:clock5 11s steps(1,end) 2 both}@keyframes clock5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+.clock6{animation:clock6 11s steps(1,end) 2 both}@keyframes clock6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+.score0{animation:score0 11s steps(1,end) 2 both}@keyframes score0{0%{opacity:1}27%,100%{opacity:0}}
+.score1{animation:score1 11s steps(1,end) 2 both}@keyframes score1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+.score2{animation:score2 11s steps(1,end) 2 both}@keyframes score2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+.score3{animation:score3 11s steps(1,end) 2 both}@keyframes score3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+.score4{animation:score4 11s steps(1,end) 2 both}@keyframes score4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+.score5{animation:score5 11s steps(1,end) 2 both}@keyframes score5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+.score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+.arrival0{animation:arrival0 11s steps(1,end) 2 both}@keyframes arrival0{0%{opacity:0}59%,100%{opacity:1}}
+.arrival1{animation:arrival1 11s steps(1,end) 2 both}@keyframes arrival1{0%{opacity:0}51%,100%{opacity:1}}
+.arrival2{animation:arrival2 11s steps(1,end) 2 both}@keyframes arrival2{0%{opacity:0}27%,100%{opacity:1}}
+.arrival3{animation:arrival3 11s steps(1,end) 2 both}@keyframes arrival3{0%{opacity:0}35%,100%{opacity:1}}
+.arrival4{animation:arrival4 11s steps(1,end) 2 both}@keyframes arrival4{0%{opacity:0}43%,100%{opacity:1}}
+}
+</style>
+<defs>
+<path id="ok" d="M-7 0l4.5 4.5L7 -5" fill="none" stroke="#087356" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="gap" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M-3.5 0h7" fill="none" stroke="#c33757" stroke-width="1.85" stroke-linecap="round"/>
+<path id="late" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M0 -4.5V0l3 2" fill="none" stroke="#985100" stroke-width="1.85" stroke-linecap="round"/>
+</defs>
+<rect x=".7" y=".7" rx="16" width="394.6" height="466.6" fill="#ffffff" stroke="#dfe3ed" stroke-width="1.4"/>
+<text x="17" y="30" font-size="20" font-weight="700" text-anchor="start" fill="#1b1b2e" letter-spacing="-.65">cargo-xwin</text>
+<text x="17" y="52" font-size="14" font-weight="500" text-anchor="start" fill="#575d73" >CPython 3.12</text>
+<text x="379" y="25" font-size="13.5" font-weight="500" text-anchor="end" fill="#575d73" >距首次上传</text>
+<g class="clock0" opacity="1"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:05:00</text></g><g class="clock1" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:55</text></g><g class="clock2" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:57</text></g><g class="clock3" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:59</text></g><g class="clock4" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:01</text></g><g class="clock5" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:03</text></g><g class="clock6" opacity="0"><text x="379" y="51" font-size="17.5" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+01:00:00</text></g>
+<path d="M17 68L379 68" stroke="#dfe3ed"/>
+<text x="17" y="95" font-size="15" font-weight="550" text-anchor="start" fill="#575d73" >平台</text>
+<text x="17" y="116" font-size="14" font-weight="500" text-anchor="start" fill="#575d73" >已匹配</text>
+<text x="173" y="95" font-size="15.3" font-weight="650" text-anchor="middle" fill="#1b1b2e" >0.22.0</text>
+<g class="score0" opacity="1"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >3 / 8</text></g><g class="score1" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >4 / 8</text></g><g class="score2" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >5 / 8</text></g><g class="score3" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >6 / 8</text></g><g class="score4" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >7 / 8</text></g><g class="score5" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#087356" >8 / 8</text></g><g class="score6" opacity="0"><text x="173" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#087356" >8 / 8</text></g>
+<rect x="146" y="128" width="54" height="30" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(173 143) scale(0.94)"/><g class="arrival0" opacity="0"><rect x="146" y="128" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 143) scale(0.94)"/></g>
+<rect x="146" y="163" width="54" height="30" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(173 178) scale(0.94)"/><g class="arrival1" opacity="0"><rect x="146" y="163" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 178) scale(0.94)"/></g>
+<rect x="146" y="198" width="54" height="30" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(173 213) scale(0.94)"/><g class="arrival2" opacity="0"><rect x="146" y="198" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 213) scale(0.94)"/></g>
+<rect x="146" y="233" width="54" height="30" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(173 248) scale(0.94)"/><g class="arrival3" opacity="0"><rect x="146" y="233" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 248) scale(0.94)"/></g>
+<rect x="146" y="268" width="54" height="30" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(173 283) scale(0.94)"/><g class="arrival4" opacity="0"><rect x="146" y="268" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 283) scale(0.94)"/></g>
+<rect x="146" y="303" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 318) scale(0.94)"/>
+<rect x="146" y="338" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 353) scale(0.94)"/>
+<rect x="146" y="373" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(173 388) scale(0.94)"/>
+<text x="232" y="95" font-size="15.3" font-weight="650" text-anchor="middle" fill="#1b1b2e" >0.24.1</text>
+<text x="232" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >5 / 8</text>
+<rect x="205" y="128" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(232 143) scale(0.94)"/>
+<rect x="205" y="163" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(232 178) scale(0.94)"/>
+<rect x="205" y="198" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(232 213) scale(0.94)"/>
+<rect x="205" y="233" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(232 248) scale(0.94)"/>
+<rect x="205" y="268" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(232 283) scale(0.94)"/>
+<rect x="205" y="303" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(232 318) scale(0.94)"/>
+<rect x="205" y="338" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(232 353) scale(0.94)"/>
+<rect x="205" y="373" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(232 388) scale(0.94)"/>
+<text x="291" y="95" font-size="15.3" font-weight="650" text-anchor="middle" fill="#1b1b2e" >0.24.2</text>
+<text x="291" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#1b1b2e" >5 / 8</text>
+<rect x="264" y="128" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(291 143) scale(0.94)"/>
+<rect x="264" y="163" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(291 178) scale(0.94)"/>
+<rect x="264" y="198" width="54" height="30" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(291 213) scale(0.94)"/>
+<rect x="264" y="233" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(291 248) scale(0.94)"/>
+<rect x="264" y="268" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(291 283) scale(0.94)"/>
+<rect x="264" y="303" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(291 318) scale(0.94)"/>
+<rect x="264" y="338" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(291 353) scale(0.94)"/>
+<rect x="264" y="373" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(291 388) scale(0.94)"/>
+<text x="350" y="95" font-size="15.3" font-weight="650" text-anchor="middle" fill="#1b1b2e" >0.25.0</text>
+<text x="350" y="116" font-size="14.5" font-weight="650" text-anchor="middle" fill="#087356" >8 / 8</text>
+<rect x="323" y="128" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 143) scale(0.94)"/>
+<rect x="323" y="163" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 178) scale(0.94)"/>
+<rect x="323" y="198" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 213) scale(0.94)"/>
+<rect x="323" y="233" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 248) scale(0.94)"/>
+<rect x="323" y="268" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 283) scale(0.94)"/>
+<rect x="323" y="303" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 318) scale(0.94)"/>
+<rect x="323" y="338" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 353) scale(0.94)"/>
+<rect x="323" y="373" width="54" height="30" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(350 388) scale(0.94)"/>
+<text x="17" y="148" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Windows x64</text>
+<text x="17" y="183" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Windows x86</text>
+<text x="17" y="218" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Linux ARMv7</text>
+<text x="17" y="253" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Linux x86</text>
+<text x="17" y="288" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Linux x64</text>
+<text x="17" y="323" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >Linux ARM64</text>
+<text x="17" y="358" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >macOS ARM64</text>
+<text x="17" y="393" font-size="14.5" font-weight="500" text-anchor="start" fill="#1b1b2e" >macOS x64</text>
+<path d="M17 415L379 415" stroke="#dfe3ed"/>
+<rect x="19" y="430" width="22" height="22" rx="5" fill="#e0f6ef"/>
+<use xlink:href="#ok" transform="translate(30 441) scale(0.79)"/>
+<text x="48" y="446" font-size="13.6" font-weight="500" text-anchor="start" fill="#575d73" >已匹配</text>
+<rect x="131" y="430" width="22" height="22" rx="5" fill="#fff0d5"/>
+<use xlink:href="#late" transform="translate(142 441) scale(0.79)"/>
+<text x="160" y="446" font-size="13.6" font-weight="500" text-anchor="start" fill="#575d73" >稍后上传</text>
+<rect x="268" y="430" width="22" height="22" rx="5" fill="#ffe9ed"/>
+<use xlink:href="#gap" transform="translate(279 441) scale(0.79)"/>
+<text x="297" y="446" font-size="13.6" font-weight="500" text-anchor="start" fill="#575d73" >未匹配</text>
+</svg>

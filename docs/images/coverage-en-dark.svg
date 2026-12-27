@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 872 356" width="872" height="356" role="img" aria-labelledby="caption">
+<title id="caption">cargo-xwin on eight CPython 3.12 targets. After an hour 0.22.0 covers all eight, 0.24.1 and 0.24.2 still cover five, and 0.25.0 covers all eight.</title>
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
+text[font-family]{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
+@media (prefers-reduced-motion:no-preference){
+.clock0{animation:clock0 11s steps(1,end) 2 both}@keyframes clock0{0%{opacity:1}27%,100%{opacity:0}}
+.clock1{animation:clock1 11s steps(1,end) 2 both}@keyframes clock1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+.clock2{animation:clock2 11s steps(1,end) 2 both}@keyframes clock2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+.clock3{animation:clock3 11s steps(1,end) 2 both}@keyframes clock3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+.clock4{animation:clock4 11s steps(1,end) 2 both}@keyframes clock4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+.clock5{animation:clock5 11s steps(1,end) 2 both}@keyframes clock5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+.clock6{animation:clock6 11s steps(1,end) 2 both}@keyframes clock6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+.arrival0{animation:arrival0 11s steps(1,end) 2 both}@keyframes arrival0{0%{opacity:0}59%,100%{opacity:1}}
+.arrival1{animation:arrival1 11s steps(1,end) 2 both}@keyframes arrival1{0%{opacity:0}51%,100%{opacity:1}}
+.arrival2{animation:arrival2 11s steps(1,end) 2 both}@keyframes arrival2{0%{opacity:0}27%,100%{opacity:1}}
+.arrival3{animation:arrival3 11s steps(1,end) 2 both}@keyframes arrival3{0%{opacity:0}35%,100%{opacity:1}}
+.arrival4{animation:arrival4 11s steps(1,end) 2 both}@keyframes arrival4{0%{opacity:0}43%,100%{opacity:1}}
+.score0{animation:score0 11s steps(1,end) 2 both}@keyframes score0{0%{opacity:1}27%,100%{opacity:0}}
+.score1{animation:score1 11s steps(1,end) 2 both}@keyframes score1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
+.score2{animation:score2 11s steps(1,end) 2 both}@keyframes score2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
+.score3{animation:score3 11s steps(1,end) 2 both}@keyframes score3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
+.score4{animation:score4 11s steps(1,end) 2 both}@keyframes score4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
+.score5{animation:score5 11s steps(1,end) 2 both}@keyframes score5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
+.score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+}
+</style>
+<defs>
+<path id="ok" d="M-7 0l4.5 4.5L7 -5" fill="none" stroke="#62dbb6" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="gap" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M-3.5 0h7" fill="none" stroke="#ff95a9" stroke-width="1.85" stroke-linecap="round"/>
+<path id="late" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M0 -4.5V0l3 2" fill="none" stroke="#ffbf65" stroke-width="1.85" stroke-linecap="round"/>
+</defs>
+<rect x=".7" y=".7" rx="16" width="870.6" height="354.6" fill="#15171f" stroke="#333642" stroke-width="1.4"/>
+<text x="23" y="37" font-size="22" font-weight="700" text-anchor="start" fill="#f3f4fc" letter-spacing="-.65">cargo-xwin</text>
+<text x="155" y="36" font-size="15" font-weight="500" text-anchor="start" fill="#afb5c9" >CPython 3.12</text>
+<text x="738" y="36" font-size="14.5" font-weight="500" text-anchor="end" fill="#afb5c9" >Time since first upload</text>
+<g class="clock0" opacity="1"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:05:00</text></g><g class="clock1" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:55</text></g><g class="clock2" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:57</text></g><g class="clock3" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:59</text></g><g class="clock4" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:01</text></g><g class="clock5" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:03</text></g><g class="clock6" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#b2aaff" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+01:00:00</text></g>
+<path d="M23 59L849 59" stroke="#333642"/>
+<text x="216" y="85" font-size="15.7" font-weight="630" text-anchor="middle" fill="#f3f4fc" >Windows</text>
+<text x="454" y="85" font-size="15.7" font-weight="630" text-anchor="middle" fill="#f3f4fc" >Linux</text>
+<text x="692" y="85" font-size="15.7" font-weight="630" text-anchor="middle" fill="#f3f4fc" >macOS</text>
+<path d="M292 75L292 112" stroke="#333642"/>
+<path d="M606 75L606 112" stroke="#333642"/>
+<text x="178" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >x64</text>
+<text x="254" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >x86</text>
+<text x="340" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >ARMv7</text>
+<text x="416" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >x86</text>
+<text x="492" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >x64</text>
+<text x="568" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >ARM64</text>
+<text x="654" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >ARM64</text>
+<text x="730" y="107" font-size="14" font-weight="500" text-anchor="middle" fill="#afb5c9" >x64</text>
+<text x="23" y="106" font-size="15" font-weight="550" text-anchor="start" fill="#afb5c9" >Release</text>
+<text x="813" y="106" font-size="15" font-weight="550" text-anchor="middle" fill="#afb5c9" >Matched</text>
+<text x="23" y="145" font-size="17" font-weight="620" text-anchor="start" fill="#f3f4fc" >0.22.0</text>
+<rect x="143" y="120" width="70" height="37" rx="6" fill="#413121"/><use xlink:href="#late" transform="translate(178 138.5) scale(1)"/><g class="arrival0" opacity="0"><rect x="143" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(178 138.5) scale(1)"/></g>
+<rect x="219" y="120" width="70" height="37" rx="6" fill="#413121"/><use xlink:href="#late" transform="translate(254 138.5) scale(1)"/><g class="arrival1" opacity="0"><rect x="219" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(254 138.5) scale(1)"/></g>
+<rect x="305" y="120" width="70" height="37" rx="6" fill="#413121"/><use xlink:href="#late" transform="translate(340 138.5) scale(1)"/><g class="arrival2" opacity="0"><rect x="305" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(340 138.5) scale(1)"/></g>
+<rect x="381" y="120" width="70" height="37" rx="6" fill="#413121"/><use xlink:href="#late" transform="translate(416 138.5) scale(1)"/><g class="arrival3" opacity="0"><rect x="381" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(416 138.5) scale(1)"/></g>
+<rect x="457" y="120" width="70" height="37" rx="6" fill="#413121"/><use xlink:href="#late" transform="translate(492 138.5) scale(1)"/><g class="arrival4" opacity="0"><rect x="457" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(492 138.5) scale(1)"/></g>
+<rect x="533" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(568 138.5) scale(1)"/>
+<rect x="619" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(654 138.5) scale(1)"/>
+<rect x="695" y="120" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(730 138.5) scale(1)"/>
+<g class="score0" opacity="1"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >3 / 8</text></g><g class="score1" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >4 / 8</text></g><g class="score2" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >5 / 8</text></g><g class="score3" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >6 / 8</text></g><g class="score4" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >7 / 8</text></g><g class="score5" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#62dbb6" >8 / 8</text></g><g class="score6" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#62dbb6" >8 / 8</text></g>
+<text x="23" y="188" font-size="17" font-weight="620" text-anchor="start" fill="#f3f4fc" >0.24.1</text>
+<rect x="143" y="163" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(178 181.5) scale(1)"/>
+<rect x="219" y="163" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(254 181.5) scale(1)"/>
+<rect x="305" y="163" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(340 181.5) scale(1)"/>
+<rect x="381" y="163" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(416 181.5) scale(1)"/>
+<rect x="457" y="163" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(492 181.5) scale(1)"/>
+<rect x="533" y="163" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(568 181.5) scale(1)"/>
+<rect x="619" y="163" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(654 181.5) scale(1)"/>
+<rect x="695" y="163" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(730 181.5) scale(1)"/>
+<text x="813" y="188" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >5 / 8</text>
+<text x="23" y="231" font-size="17" font-weight="620" text-anchor="start" fill="#f3f4fc" >0.24.2</text>
+<rect x="143" y="206" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(178 224.5) scale(1)"/>
+<rect x="219" y="206" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(254 224.5) scale(1)"/>
+<rect x="305" y="206" width="70" height="37" rx="6" fill="#442730"/><use xlink:href="#gap" transform="translate(340 224.5) scale(1)"/>
+<rect x="381" y="206" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(416 224.5) scale(1)"/>
+<rect x="457" y="206" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(492 224.5) scale(1)"/>
+<rect x="533" y="206" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(568 224.5) scale(1)"/>
+<rect x="619" y="206" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(654 224.5) scale(1)"/>
+<rect x="695" y="206" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(730 224.5) scale(1)"/>
+<text x="813" y="231" font-size="16" font-weight="650" text-anchor="middle" fill="#f3f4fc" >5 / 8</text>
+<text x="23" y="274" font-size="17" font-weight="620" text-anchor="start" fill="#f3f4fc" >0.25.0</text>
+<rect x="143" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(178 267.5) scale(1)"/>
+<rect x="219" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(254 267.5) scale(1)"/>
+<rect x="305" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(340 267.5) scale(1)"/>
+<rect x="381" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(416 267.5) scale(1)"/>
+<rect x="457" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(492 267.5) scale(1)"/>
+<rect x="533" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(568 267.5) scale(1)"/>
+<rect x="619" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(654 267.5) scale(1)"/>
+<rect x="695" y="249" width="70" height="37" rx="6" fill="#153a34"/><use xlink:href="#ok" transform="translate(730 267.5) scale(1)"/>
+<text x="813" y="274" font-size="16" font-weight="650" text-anchor="middle" fill="#62dbb6" >8 / 8</text>
+<path d="M23 303L849 303" stroke="#333642"/>
+<rect x="27" y="318" width="22" height="22" rx="5" fill="#153a34"/>
+<use xlink:href="#ok" transform="translate(38 329) scale(0.79)"/>
+<text x="56" y="334" font-size="14.4" font-weight="500" text-anchor="start" fill="#afb5c9" >Matched</text>
+<rect x="146" y="318" width="22" height="22" rx="5" fill="#413121"/>
+<use xlink:href="#late" transform="translate(157 329) scale(0.79)"/>
+<text x="175" y="334" font-size="14.4" font-weight="500" text-anchor="start" fill="#afb5c9" >Arrives later</text>
+<rect x="292" y="318" width="22" height="22" rx="5" fill="#442730"/>
+<use xlink:href="#gap" transform="translate(303 329) scale(0.79)"/>
+<text x="321" y="334" font-size="14.4" font-weight="500" text-anchor="start" fill="#afb5c9" >No match</text>
+<text x="824" y="334" font-size="15" font-weight="610" text-anchor="end" fill="#b2aaff" >Explore all six releases</text>
+<path d="M835 334l10 -10m-9 0h9v9" fill="none" stroke="#b2aaff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

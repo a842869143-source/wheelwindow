@@ -1,74 +1,98 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en">
+  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">
     <picture>
-      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark-small.webp">
-      <source media="(max-width: 640px)" srcset="docs/images/cover-en-light-small.webp">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/cover-en-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-en-dark.webp">
-      <img src="docs/images/cover-en-light.webp" width="100%" alt="WheelWindow — Catch missing Python wheels before release.">
+      <img src="docs/images/cover-en-light.webp" width="100%" alt="WheelWindow — Catch missing Python wheels before you publish. Check a public release on PyPI.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1"><strong>Check&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en"><strong>14&nbsp;demos</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>Quickstart</strong></a> &emsp;
-  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>&nbsp;·&nbsp;<a href="README.zh-CN.md"><strong>中文</strong></a>
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en">Demo</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
 </p>
 
-WheelWindow checks the Python wheels in `dist/`, shows when each platform got a match on PyPI, and compares the published files with your build. It runs as a CLI, a GitHub Action or a [browser replay](https://a842869143-source.github.io/wheelwindow/?lang=en#delay).
-
-**What if the previous release was missing the same wheels?** Comparing cargo-xwin 0.24.2 with 0.24.1 passes. Checking both against the same eight targets reveals three gaps. Windows x64, Windows x86 and Linux ARMv7 all return in 0.25.0.
+WheelWindow checks the wheels in `dist/` against PyPI and shows when each platform got a match.
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
     <picture>
-      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/matrix-en-dark-small.webp">
-      <source media="(max-width: 640px)" srcset="docs/images/matrix-en-light-small.webp">
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-en-dark.webp">
-      <img src="docs/images/matrix-en-light.webp" width="100%" alt="cargo-xwin on CPython 3.12, five minutes in. The six versions cover 3, 3, 8, 5, 5 and 8 of 8 targets. In 0.22.0 five more targets match after about 45 minutes.">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark-small.svg">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-en-light-small.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/coverage-en-dark.svg">
+      <img src="docs/images/coverage-en-light.svg" width="100%" alt="cargo-xwin on CPython 3.12. In an hour, 0.22.0 goes from 3 to 8 matches. Versions 0.24.1 and 0.24.2 stay at 5 of 8. All eight match again in 0.25.0. Open the six-release comparison.">
     </picture>
   </a>
 </p>
 
-[Open the matrix](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin) and switch to **All uploads**. The five amber cells in 0.22.0 turn green. The gaps in 0.24.1 and 0.24.2 remain. Select any cell to share its exact version, target and cutoff. The wheel in the details panel follows the selected column. Each segment represents one target.
+[0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=3600&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) covered **3/8** targets at five minutes and **8/8** after about 45 minutes. [0.24.2](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=all&v=0.24.2&target=3.12%40win_amd64#cargo-xwin) stayed at **5/8**, just like 0.24.1. Comparing those two releases alone would miss the gaps on Windows x64, Windows x86 and Linux ARMv7.
 
 ## Quickstart
 
-Use Python 3.10+ in a virtual environment. The CLI depends only on [packaging](https://packaging.pypa.io/en/stable/). The wheel is distributed through [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0).
+[Check a public package](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1) in your browser or [open six replays offline](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html). Neither requires a Python installation.
+
+For the CLI, download the [v0.3.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl). In the download directory, use a Python 3.10+ virtual environment.
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install wheelwindow-0.3.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
-Open `replay.html` locally. Press **Play** to step through upload events or use the slider to examine a single point. The original check stays fixed. You can also [download six offline replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html) without installing anything.
+Open `replay.html` to inspect the files behind each result. Move the slider or press **Play** to follow uploads without changing the original decision.
 
-### Check a run of releases
+<details>
+<summary><strong>Install directly from GitHub Releases</strong></summary>
 
-Start from a version you trust. Review the generated list once, then keep it in version control. Regenerating it from every build can silently accept a gap.
+```sh
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+```
+
+The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/). See the [release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0).
+
+</details>
+
+## Check your release
+
+Put one version's wheels in a flat `dist/` directory. Try a single target first, then replace it with the combinations your project supports.
+
+```sh
+wheelwindow check dist/ --target 3.12@win_amd64 --offline
+```
+
+<details>
+<summary><strong>Compare six releases against a fixed list</strong></summary>
+
+Start with a known-good release. Review `wheels.txt` and keep it in version control. Regenerating it from every build can quietly remove missing targets.
 
 ```sh
 wheelwindow plan pypi:cargo-xwin==0.23.1 --python 3.12 -o wheels.txt
 wheelwindow history pypi:cargo-xwin --versions 0.22.0 0.23.0 0.23.1 0.24.1 0.24.2 0.25.0 --targets wheels.txt --html history.html
 ```
 
-Open **`history.html`** to explore the same matrix offline. Select a cell to copy its evidence. Replace `--versions` and the version list with `--last 6` for recent stable versions. Use `check` for a pass/fail decision.
+Open `history.html` locally or [explore the saved example](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin). Pick a cell to find the first matching file. Switch from **+5 min** to **All uploads** to distinguish delays from gaps. For recent stable releases, use `--last 6` in place of `--versions` and its list.
 
-### Before and after publishing
+</details>
 
-Put one release in a flat `dist/` directory. Use your own project's list in `wheels.txt`. Take a receipt **before** uploading.
+<details>
+<summary><strong>Verify what reached PyPI</strong></summary>
+
+Save the build receipt before publishing. Use a reviewed list for your own project.
 
 ```sh
 wheelwindow snapshot dist/ --offline -o built.json
 wheelwindow check built.json --targets wheels.txt --offline
 ```
 
-Publish with your existing workflow. The receipt supplies the exact project and version for the next command.
+Publish with your existing workflow, then check the exact project and version recorded in the receipt.
 
 ```sh
 wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html after.html
 ```
 
-If a target was absent from the build, inspect the build matrix and artifact collection. If the build had it, check the upload. Even when coverage is unchanged, `--built` catches missing or unexpected files, changed SHA-256 digests, changed wheel Python requirements and yanks.
+A wheel missing from the receipt points to the build or artifact collection. A file in the receipt but absent from PyPI warrants checking the upload. `--built` also compares unexpected files, SHA-256 digests, Python requirements and yank flags.
+
+</details>
 
 ## GitHub Action
 
@@ -88,15 +112,17 @@ Try a read-only job after collecting the release files. Replace the example targ
 
 [Try a manual check](examples/trial.yml) · [Carry a receipt across jobs](docs/action.md) · [Check upload sizes](docs/method.md#upload-budgets) · [Review a proposed integration](docs/pilots.md)
 
-## What the evidence can tell you
+## More release checks
 
-| Question | Inspect the files |
+| Example | What the file list reveals |
 | --- | --- |
-| Was the wheel late? | [pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) had four of eight Linux matches at five minutes. The 3.12 ARM64 wheel arrived after 5 h 53 min. |
-| Did the same number of files cover the same targets? | [SedonaDB](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sedonadb) listed 35 files in both versions. Eight previously matching targets lost coverage. |
-| Can a different filename still work? | [sgp4](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sgp4) has a `cp311-abi3` wheel that matches ordinary CPython 3.14. |
+| [pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) | The CPython 3.12 Linux ARM64 wheel arrived 5 h 53 min after the first upload. |
+| [SedonaDB](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sedonadb) | Two releases each listed 35 files. Eight previously covered targets lost a match. |
+| [sgp4](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#sgp4) | A `cp311-abi3` wheel also matches standard CPython 3.14. |
 
-These are selected examples from public metadata. The projects have no implied affiliation. A match checks tags, `Requires-Python`, time and current yank flags. Installability, dependencies, native libraries, deleted files and historical yank states are outside scope. [Read the method](docs/method.md) or [reproduce the 40-project study](study/README.md).
+These are examples from public metadata, with no implied affiliation. A match checks wheel tags, `Requires-Python`, upload times and snapshot yank flags. It cannot verify installation, dependencies or native libraries, or reconstruct deleted files and earlier yank states.
+
+[Read the method](docs/method.md) · [Reproduce the 40-project study](study/README.md)
 
 <details>
 <summary><strong>Policies, exit codes and exact environments</strong></summary>

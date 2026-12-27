@@ -24,7 +24,20 @@ python scripts/build_trials.py --check
 
 The preview check needs Node.js 20 or later. It compares browser decisions with the Python engine across real and synthetic inventories. Run `python scripts/build_site.py` to regenerate `docs/index.html` and `python scripts/build_trials.py` for `docs/trials.html`. The templates live in `src/wheelwindow/assets`. The study uses [pinned evidence](study/README.md). Run `python scripts/build_trials.py --archive WheelWindow-study.zip --check` to recompute the matches from release metadata.
 
-Run `node scripts/test_viewer.cjs` and `node scripts/test_trials.cjs` with Playwright for Node and a local Chrome installation. The first uses saved PyPI responses. The second checks every example cell at three cutoffs, keyboard controls, shared links and offline reports. Add `--screenshots` to refresh the images. Matrix exports and `node scripts/brand.cjs` also use Sharp. The brand script renders original artwork with the bundled [Space Grotesk font](docs/type/OFL.txt) and a local Chinese system font. Rebuild the site after changing the wheel illustration. Ruff can format and lint the Python files using `pyproject.toml`.
+Run `node scripts/test_viewer.cjs` and `node scripts/test_trials.cjs` with Playwright for Node and a local Chrome installation. The first uses saved PyPI responses. The second checks every example cell at three cutoffs, keyboard controls, shared links and offline reports. Add `--screenshots` to refresh their screenshots. The matrix exports also use Sharp. Ruff can format and lint the Python files using `pyproject.toml`.
+
+## README artwork
+
+Run `node scripts/coverage.cjs` to draw the comparison from [saved matches](study/matches.json), or add `--check` to verify all eight SVGs without writing files. The chart compresses upload times and holds the last frame after two cycles. Readers who prefer reduced motion see the five-minute snapshot. The mobile layout puts platforms in rows.
+
+The cover and sharing image use an original Blender model. Render to a temporary PNG, then compose the banners with Playwright, Chrome, Sharp, the bundled [Space Grotesk font](docs/type/OFL.txt) and Microsoft YaHei for Chinese. These commands were tested with Blender 5.2 in a separate background session.
+
+```sh
+blender --background --factory-startup --python-exit-code 1 --python scripts/dial.py -- /tmp/dial.png
+node scripts/brand.cjs /tmp/dial.png
+```
+
+Replace `/tmp/dial.png` with a writable path on your system. The small application icons have a separate vector source. Only add `--icons` when updating [that mark](src/wheelwindow/assets/mark.svg), then rebuild the site.
 
 ## Review guide
 

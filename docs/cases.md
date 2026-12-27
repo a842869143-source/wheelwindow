@@ -8,6 +8,19 @@ The examples exercise specific compatibility questions. They are neither an esti
 
 [Compare six versions](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin) · [Earlier report about 0.23.0](https://github.com/rust-cross/cargo-xwin/issues/222) · [0.24.2 file list](https://pypi.org/project/cargo-xwin/0.24.2/#files)
 
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
+    <picture>
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="images/matrix-en-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="images/matrix-en-light-small.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="images/matrix-en-dark.webp">
+      <img src="images/matrix-en-light.webp" width="100%" alt="Five minutes after the first upload, six cargo-xwin releases cover 3, 3, 8, 5, 5 and 8 of the same eight CPython 3.12 targets. Five more targets match in 0.22.0 after about 45 minutes.">
+    </picture>
+  </a>
+</p>
+
+[中文对照图](images/matrix-zh-light.webp) · [中文交互回放](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)
+
 Starting from 0.23.1, the 3.12 plan covers eight targets with seven wheels. The macOS universal2 file covers two architectures. Both 0.24.1 and 0.24.2 list four files and cover the same five of eight targets. A comparison against the immediate predecessor therefore passes. The fixed reference catches the three repeated gaps. 0.25.0 covers all eight. The earlier issue concerns 0.23.0 and establishes no cause for these later observations.
 
 ```sh

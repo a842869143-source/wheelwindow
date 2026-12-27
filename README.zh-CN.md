@@ -1,76 +1,100 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh">
+  <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1">
     <picture>
-      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark-small.webp">
-      <source media="(max-width: 640px)" srcset="docs/images/cover-zh-light-small.webp">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/cover-zh-light-small.webp">
       <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark.webp">
-      <img src="docs/images/cover-zh-light.webp" width="100%" alt="WheelWindow · 发布前，找出缺失的 Python wheel">
+      <img src="docs/images/cover-zh-light.webp" width="100%" alt="WheelWindow · 发布前，找出缺失的 Python wheel。点击查询 PyPI 发行版。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1"><strong>查询&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh"><strong>14&nbsp;个项目</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>快速开始</strong></a> &emsp;
-  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>&nbsp;·&nbsp;<a href="README.md"><strong>English</strong></a>
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh">演示</a> &ensp; <a href="#quickstart">安装</a> &ensp; <a href="docs/action.md">接入&nbsp;CI</a> &ensp; <a href="README.md">English</a>
 </p>
 
-用户升级 Python 包后，原本可以直接安装的环境突然要本地编译。WheelWindow 帮你核对构建目录和 PyPI 文件，查清哪些环境缺少预构建包、哪些文件晚到了，以及上传前后文件内容是否一致。
-
-**如果上一版也漏了同样的文件呢？** 只对比 cargo-xwin 0.24.2 和 0.24.1，检查会通过。用同一份清单检查这两版，就能看见 Windows x64、Windows x86 和 Linux ARMv7 都缺少匹配文件。到 0.25.0，八个环境重新全部匹配。
+WheelWindow 核对 `dist/` 和 PyPI 里的文件，回放每个平台何时有了匹配的 wheel。
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin">
     <picture>
-      <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/images/matrix-zh-dark-small.webp">
-      <source media="(max-width: 640px)" srcset="docs/images/matrix-zh-light-small.webp">
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-zh-dark.webp">
-      <img src="docs/images/matrix-zh-light.webp" width="100%" alt="cargo-xwin 在 Python 3.12 上的六个版本。五分钟时分别匹配 3、3、8、5、5 和 8 个环境。0.22.0 另有五项约在 45 分钟时补齐。">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark-small.svg">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/coverage-zh-light-small.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/coverage-zh-dark.svg">
+      <img src="docs/images/coverage-zh-light.svg" width="100%" alt="cargo-xwin 在八个 CPython 3.12 环境中的记录。0.22.0 一小时内从 3 项增至 8 项，0.24.1 和 0.24.2 一直是 5 项，0.25.0 恢复到 8 项。点击对比六个版本。">
     </picture>
   </a>
 </p>
 
-[打开实测图](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)，把「5 分钟」切换到「全部上传」。0.22.0 的五个橙色格子会变绿，0.24.1 和 0.24.2 的缺口依然存在。点选单元格，就能分享精确到版本、环境和时刻的链接。文件详情里的圆环跟随选中的版本变化，每一段代表一项检查。
+[0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=3600&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) 发布 5 分钟后，只有 **3** 个环境匹配。约 45 分钟后，**8** 个环境全部匹配。[0.24.2](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=all&v=0.24.2&target=3.12%40win_amd64#cargo-xwin) 和上一版都只匹配 **5** 个环境。只比较这两版，就会漏掉 Windows x64、Windows x86 和 Linux ARMv7 的缺口。
 
 <a id="quickstart"></a>
 
 ## 快速开始
 
-推荐在 Python 3.10 及以上版本的虚拟环境里安装。发行包见 [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0)，运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。
+可以直接[查询 PyPI 上的包](https://a842869143-source.github.io/wheelwindow/?lang=zh&check=1)，或[下载含六个案例的离线网页](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html)。这两种方式都无需安装 Python。
+
+使用命令行时，先下载 [v0.3.0 安装包](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl)，在下载目录中启用 Python 3.10 或更高版本的虚拟环境。
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install wheelwindow-0.3.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
-用浏览器打开 `replay.html`，按播放键可逐个回放上传事件，拖动滑块可停在任意一次上传。原始检查结果保留在图表下方。也可以跳过安装，[直接下载含六个案例的离线网页](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html)。
+打开 `replay.html`，点选环境即可查看匹配依据。拖动时间轴或按「播放」可以回放上传过程，原始检查结果会保留在图表下方。
 
-### 用同一份清单检查多个版本
+<details>
+<summary><strong>直接从 GitHub Releases 安装</strong></summary>
 
-选一个确认可用的版本，生成环境清单。人工核对后把它放进版本库。如果每次都从新构建重新生成，缺失的环境也会从检查清单里消失。
+```sh
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+```
+
+运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。[查看发布文件和校验值](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0)。
+
+</details>
+
+## 检查自己的发行版
+
+把同一版本的 wheel 放在 `dist/` 目录下，不设子目录。可以先检查 Windows x64 上的 Python 3.12，再换成自己项目支持的环境。
+
+```sh
+wheelwindow check dist/ --target 3.12@win_amd64 --offline
+```
+
+<details>
+<summary><strong>用同一份清单对比六个版本</strong></summary>
+
+从一个已知完整的版本生成清单，核对 `wheels.txt` 后纳入版本控制。如果每次都从当前构建重新生成，缺少的环境也会从清单里消失。
 
 ```sh
 wheelwindow plan pypi:cargo-xwin==0.23.1 --python 3.12 -o wheels.txt
 wheelwindow history pypi:cargo-xwin --versions 0.22.0 0.23.0 0.23.1 0.24.1 0.24.2 0.25.0 --targets wheels.txt --html history.html
 ```
 
-打开 **`history.html`** 就能离线查看同款对照图，点选单元格可复制依据。把 `--versions` 和版本列表换成 `--last 6`，可以查看最近六个稳定版本。需要让 CI 决定是否放行时用 `check`。
+打开 `history.html` 或[查看保存的实测样例](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)。点选单元格查看最早匹配的文件，从「5 分钟」切换到「全部上传」就能区分晚到和缺失。将 `--versions` 和后面的版本列表替换为 `--last 6`，可查看最近六个稳定版。
 
-### 核对自己的构建和发布
+</details>
 
-把同一版本的所有发行文件汇总到一层 `dist/` 目录，使用自己项目的 `wheels.txt`。在**上传前**保存构建清单。
+<details>
+<summary><strong>核对上传到 PyPI 的文件</strong></summary>
+
+上传前保存构建清单，并使用自己项目核对过的环境列表。
 
 ```sh
 wheelwindow snapshot dist/ --offline -o built.json
 wheelwindow check built.json --targets wheels.txt --offline
 ```
 
-按原有流程发布。下面的命令从构建清单读取准确的包名和版本，再核对 PyPI。
+按原有流程发布后，运行下面的命令。它会从构建清单读取包名和准确版本。
 
 ```sh
 wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html after.html
 ```
 
-如果构建目录里已经缺少某个环境，先检查构建任务和文件汇总步骤。若构建清单中有文件、PyPI 上却没有，优先排查上传。即使匹配数量相同，`--built` 也能发现文件增减、SHA-256 不同、wheel 的 Python 版本要求变化和文件撤回。
+如果构建清单中缺少文件，先检查构建和文件汇总流程。如果清单中有文件、PyPI 上却没有，优先排查上传过程。`--built` 还会检查多出的文件、SHA-256 摘要、Python 版本要求和撤回标记。
+
+</details>
 
 ## GitHub Actions
 
@@ -90,15 +114,17 @@ wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html
 
 [手动试跑示例](examples/trial.yml) · [跨任务传递清单](docs/action.md) · [检查文件大小与存储余量](docs/method.md#upload-budgets) · [按项目查看接入建议](docs/pilots.md)
 
-## 还有哪些容易看走眼的情况？
+## 其他实测案例
 
-| 问题 | 查看文件依据 |
+| 项目 | 从文件记录能看出什么 |
 | --- | --- |
-| 缺少的 wheel 是不是晚到了？ | [pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=zh#delay) 发布五分钟时，八个 Linux 环境里有四个匹配。Python 3.12 的 ARM64 文件晚了 5 小时 53 分。 |
-| 文件数量不变，支持范围就没变吗？ | [SedonaDB](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#sedonadb) 两版都有 35 个文件，原来有匹配的八个环境失去了匹配。 |
-| 文件名里没有 cp314，还能匹配 Python 3.14 吗？ | [sgp4](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#sgp4) 的 `cp311-abi3` 文件可匹配普通版 CPython 3.14。 |
+| [pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=zh#delay) | 从首个文件上传到 CPython 3.12 的 Linux ARM64 wheel 出现，隔了 5 小时 53 分钟。 |
+| [SedonaDB](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#sedonadb) | 两个版本各有 35 个文件，原来有匹配的 8 个环境却失去了匹配。 |
+| [sgp4](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#sgp4) | 一个标着 `cp311-abi3` 的 wheel 也能匹配普通版 CPython 3.14。 |
 
-以上使用公开元数据，列举项目不代表对方已接入或推荐 WheelWindow。检查依据包括兼容标签、`Requires-Python`、上传时间和快照中的撤回标记。依赖能否解析、二进制能否加载、源码能否编译仍要另测。已删除的文件和历史撤回状态无法还原。[查看方法](docs/method.md) · [复现 40 个项目的对照](study/README.md)
+案例来自公开元数据，不代表相关项目已接入或推荐 WheelWindow。检查依据包括兼容标签、`Requires-Python`、上传时间和快照中的撤回标记。能否安装、解析依赖或加载本地库需要另行验证。已删除的文件和过去的撤回状态无法还原。
+
+[查看检查方法](docs/method.md) · [复现 40 个项目的对照](study/README.md)
 
 <details>
 <summary><strong>检查策略、退出码和指定环境</strong></summary>
