@@ -238,6 +238,15 @@ async function run() {
       await p.setContent(raw);
       assert.equal(await text("#headline"),"cargo-xwin");
       assert(await p.locator("#query").isHidden());
+      if (after===300) {
+        await p.setViewportSize({width:1366,height:887});
+        assert(await p.locator("tbody th small").evaluateAll(labels=>labels.length>0 && labels.every(
+          n=>n.offsetHeight<=Math.ceil(parseFloat(getComputedStyle(n).lineHeight))
+        )), "Keep each Python version on one line");
+        await p.setViewportSize({width:390,height:844});
+        assert((await p.locator(".bar").boundingBox()).height<=58,"No empty mobile navigation row in a local report");
+        await p.setViewportSize({width:1280,height:950});
+      }
       assert(await p.locator(".try").isHidden());
       assert(await p.locator(".flight img").evaluate(img=>img.naturalWidth>0));
       assert.equal(await p.locator("#cutoffs [aria-pressed=true]").getAttribute("data-time"),String(after));

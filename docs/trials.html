@@ -370,6 +370,7 @@ th { color:var(--text); background:var(--page) }
 th small { color:var(--sub); font-size:12px; font-weight:450; font-variant-numeric:tabular-nums; display:block }
 th:first-child { width:var(--label); position:sticky; left:0; z-index:2; padding:4px 13px 4px 4px; text-align:left }
 th:first-child>span { display:flex; justify-content:space-between; align-items:center; gap:5px }
+th:first-child small { flex:none; white-space:nowrap }
 thead { position:sticky; top:0; z-index:3 }
 thead th { padding-top:9px; padding-bottom:12px; line-height:1.35; color:var(--ink); font-size:14px; font-weight:600; vertical-align:bottom }
 thead th small { margin-top:4px }
@@ -433,6 +434,7 @@ td button[aria-pressed=true] { background:color-mix(in srgb,var(--shade) 90%,var
   #help { display:none }
 }
 @media(max-width:779px) {
+  .offline .bar { display:flex; min-height:56px; align-items:center }
   .try { grid-template-columns:minmax(0,1fr); gap:20px }
   #name { font-size:28px }
   #extent { font-size:12px }
