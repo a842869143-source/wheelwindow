@@ -1,27 +1,9 @@
-<svg id="play" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 872 356" width="872" height="356" role="img" aria-labelledby="caption">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 872 356" width="872" height="356" role="img" aria-labelledby="caption">
 <title id="caption">cargo-xwin 在八个 CPython 3.12 环境的文件匹配情况。1 小时后，0.22.0 和 0.25.0 全部匹配，0.24.1 和 0.24.2 仍然只匹配五个。</title>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;font-variant-numeric:tabular-nums}
 text[font-family]{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
-svg:target .clock0{animation:clock0 11s steps(1,end) 2 both}@keyframes clock0{0%{opacity:1}27%,100%{opacity:0}}
-svg:target .clock1{animation:clock1 11s steps(1,end) 2 both}@keyframes clock1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
-svg:target .clock2{animation:clock2 11s steps(1,end) 2 both}@keyframes clock2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
-svg:target .clock3{animation:clock3 11s steps(1,end) 2 both}@keyframes clock3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
-svg:target .clock4{animation:clock4 11s steps(1,end) 2 both}@keyframes clock4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
-svg:target .clock5{animation:clock5 11s steps(1,end) 2 both}@keyframes clock5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
-svg:target .clock6{animation:clock6 11s steps(1,end) 2 both}@keyframes clock6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
-svg:target .arrival0{animation:arrival0 11s steps(1,end) 2 both}@keyframes arrival0{0%{opacity:0}59%,100%{opacity:1}}
-svg:target .arrival1{animation:arrival1 11s steps(1,end) 2 both}@keyframes arrival1{0%{opacity:0}51%,100%{opacity:1}}
-svg:target .arrival2{animation:arrival2 11s steps(1,end) 2 both}@keyframes arrival2{0%{opacity:0}27%,100%{opacity:1}}
-svg:target .arrival3{animation:arrival3 11s steps(1,end) 2 both}@keyframes arrival3{0%{opacity:0}35%,100%{opacity:1}}
-svg:target .arrival4{animation:arrival4 11s steps(1,end) 2 both}@keyframes arrival4{0%{opacity:0}43%,100%{opacity:1}}
-svg:target .score0{animation:score0 11s steps(1,end) 2 both}@keyframes score0{0%{opacity:1}27%,100%{opacity:0}}
-svg:target .score1{animation:score1 11s steps(1,end) 2 both}@keyframes score1{0%{opacity:0}27%{opacity:1}35%,100%{opacity:0}}
-svg:target .score2{animation:score2 11s steps(1,end) 2 both}@keyframes score2{0%{opacity:0}35%{opacity:1}43%,100%{opacity:0}}
-svg:target .score3{animation:score3 11s steps(1,end) 2 both}@keyframes score3{0%{opacity:0}43%{opacity:1}51%,100%{opacity:0}}
-svg:target .score4{animation:score4 11s steps(1,end) 2 both}@keyframes score4{0%{opacity:0}51%{opacity:1}59%,100%{opacity:0}}
-svg:target .score5{animation:score5 11s steps(1,end) 2 both}@keyframes score5{0%{opacity:0}59%{opacity:1}68%,100%{opacity:0}}
-svg:target .score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%{opacity:0}68%{opacity:1}100%{opacity:1}}
+
 </style>
 <defs>
 <path id="ok" d="M-7 0l4.5 4.5L7 -5" fill="none" stroke="#087356" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -32,7 +14,7 @@ svg:target .score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%
 <text x="23" y="37" font-size="22" font-weight="700" text-anchor="start" fill="#1b1b2e" letter-spacing="-.65">cargo-xwin</text>
 <text x="155" y="36" font-size="15" font-weight="500" text-anchor="start" fill="#575d73" >CPython 3.12</text>
 <text x="738" y="36" font-size="14.5" font-weight="500" text-anchor="end" fill="#575d73" >距首次上传</text>
-<g class="clock0" opacity="1"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:05:00</text></g><g class="clock1" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:55</text></g><g class="clock2" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:57</text></g><g class="clock3" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:44:59</text></g><g class="clock4" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:01</text></g><g class="clock5" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:45:03</text></g><g class="clock6" opacity="0"><text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+01:00:00</text></g>
+<text x="849" y="37" font-size="18" font-weight="650" text-anchor="end" fill="#5c46d8" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace">+00:05:00</text>
 <path d="M23 59L849 59" stroke="#dfe3ed"/>
 <text x="216" y="85" font-size="15.7" font-weight="630" text-anchor="middle" fill="#1b1b2e" >Windows</text>
 <text x="454" y="85" font-size="15.7" font-weight="630" text-anchor="middle" fill="#1b1b2e" >Linux</text>
@@ -50,15 +32,15 @@ svg:target .score6{animation:score6 11s steps(1,end) 2 both}@keyframes score6{0%
 <text x="23" y="106" font-size="15" font-weight="550" text-anchor="start" fill="#575d73" >版本</text>
 <text x="813" y="106" font-size="15" font-weight="550" text-anchor="middle" fill="#575d73" >已匹配</text>
 <text x="23" y="145" font-size="17" font-weight="620" text-anchor="start" fill="#1b1b2e" >0.22.0</text>
-<rect x="143" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(178 138.5) scale(1)"/><g class="arrival0" opacity="0"><rect x="143" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(178 138.5) scale(1)"/></g>
-<rect x="219" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(254 138.5) scale(1)"/><g class="arrival1" opacity="0"><rect x="219" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(254 138.5) scale(1)"/></g>
-<rect x="305" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(340 138.5) scale(1)"/><g class="arrival2" opacity="0"><rect x="305" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(340 138.5) scale(1)"/></g>
-<rect x="381" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(416 138.5) scale(1)"/><g class="arrival3" opacity="0"><rect x="381" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(416 138.5) scale(1)"/></g>
-<rect x="457" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(492 138.5) scale(1)"/><g class="arrival4" opacity="0"><rect x="457" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(492 138.5) scale(1)"/></g>
+<rect x="143" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(178 138.5) scale(1)"/>
+<rect x="219" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(254 138.5) scale(1)"/>
+<rect x="305" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(340 138.5) scale(1)"/>
+<rect x="381" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(416 138.5) scale(1)"/>
+<rect x="457" y="120" width="70" height="37" rx="6" fill="#fff0d5"/><use xlink:href="#late" transform="translate(492 138.5) scale(1)"/>
 <rect x="533" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(568 138.5) scale(1)"/>
 <rect x="619" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(654 138.5) scale(1)"/>
 <rect x="695" y="120" width="70" height="37" rx="6" fill="#e0f6ef"/><use xlink:href="#ok" transform="translate(730 138.5) scale(1)"/>
-<g class="score0" opacity="1"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >3 / 8</text></g><g class="score1" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >4 / 8</text></g><g class="score2" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >5 / 8</text></g><g class="score3" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >6 / 8</text></g><g class="score4" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >7 / 8</text></g><g class="score5" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#087356" >8 / 8</text></g><g class="score6" opacity="0"><text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#087356" >8 / 8</text></g>
+<text x="813" y="145" font-size="16" font-weight="650" text-anchor="middle" fill="#1b1b2e" >3 / 8</text>
 <text x="23" y="188" font-size="17" font-weight="620" text-anchor="start" fill="#1b1b2e" >0.24.1</text>
 <rect x="143" y="163" width="70" height="37" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(178 181.5) scale(1)"/>
 <rect x="219" y="163" width="70" height="37" rx="6" fill="#ffe9ed"/><use xlink:href="#gap" transform="translate(254 181.5) scale(1)"/>

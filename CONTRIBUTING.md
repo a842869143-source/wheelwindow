@@ -28,7 +28,9 @@ Run `node scripts/test_viewer.cjs` and `node scripts/test_trials.cjs` with Playw
 
 ## README artwork
 
-Run `node scripts/coverage.cjs` to draw the comparison from [saved matches](study/matches.json), or add `--check` to verify all eight SVGs without writing files. The chart compresses upload times and holds the last frame after two cycles. Each `<picture>` requests the `#play` fragment only when the browser allows motion. Plain SVG links and readers who prefer reduced motion get the five-minute snapshot. The mobile layout puts platforms in rows.
+Run `node scripts/coverage.cjs` to draw the comparison from [saved matches](study/matches.json), or add `--check` to verify the eight pairs of SVGs without writing files. The chart compresses upload times and holds the last frame after two cycles. Each `<picture>` selects a `timeline-*.svg` file only when the browser allows motion. The other readers get the five-minute `coverage-*.svg` snapshot. The mobile layout puts platforms in rows.
+
+The README points to the project's own Pages deployment. GitHub proxies those images, so the two states have distinct filenames instead of relying on URL fragments. When introducing new filenames, deploy `docs/images/` first, then check the public URLs before updating the README links.
 
 The cover and sharing image use an original Blender model. Render to a temporary PNG, then compose the banners with Playwright, Chrome, Sharp, the bundled [Space Grotesk font](docs/type/OFL.txt) and Microsoft YaHei for Chinese. These commands were tested with Blender 5.2 in a separate background session.
 

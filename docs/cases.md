@@ -11,10 +11,10 @@ The examples exercise specific compatibility questions. They are neither an esti
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="images/matrix-en-dark-small.webp">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="images/matrix-en-light-small.webp">
-      <source media="(prefers-color-scheme: dark)" srcset="images/matrix-en-dark.webp">
-      <img src="images/matrix-en-light.webp" width="100%" alt="Five minutes after the first upload, six cargo-xwin releases cover 3, 3, 8, 5, 5 and 8 of the same eight CPython 3.12 targets. Five more targets match in 0.22.0 after about 45 minutes.">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/matrix-en-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/matrix-en-light-small.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/matrix-en-dark.webp">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/matrix-en-light.webp" width="100%" alt="Five minutes after the first upload, six cargo-xwin releases cover 3, 3, 8, 5, 5 and 8 of the same eight CPython 3.12 targets. Five more targets match in 0.22.0 after about 45 minutes.">
     </picture>
   </a>
 </p>
@@ -32,7 +32,7 @@ wheelwindow history src/wheelwindow/samples/cargo-xwin-0.24.1.json src/wheelwind
 
 [Replay pandas 2.2.3](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) · [PyPI metadata](https://pypi.org/pypi/pandas/2.2.3/json) · [Frozen values](../src/wheelwindow/samples/pandas-2.2.3.json)
 
-[![pandas upload timeline](images/replay-en.png)](https://a842869143-source.github.io/wheelwindow/?lang=en#delay)
+[![pandas upload timeline](https://a842869143-source.github.io/wheelwindow/images/replay-en.png)](https://a842869143-source.github.io/wheelwindow/?lang=en#delay)
 
 [中文回放截图](images/replay-zh.png)
 
