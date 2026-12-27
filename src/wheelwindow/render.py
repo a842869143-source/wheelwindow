@@ -5,7 +5,8 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-from importlib.resources import files
+
+from .interface import interface
 
 REASONS = {
     "ready": "wheel",
@@ -169,12 +170,8 @@ def markdown(report: dict, *, compact: bool = False) -> str:
 
 
 def html(reports: list[dict], *, live_script: str = "") -> str:
-    assets = files("wheelwindow").joinpath("assets")
-    page = assets.joinpath("viewer.html").read_text(encoding="utf-8")
-    style = assets.joinpath("viewer.css").read_text(encoding="utf-8")
-    script = (
-        assets.joinpath("viewer.js").read_text(encoding="utf-8").replace("/*LIVE*/", live_script)
-    )
+    page, style, script = interface("viewer")
+    script = script.replace("/*LIVE*/", live_script)
     digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
     network = "https://pypi.org" if live_script else "'none'"
     page = page.replace("__DIGEST__", digest).replace("__NETWORK__", network)

@@ -8,6 +8,7 @@ import json
 from importlib.resources import files
 
 from . import __version__
+from .interface import interface
 from .model import require, timestamp
 
 
@@ -41,9 +42,7 @@ def encoded(obj: dict) -> str:
 
 def page(projects: dict, *, local: bool, after: int = 300) -> str:
     assets = files("wheelwindow").joinpath("assets")
-    script = assets.joinpath("trials.js").read_text(encoding="utf8")
-    css = assets.joinpath("trials.css").read_text(encoding="utf8")
-    markup = assets.joinpath("trials.html").read_text(encoding="utf8")
+    markup, css, script = interface("trials")
 
     def image(name: str, kind: str) -> str:
         body = base64.b64encode(assets.joinpath(name).read_bytes()).decode("ascii")

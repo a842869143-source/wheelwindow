@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1"><strong>Check&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en"><strong>14&nbsp;demos</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>Quickstart</strong></a> &emsp;
-  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a>&nbsp;·&nbsp;<a href="README.zh-CN.md"><strong>中文</strong></a>
+  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>&nbsp;·&nbsp;<a href="README.zh-CN.md"><strong>中文</strong></a>
 </p>
 
 WheelWindow checks the Python wheels in `dist/`, shows when each platform got a match on PyPI, and compares the published files with your build. It runs as a CLI, a GitHub Action or a [browser replay](https://a842869143-source.github.io/wheelwindow/?lang=en#delay).
@@ -29,18 +29,18 @@ WheelWindow checks the Python wheels in `dist/`, shows when each platform got a 
   </a>
 </p>
 
-[Open the matrix](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin) and switch to **All uploads**. The five amber cells in 0.22.0 turn green. The gaps in 0.24.1 and 0.24.2 remain. Select any cell to share its exact version, target and cutoff.
+[Open the matrix](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin) and switch to **All uploads**. The five amber cells in 0.22.0 turn green. The gaps in 0.24.1 and 0.24.2 remain. Select any cell to share its exact version, target and cutoff. The wheel in the details panel follows the selected column. Each segment represents one target.
 
 ## Quickstart
 
-Use Python 3.10+ in a virtual environment. The CLI depends only on [packaging](https://packaging.pypa.io/en/stable/). The wheel is distributed through [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0).
+Use Python 3.10+ in a virtual environment. The CLI depends only on [packaging](https://packaging.pypa.io/en/stable/). The wheel is distributed through [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0).
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/wheelwindow-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
-Open `replay.html` locally, or [download six offline replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/WheelWindow-offline.html) without installing anything.
+Open `replay.html` locally. Press **Play** to step through upload events or use the slider to examine a single point. The original check stays fixed. You can also [download six offline replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html) without installing anything.
 
 ### Check a run of releases
 
@@ -77,7 +77,7 @@ Try a read-only job after collecting the release files. Replace the example targ
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.2.0
+  uses: a842869143-source/wheelwindow@v0.3.0
   with:
     mode: warn
     source: dist/

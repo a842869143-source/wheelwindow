@@ -12,7 +12,8 @@
   let name = anchor(), example, row, col, timer;
   let cutoff = !local && ["all", "3600"].includes(query.get("after")) ? query.get("after") : String(after);
   let kind = "cli";
-  const glyph = {ok:"yes", late:"time", gap:"minus", yanked:"yank"};
+  const glyph = {ok:"check", late:"wait", gap:"gap", yanked:"yank"};
+  const ui = toolsForPage(t,icon);
   const stateText = state => ({
     ok:t("Matched","已匹配"), late:t("Arrived later","稍后上传"),
     gap:t("No match","未匹配"), yanked:t("Yanked","已撤回")
@@ -56,13 +57,41 @@
     if (s >= 60) return Math.floor(s/60) + "m";
     return us && !s ? "<1s" : s+"s";
   }
-  function cell(i, j) {
-    const v = example.versions[j], release = example.releases[v];
+  function cell(i, j, data=example) {
+    const v = data.versions[j], release = data.releases[v];
     const [file, value] = release.cells[i];
     const elapsed = file && micros(value)-micros(release.first);
     const state = file ? (cutoff === "all" || elapsed <= Number(cutoff)*1e6 ? "ok" : "late") :
       (value === "yanked" || release.files === release.yanked ? "yanked" : "gap");
     return {v, release, file, value, elapsed, state};
+  }
+  function filterLibrary() {
+    const term = $("filter").value.trim().toLowerCase();
+    let count = 0;
+    for (const b of $("projects").children) {
+      b.hidden = ![b.value,projects[b.value].label].some(x=>x.toLowerCase().includes(term));
+      if (!b.hidden) count++;
+    }
+    $("noResults").hidden = count !== 0;
+    $("projectCount").textContent = term ? count+"/"+names.length : names.length;
+  }
+  function updateLibrary() {
+    if (local) return;
+    // Each column is the fraction of that project's targets met at the chosen cutoff.
+    for (const b of $("projects").children) {
+      const sample = projects[b.value];
+      b.setAttribute("aria-pressed",String(b.value===name));
+      const chart = b.lastElementChild;
+      const values = sample.versions.map((_,j)=>sample.targets.filter((_,i)=>cell(i,j,sample).state==="ok").length);
+      chart.replaceChildren(...values.map(total=>{
+        const bar = el("i");
+        bar.style.height = (100*total/sample.targets.length)+"%";
+        if (!total) bar.className="zero";
+        return bar;
+      }));
+      b.title = sample.label+" · "+t("Matches per release","各版匹配数")+"  "+values.join(", ")+" / "+sample.targets.length;
+    }
+    filterLibrary();
   }
   function link() {
     const url = new URL(location.protocol.startsWith("http") ? location.href :
@@ -80,16 +109,36 @@
     const target = example.targets[row], [platform, py] = label(target);
     const flag = el("span", null, "flag "+state);
     flag.append(icon(glyph[state]), stateText(state) + (file ? "  "+duration(elapsed,true) : ""));
-    const summary = el("div"), detail = el("dl");
-    summary.append(flag, el("h3",platform + (target === "sdist" ? "" : " · "+py)), el("code",target,"target"));
-    const count = release.cells.filter((_,i)=>cell(i,col).state === "ok").length;
+    const summary = el("div",null,"selection"), detail = el("dl");
+    summary.append(el("h3", platform + (target === "sdist" ? "" : " · "+py)), el("code",target,"target"),flag);
+    const states = example.targets.map((_,i)=>cell(i,col).state);
+    const count = states.filter(s=>s==="ok").length;
     const total = example.targets.length;
     const timing = cutoff === "all" ? t("in the full snapshot","完整快照") :
       cutoff === "300" ? t("at +5 min","上传 5 分钟后") :
       cutoff === "3600" ? t("at +1 hr","上传 1 小时后") : t("at +"+cutoff+"s","上传 "+cutoff+" 秒后");
     const report = t(v+" passes "+count+" of "+total+" checks "+timing+".",
       v+" · "+timing+"，"+count+" / "+total+" 项匹配。");
-    summary.append(el("p",report));
+    const coverage = el("div",null,"coverage"), meta = el("div",null,"meta");
+    const breakdown = [];
+    for (const status of ["late","gap","yanked"]) {
+      const n = states.filter(s=>s===status).length;
+      if (n) {
+        const caption = {
+          late:t(n+" late",n+" 项稍后上传"),
+          gap:t(n+" missing",n+" 项未匹配"),
+          yanked:t(n+" yanked",n+" 项已撤回")
+        };
+        breakdown.push(caption[status]);
+      }
+    }
+    meta.append(el("strong",t("Release ","版本 ")+v), el("span",timing), el("span",
+      breakdown.length ? breakdown.join(t(", ","，")) : t("All targets matched","已全部匹配")));
+    coverage.append(ui.wheel(states,row,report),meta);
+    const jump = $("jump");
+    jump.querySelector("span").textContent = [v,platform,py==="sdist" ? "" : py,
+      file ? stateText(state)+" "+duration(elapsed,true) : stateText(state)].filter(Boolean).join(" · ");
+    jump.hidden = false;
     function field(title,text,style) {
       detail.append(el("dt",title),el("dd",text,style));
     }
@@ -103,9 +152,9 @@
         "abi": t("The interpreter or ABI tags do not match.","解释器或 ABI 标签不匹配。"),
         "missing-sdist": t("No eligible source archive is listed.","未列出可用的源码包。")
       };
-      field(t("Finding","检查结果"), state === "yanked" ?
+      summary.append(el("p", state === "yanked" ?
         t("The listed files are yanked for this check.","此项检查排除了已撤回的文件。") :
-        (reasons[value] || t("No eligible wheel in the snapshot.","快照中没有可用 wheel。")));
+        (reasons[value] || t("No eligible wheel in the snapshot.","快照中没有可用 wheel。"))));
       const other = step => {
         for(let j=col+step; j>=0 && j<example.versions.length; j+=step) {
           const data = cell(row,j);
@@ -114,14 +163,30 @@
         return null;
       };
       const nearby = [other(-1),other(1)].filter(Boolean);
-      if (nearby.length) field(t("Nearby releases with matches","附近有匹配的版本"),nearby.join("  ·  "));
+      if (nearby.length) {
+        const matches = el("dd",null,"neighbors");
+        for (const neighbor of nearby) {
+          const button = el("button",neighbor);
+          button.append(icon("right"));
+          button.onclick = () => choose(row,example.versions.indexOf(neighbor),true);
+          matches.append(button);
+        }
+        detail.append(el("dt",t("Nearby matches","相邻的匹配版本")),matches);
+      }
     }
     field(t("Full inventory","完整清单"), t(release.files+" files",release.files+" 个文件") +
       (release.yanked ? t(" · "+release.yanked+" yanked"," · "+release.yanked+" 个已撤回") : "") +
       (release.equivalent ? t(" · "+release.equivalent+" equivalent tag groups"," · "+release.equivalent+" 组等价标签") : ""));
-    $("evidence").replaceChildren(summary,detail);
+    $("evidence").replaceChildren(coverage,summary,detail);
     $("pypi").href = "https://pypi.org/project/"+name+"/"+v+"/#files";
-    if (!local && location.protocol.startsWith("http")) history.replaceState(null,"",link());
+    if (!local) {
+      let replay = "delay";
+      if (name === "cargo-xwin") replay = "repeat";
+      if (name === "rapidfuzz") replay = v === "3.14.5" ? "recovery" : "partial";
+      $("replay").href = "index.html?lang="+t("en","zh")+"#"+replay;
+      $("history").href = link();
+      if (location.protocol.startsWith("http")) history.replaceState(null,"",link());
+    }
   }
   function choose(i, j, focus=false) {
     row=i; col=j;
@@ -160,10 +225,11 @@
   }
   function drawGrid() {
     document.querySelectorAll("[data-time]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.time===cutoff)));
+    updateLibrary();
     const table = $("matrix");
     table.replaceChildren();
     const versions = example.versions, targets = example.targets;
-    table.style.minWidth = (140+versions.length*75)+"px";
+    table.style.setProperty("--cols",versions.length);
     const head = table.createTHead().insertRow();
     const first = el("th"), labels = el("span",t("Platform","平台"));
     labels.append(el("small","Python"));
@@ -193,7 +259,7 @@
         yanked ||= state === "yanked";
         const button = el("button",null,state);
         button.append(icon(glyph[state]));
-        if (file) button.append(duration(elapsed));
+        if (file) button.append(el("span",duration(elapsed)));
         button.title = [v,target,stateText(state),file && duration(elapsed,true)].filter(Boolean).join(" · ");
         button.setAttribute("aria-label",button.title);
         button.onclick = () => choose(i,j);
@@ -249,11 +315,15 @@
   function render() {
     const current = names.indexOf(name);
     document.documentElement.lang = t("en","zh-CN");
-    document.title = example.label+t(" · Release history"," · 版本实测")+" • WheelWindow";
+    document.title = example.label+t(" · Release history"," · 版本对比")+" • WheelWindow";
     document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(...e.dataset.t.split("|")));
-    $("lang").textContent = t("中文","English");
-    $("history").href = "trials.html?lang="+t("en","zh");
-    $("replay").href = "index.html?lang="+t("en","zh")+(name==="cargo-xwin" ? "#repeat" : "#delay");
+    ui.update();
+    $("filter").placeholder = t("Filter projects","筛选项目");
+    $("filter").setAttribute("aria-label", $("filter").placeholder);
+    $("filter").setAttribute("aria-keyshortcuts","/");
+    $("text").setAttribute("aria-label",t("Text to copy","待复制的内容"));
+    $("extent").textContent = t(example.versions.length+" releases",example.versions.length+" 个版本")+
+      "  ·  "+t(example.targets.length+" targets",example.targets.length+" 项检查");
     $("query").href = "index.html?lang="+t("en","zh")+"&check=1";
     $("name").textContent = example.label;
     $("count").textContent = num(current+1)+" / "+num(names.length);
@@ -261,6 +331,7 @@
     $("project").setAttribute("aria-label",t("Choose a project","选择项目"));
     $("prev").setAttribute("aria-label",t("Previous project","上一个项目"));
     $("next").setAttribute("aria-label",t("Next project","下一个项目"));
+    for (const id of ["next","prev"]) $(id).title = $(id).getAttribute("aria-label");
     $("cutoffs").setAttribute("aria-label",t("Time since first file","距首个文件上传的时间"));
     $("snippets").setAttribute("aria-label",t("Command format","命令格式"));
     if (local) {
@@ -275,7 +346,8 @@
       $("share").replaceChildren(icon("copy"),t("Copy","复制"));
     } else {
       $("headline").textContent = t(...example.title);
-      $("intro").textContent = t(...example.body);
+      $("caseBody").textContent = t(...example.body);
+      $("intro").hidden = true;
       $("why").textContent = t(...example.why);
       $("issue").href = example.issue;
       $("workflow").hidden = !example.workflow;
@@ -289,6 +361,10 @@
   }
   function open(key, v, target) {
     name=key;
+    if ($("filter").value) {
+      const destination = [...$("projects").children].find(b=>b.value===name);
+      if (destination?.hidden) $("filter").value="";
+    }
     example=projects[key];
     col=example.versions.indexOf(v);
     if (col<0) col=example.versions.indexOf(example.focus);
@@ -309,8 +385,45 @@
       $("text").select();
     }
   }
-  $("close").onclick=()=>$("fallback").close();
-  for (const id of names) $("project").add(new Option(projects[id].label,id));
+  $("closeFallback").onclick=()=>$("fallback").close();
+  for (const id of names) {
+    $("project").add(new Option(projects[id].label,id));
+    if (local) continue;
+    const b = el("button");
+    b.value=id;
+    const plot = el("span",null,"mini");
+    plot.setAttribute("aria-hidden","true");
+    b.append(el("span",projects[id].label),plot);
+    b.onclick = () => open(id);
+    $("projects").append(b);
+  }
+  $("filter").oninput = filterLibrary;
+  $("filter").onkeydown = event => {
+    if (event.key==="Enter") {
+      const b = $("projects").querySelector("button:not([hidden])");
+      if (b) { b.click(); b.focus(); }
+    }
+  };
+  document.addEventListener("keydown",event=>{
+    if (event.key!=="/" || event.ctrlKey || event.altKey || event.metaKey ||
+        /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || !$("filter").offsetWidth ||
+        $("fallback").open) return;
+    event.preventDefault();
+    $("filter").focus();
+    $("filter").select();
+  });
+  $("jump").onclick=()=>{
+    $("details").focus({preventScroll:true});
+    $("detail").scrollIntoView({block:"nearest"});
+  };
+  $("matrix").onpointerover = event => {
+    if (event.pointerType !== "mouse") return;
+    const slot = event.target.closest("td");
+    for (const th of $("matrix").tHead.rows[0].cells) {
+      th.classList.toggle("hovered",th.cellIndex===slot?.cellIndex);
+    }
+  };
+  $("matrix").onpointerleave = ()=>$("matrix").querySelector(".hovered")?.classList.remove("hovered");
   $("project").onchange=()=>open($("project").value);
   $("prev").onclick=()=>open(names.at(names.indexOf(name)-1));
   $("next").onclick=()=>open(names[(names.indexOf(name)+1)%names.length]);
@@ -329,8 +442,8 @@
   window.addEventListener("hashchange",()=>open(anchor()));
   window.addEventListener("resize",scrollHint);
   if (local) {
-    document.body.classList.add("offline");
-    document.querySelectorAll("nav,#query,.switcher,.try,#note,footer a[data-t]").forEach(node=>node.hidden=true);
+    document.body.classList.add("offline","no-rail");
+    document.querySelectorAll("nav,#library,#query,.switcher,.try,#note,footer a[data-t]").forEach(node=>node.hidden=true);
     if (after!==300) {
       const button = document.querySelector('[data-time="300"]');
       if (after===3600) button.hidden=true;

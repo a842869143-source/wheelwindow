@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "wheelwindow"
-version = "0.2.0"
+version = "0.3.0"
 description = "Find lost wheel coverage, reconcile uploads with your build and replay PyPI release timing."
 readme = "README.md"
 license = "MIT"

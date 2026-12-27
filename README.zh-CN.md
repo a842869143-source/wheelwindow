@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1"><strong>查询&nbsp;PyPI</strong></a>&nbsp;·&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh"><strong>14&nbsp;个项目</strong></a>&nbsp;·&nbsp;<a href="#quickstart"><strong>快速开始</strong></a> &emsp;
-  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0"><strong>v0.2.0</strong></a>&nbsp;·&nbsp;<a href="README.md"><strong>English</strong></a>
+  <a href="docs/action.md"><strong>GitHub&nbsp;Actions</strong></a>&nbsp;·&nbsp;<a href="https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0"><strong>v0.3.0</strong></a>&nbsp;·&nbsp;<a href="README.md"><strong>English</strong></a>
 </p>
 
 用户升级 Python 包后，原本可以直接安装的环境突然要本地编译。WheelWindow 帮你核对构建目录和 PyPI 文件，查清哪些环境缺少预构建包、哪些文件晚到了，以及上传前后文件内容是否一致。
@@ -29,20 +29,20 @@
   </a>
 </p>
 
-[打开实测图](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)，把「5 分钟」切换到「全部上传」。0.22.0 的五个橙色格子会变绿，0.24.1 和 0.24.2 的缺口依然存在。点选单元格，就能分享精确到版本、环境和时刻的链接。
+[打开实测图](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)，把「5 分钟」切换到「全部上传」。0.22.0 的五个橙色格子会变绿，0.24.1 和 0.24.2 的缺口依然存在。点选单元格，就能分享精确到版本、环境和时刻的链接。文件详情里的圆环跟随选中的版本变化，每一段代表一项检查。
 
 <a id="quickstart"></a>
 
 ## 快速开始
 
-推荐在 Python 3.10 及以上版本的虚拟环境里安装。发行包见 [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.2.0)，运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。
+推荐在 Python 3.10 及以上版本的虚拟环境里安装。发行包见 [GitHub Releases](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0)，运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/wheelwindow-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
-用浏览器打开 `replay.html` 即可离线回放。也可以跳过安装，[直接下载含六个案例的离线网页](https://github.com/a842869143-source/wheelwindow/releases/download/v0.2.0/WheelWindow-offline.html)。
+用浏览器打开 `replay.html`，按播放键可逐个回放上传事件，拖动滑块可停在任意一次上传。原始检查结果保留在图表下方。也可以跳过安装，[直接下载含六个案例的离线网页](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html)。
 
 ### 用同一份清单检查多个版本
 
@@ -79,7 +79,7 @@ wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.2.0
+  uses: a842869143-source/wheelwindow@v0.3.0
   with:
     mode: warn
     source: dist/

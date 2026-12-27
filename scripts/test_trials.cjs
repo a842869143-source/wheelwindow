@@ -48,8 +48,8 @@ async function artwork(browser) {
       style.textContent = [
         "body{background:transparent!important}",
         ".board{width:880px;box-shadow:none;padding:17px 19px 15px;border-radius:16px}",
-        ".tools{padding:0 3px 13px;border-bottom:1px solid var(--line)}",
-        ".grid-scroll{margin:7px -3px 0} .legend{border:0;padding:0;margin:0;font-size:13px}",
+        ".tools{padding:0 3px 13px;min-height:0;border-bottom:1px solid var(--line)}",
+        ".grid-scroll{margin:7px -3px 0;padding-bottom:0} .board .tools .legend{border:0;padding:0;margin:0;font-size:13px}",
         "#boardTitle{font-size:22px}.subtitle{font:500 14px system-ui,sans-serif;color:var(--sub);letter-spacing:0;margin-left:5px}",
         "th,td{padding:2px 3px;font-size:14px}th:first-child{width:157px}thead th{font-size:16px}",
         "thead th:first-child{padding-top:18px;font-size:14px}thead th small{font-size:13px}",
@@ -79,7 +79,7 @@ async function artwork(browser) {
         "th:first-child>span{padding-right:0}thead th{font-size:12px}thead th small{font-size:11px}",
         "thead th:first-child{font-size:12px;padding-top:14px}td button{height:26px;border-radius:5px}",
         "td button svg{width:17px;height:17px;stroke-width:2.7}",
-        ".legend{margin-top:11px;padding:0 2px;justify-content:space-between;font-size:12px;gap:6px}"
+        ".board:has(#matrix tbody tr:nth-child(8)) .legend{border:0;margin-top:11px;padding:0 2px;justify-content:space-between;font-size:12px;gap:6px}"
       ].join("\n");
       document.head.append(style);
     },lang);
@@ -113,6 +113,31 @@ async function run() {
     const copy=async selector=>{await p.click(selector);return p.evaluate(()=>window.copied);};
     assert.deepEqual((await headers()).slice(1),["3 / 8","3 / 8","8 / 8","5 / 8","5 / 8","8 / 8"]);
     assert((await text("#evidence")).includes("Windows x64"));
+    assert.equal(await p.locator("#projects button").count(),14);
+    assert.equal(await p.locator(".wheel circle.gap").count(),3);
+    assert.equal(await p.locator(".wheel circle.ok").count(),5);
+    assert((await text(".coverage")).includes("3 missing"));
+    await p.click("#theme");
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"dark");
+    await p.click("#theme");
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"light");
+    await p.keyboard.press("/");
+    await p.keyboard.type("sedona");
+    assert.equal(await p.locator("#projects button:visible").count(),1);
+    await p.keyboard.press("Enter");
+    assert.equal(await text("#name"),"Apache SedonaDB");
+    await p.fill("#filter","nothing-here");
+    assert(await p.locator("#noResults").isVisible());
+    await p.fill("#filter","");
+    await p.locator('#projects button[value="cargo-xwin"]').click();
+    await p.locator(".neighbors button").first().click();
+    assert((await text("#evidence")).includes("win_amd64.whl"));
+    await switchTo("rapidfuzz");
+    assert((await p.getAttribute("#replay","href")).endsWith("#recovery"));
+    await p.locator("td button[aria-pressed=true]").press("ArrowLeft");
+    assert((await p.getAttribute("#replay","href")).endsWith("#partial"));
+    await switchTo("cargo-xwin");
+    assert((await p.getAttribute("#replay","href")).endsWith("#repeat"));
     await cutoff("3600");
     assert.equal((await headers())[1],"8 / 8");
     assert.equal(await p.locator("td .gap").count(),11);
@@ -173,7 +198,10 @@ async function run() {
         await p.setViewportSize({width,height:900});
         const problems=await p.evaluate(()=>{
           const result=[];
-          if (document.documentElement.scrollWidth>window.innerWidth) result.push("document");
+          if (document.documentElement.scrollWidth>document.documentElement.clientWidth) result.push("document");
+          const brand = document.querySelector(".brand").getBoundingClientRect();
+          const controls = document.querySelector(".utilities").getBoundingClientRect();
+          if (brand.right > controls.left+1) result.push("header collision");
           for(const node of document.querySelectorAll(".switcher,th:first-child,.top,.command-head,.tools,nav")) {
             if (node.scrollWidth>node.clientWidth+2) result.push(node.className||node.tagName);
           }
@@ -186,6 +214,21 @@ async function run() {
       await p.click("#lang");
     }
     assert.equal(count,1533);
+    await p.setViewportSize({width:390,height:844});
+    await switchTo("cargo-xwin");
+    const noScroll=await p.locator(".grid-scroll").evaluate(e=>e.scrollWidth<=e.clientWidth+1);
+    assert(noScroll,"six versions fit on a 390px phone");
+    await p.click("#jump");
+    assert(await p.locator("#details").evaluate(e=>e===document.activeElement));
+    await p.evaluate(()=>Object.defineProperty(navigator.clipboard,"writeText",{
+      value:async()=>{throw new Error("clipboard unavailable");}
+    }));
+    await p.click("#share");
+    await p.locator("#fallback").waitFor();
+    assert((await p.inputValue("#text")).startsWith(releaseLink));
+    await p.click("#closeFallback");
+    assert(await p.locator("#fallback").isHidden());
+    await p.setViewportSize({width:1280,height:950});
     for(const after of [0,300,3600,1234567890]) {
       const raw = standalone(after);
       assert(raw.includes("connect-src 'none'"));

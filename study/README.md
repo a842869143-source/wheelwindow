@@ -45,7 +45,9 @@ python scripts/study.py WheelWindow-study.zip
 
 The script reads the ZIP in memory, checks normalized fields and verifies the digest of the uncompressed records in selection order against [inventories.sha256](inventories.sha256). It reruns the installed engine and checks its CSV byte for byte after normalizing line endings. The inventory digest differs from the compressed file digest. Keep `PYTHONPATH` unset when comparing installed wheels.
 
-With 0.2.0, also verify the focused examples, the four NumKong globs and 42 Grimp pairs.
+The 0.3.0 interface release uses the same engine. From a 0.3.0 checkout with the 0.3.0 wheel installed, the same offline command compares the results directly against `results-0.2.0.csv`.
+
+With 0.2.0 or 0.3.0, also verify the focused examples, the four NumKong globs and 42 Grimp pairs.
 
 ```sh
 python scripts/build_trials.py --archive WheelWindow-study.zip --check

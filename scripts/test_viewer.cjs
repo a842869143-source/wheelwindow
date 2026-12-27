@@ -64,9 +64,27 @@ async function run() {
     };
 
     await p.goto(pageURL+"?lang=en");
+    assert.equal(await p.locator(".brand path").first().evaluate(n=>getComputedStyle(n).strokeLinecap),"butt");
     assert.equal(await text("#boardTitle"),"4 of 8 targets covered");
     assert((await text("#evidence")).includes("+05:53:21"));
     assert.equal(await p.locator(".run").count(),8);
+    await p.locator("#evidence .to-event").click();
+    assert.equal(await text("#elapsed"),"+05:53:21");
+    assert((await text("#evidence")).includes("Wheel available"));
+    await p.click("#reset");
+    const original = await text("#decision");
+    const initial = await p.inputValue("#scrub");
+    await p.click("#playToggle");
+    await p.waitForFunction(value => document.getElementById("scrub").value !== value,initial);
+    await p.click("#playToggle");
+    assert.equal(await p.locator("#playToggle").getAttribute("title"),"Play upload events");
+    await p.click("#reset");
+    assert.equal(await p.inputValue("#scrub"),initial);
+    assert.equal(await text("#decision"),original);
+    await p.locator(".run[aria-pressed=true]").press("ArrowUp");
+    assert((await text("#evidence")).includes("manylinux_2_28_x86_64"));
+    await p.locator(".run[aria-pressed=true]").press("ArrowDown");
+    assert((await text("#evidence")).includes("manylinux_2_28_aarch64"));
     await p.click("#end");
     assert.equal(await text("#boardTitle"),"8 of 8 targets covered");
     await p.click("#reset");
@@ -79,11 +97,18 @@ async function run() {
     await p.click("#copyEvidence");
     assert((await p.evaluate(()=>window.copied)).includes("2024-09-20T19:02:03.880702Z"));
     await p.click("#files summary");
+    await p.fill("#artifacts input","missing-file-xxx");
+    assert(await p.locator("#artifacts .empty").isVisible());
     await p.fill("#artifacts input","cp312-cp312-win");
     assert.equal(await p.locator("#artifacts tbody tr").count(),1);
     for (const [i, title] of ["4 of 8","3 of 8","8 of 8","4 of 5","4 of 8"].entries()) {
       await example(i);
       assert((await text("#boardTitle")).startsWith(title));
+      if (i===1 || i===2) {
+        const link = new URL(await p.getAttribute("#history","href"));
+        assert.equal(link.hash,"#rapidfuzz");
+        assert.equal(link.searchParams.get("v"),i===1 ? "3.14.4" : "3.14.5");
+      }
     }
     assert((await text("#evidence")).includes("3.12@macosx_12_0_x86_64"));
     await example(5);
@@ -100,10 +125,13 @@ async function run() {
     });
     await upload(raw);
     await p.locator("#filters").waitFor();
+    assert.equal(new URL(await p.getAttribute("#history","href")).search,"?lang=en");
     await p.selectOption("#group","lost");
     assert.equal(await p.locator("#lanes button").count(),8);
     await p.fill("#targetSearch","aarch64");
     assert.equal(await p.locator("#lanes button").count(),0);
+    assert(await p.locator("#evidence .empty").isVisible());
+    assert(await p.locator("#copyEvidence").isHidden());
     await p.fill("#targetSearch","arm64");
     assert.equal(await p.locator("#lanes button").count(),4);
     await p.fill("#targetSearch","");
@@ -157,6 +185,8 @@ async function run() {
     assert.equal(await p.locator(".run").count(),8);
     assert(await p.locator("#liveBtn").isHidden());
     assert.equal(requests.length,2);
+    await p.click("#theme");
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"dark");
     await p.goto(pageURL+"?lang=zh&check=1#repeat");
     assert(await p.locator("#lookup").isVisible());
     await p.keyboard.press("Escape");

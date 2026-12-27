@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Switch between release history and upload replay with a shared bilingual interface, a light or dark theme, and compact mobile views. Exported HTML reports work offline.
+- Filter the example projects, compare their coverage by release and inspect a selected file. The segmented wheel follows the selected targets in table order. Go directly to a nearby version with a match.
+- Play and pause uploads in recorded event order, scrub to any step or return to the check time. Playback does not change the original decision, file list or JSON export.
+- Keep the same matching engine, report schema and GitHub Action behavior as 0.2.0.
+
 ## 0.2.0
 
 - Generate a reviewable target list with `plan` and compare up to 24 releases with `history`. Export Markdown, JSON or an interactive, offline HTML matrix.

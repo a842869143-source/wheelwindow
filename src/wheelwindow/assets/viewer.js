@@ -51,8 +51,8 @@
   const follow = {
     ready: ["The tags and Python requirement match. Dependencies and runtime behavior are outside this check.",
             "标签和 Python 版本条件匹配。依赖解析和实际运行仍需另测。"],
-    later: ["The matching file arrived after the selected point. Move forward to see when it appeared.",
-            "在选中时刻之后才有匹配文件。向后移动时间点可以查看它的到达时间。"],
+    later: ["The matching file arrived after this point in the replay.",
+            "匹配的文件在当前回放时刻之后才上传。"],
     yanked: ["A compatible file is marked yanked in this snapshot. Its earlier yank history is unknown.",
              "快照中的匹配文件标记为已撤回，无法从当前索引确定过去的撤回状态。"],
     "requires-python": ["The tag matches, but Requires-Python excludes this Python version.",
@@ -93,6 +93,8 @@
     svg.append(use);
     return svg;
   };
+  const ui = toolsForPage(tr,icon);
+  let playback;
   function el(tag, text, cls) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -174,7 +176,37 @@
   const glyph = s => s === "ready" ? "check" : s === "later" ? "wait" : "gap";
   const urlFor = r => "https://pypi.org/pypi/" + encodeURIComponent(r.project) + "/" + encodeURIComponent(r.version) + "/json";
 
+  function setPlayLabel() {
+    const button = $("playToggle");
+    button.replaceChildren(icon(playback ? "pause" : "play"));
+    button.title = playback ? tr("Pause replay","暂停回放") :
+      index===times.length-1 ? tr("Replay from start","从头回放") : tr("Play upload events","播放上传事件");
+    button.setAttribute("aria-label",button.title);
+  }
+  function stop() {
+    if (playback) clearInterval(playback);
+    playback = undefined;
+    setPlayLabel();
+  }
+  function seek(next) {
+    stop();
+    index = next;
+    refresh();
+  }
+  $("playToggle").onclick = () => {
+    if (playback) return stop();
+    if (index===times.length-1) index = 0;
+    // File-order steps, not a wall-clock playback of the upload durations.
+    playback = setInterval(() => {
+      index = Math.min(index+1,times.length-1);
+      if (index===times.length-1) stop();
+      refresh();
+    },Math.min(780, Math.max(200,14000/times.length)));
+    refresh();
+  };
+  document.addEventListener("visibilitychange",()=>{ if (document.hidden) stop(); });
   function selectReport(value) {
+    stop();
     report = value;
     const current = report.release;
     const stamps = current.files.map(f => f.uploaded);
@@ -202,10 +234,13 @@
       node.title = tr(...node.dataset.title.split("|"));
       node.setAttribute("aria-label", node.title);
     });
-    $("lang").textContent = tr("中文", "English");
-    $("lang").lang = zh ? "en" : "zh";
+    ui.update();
     $("scrub").setAttribute("aria-label", tr("Upload event", "上传事件"));
+    $("clipboard").setAttribute("aria-label",tr("Text to copy","待复制的内容"));
     $("examples").hidden = reports.length < 2;
+    $("library").hidden = reports.length < 2;
+    document.body.classList.toggle("no-rail",reports.length < 2);
+    $("caseCount").textContent = reports.length;
     $("casePicker").hidden = reports.length < 2;
     $("casePicker").setAttribute("aria-label",tr("Saved examples","切换历史回放"));
     $("casePicker").replaceChildren();
@@ -214,13 +249,23 @@
       extra.value = "";
       $("casePicker").append(extra);
     }
-    $("examples").replaceChildren(el("span", tr("Replays", "历史回放")));
-    const trials = $("trials");
-    trials.href = "https://a842869143-source.github.io/wheelwindow/trials.html?lang=" +
-      (zh ? "zh" : "en") + (report.example === "repeat" ? "#cargo-xwin" : "");
+    $("examples").replaceChildren();
+    // Only built-in examples may pass a version to the public site.
+    const trial = new URL("https://a842869143-source.github.io/wheelwindow/trials.html");
+    trial.searchParams.set("lang", zh ? "zh" : "en");
+    if (["partial","recovery","repeat"].includes(report.example)) {
+      trial.searchParams.set("v", report.release.version);
+      trial.hash = report.example === "repeat" ? "cargo-xwin" : "rapidfuzz";
+    }
+    $("history").href = trial.href;
+    $("replay").href = "https://a842869143-source.github.io/wheelwindow/index.html?lang=" +
+      (zh ? "zh" : "en") + (report.example ? "#"+report.example : "");
     for (const r of reports) {
       if (!Object.hasOwn(labels, r.example)) continue;
-      const button = el("button", tr(...labels[r.example]));
+      const button = el("button");
+      const item = el("span",r.release.project);
+      item.append(el("small",r.release.version));
+      button.append(item,el("span",tr(...labels[r.example])));
       button.setAttribute("aria-pressed", String(report === r));
       const option = el("option",tr("Replay","回放") + " · " + r.release.project + " · " + tr(...labels[r.example]));
       option.value = r.example;
@@ -255,7 +300,8 @@
   function draw() {
     staticLabels();
     const release = report.release;
-    $("title").textContent = release.project + " " + release.version;
+    $("title").replaceChildren(release.project," ",el("span",release.version));
+    $("title").classList.toggle("long",$("title").textContent.length > 15);
     document.title = $("title").textContent + " · WheelWindow";
     $("origin").textContent = report.preview ? tr("PyPI preview","PyPI 预览") :
         report.example ? tr("Saved example","历史样例") :
@@ -273,10 +319,11 @@
     $("axis").textContent = hasTime() ? tr("Upload order","上传顺序") : tr("Local wheel match","本地匹配结果");
     $("lastLabel").textContent = tr("Status","状态");
     $("lanes").classList.toggle("static", !hasTime());
-    $("legend").replaceChildren(el("span", tr("First match","首次匹配"),"ready"));
+    $("legend").replaceChildren(el("span",hasTime() ? tr("First match","首次匹配") : tr("Matched","已匹配"),"ready"));
     if (hasTime()) $("legend").append(el("span",tr("Later upload","稍后上传"),"later"));
     $("legend").append(el("span",tr("No match","无匹配"),"missing"));
-    if (hasTime()) $("legend").append(tr("Spacing follows upload order.","横轴按上传事件排列。"));
+    if (hasTime()) $("legend").append(el("span",tr("Steps follow upload order.","横轴按上传顺序排列。"),"axis-note"));
+    document.querySelector(".board").classList.toggle("build",!hasTime());
     drawLanes();
     drawDecision();
     drawFiles();
@@ -305,9 +352,16 @@
       b.onclick = () => {
         focus = i;
         refresh();
-        if (window.matchMedia("(max-width: 945px)").matches && $("detail").getBoundingClientRect().top > window.innerHeight - 160) {
-          $("detail").scrollIntoView({block:"nearest"});
-        }
+      };
+      b.onkeydown = event => {
+        if (!["ArrowUp","ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        const next = shown.indexOf(i) + (event.key === "ArrowUp" ? -1 : 1);
+        if (next<0 || next>=shown.length) return;
+        page = Math.floor(next/pageSize);
+        focus = shown[next];
+        drawLanes();
+        $("lanes").children[next%pageSize].focus();
       };
       $("lanes").append(b);
     });
@@ -326,8 +380,9 @@
     $("boardTitle").textContent = tr(`${count} of ${n} targets covered`, `${count} / ${n} 个环境已有匹配文件`);
     $("position").textContent = hasTime() ? `${moment(times[index])}` :
       tr(`${total} files inspected`, `共检查 ${total} 个文件`);
-    $("progress").replaceChildren(...report.rows.map(row => el("span",undefined,style(rowState(row)))));
-    $("progress").setAttribute("aria-hidden","true");
+    const states = report.rows.map(row=>style(rowState(row)));
+    $("currentWheel").replaceChildren(ui.wheel(states,shown.length ? focus : -1,$("boardTitle").textContent));
+    setPlayLabel();
     $("prev").disabled = index === 0;
     $("nextBtn").disabled = index === times.length - 1;
     $("reset").disabled = index === initial;
@@ -345,13 +400,17 @@
       b.setAttribute("aria-pressed",String(focus === idx));
       b.setAttribute("aria-label",row.target + " " + tr(...statuses[s]));
       b.className = "run lane " + style(s);
+      b.tabIndex = idx===focus ? 0 : -1;
+      b.setAttribute("aria-keyshortcuts","ArrowUp ArrowDown");
       const text = s === "ready" ? tr("Ready","已匹配") : s === "later" ? tr("Later","稍后") :
         s === "yanked" ? tr("Yanked","已撤回") : tr("Missing","缺失");
       b.querySelector(".status").replaceChildren(icon(glyph(s)), text);
     });
     $("copyEvidence").hidden = !shown.length;
+    $("jump").hidden = !shown.length;
     if (shown.length) evidence();
-    else $("evidence").replaceChildren();
+    else $("evidence").replaceChildren(el("p",tr("Select a matching target to see file details.",
+      "筛选到匹配的环境后即可查看文件详情。"),"empty"));
   }
 
   function hint(row, s) {
@@ -371,19 +430,35 @@
   function evidence() {
     const row = report.rows[focus], m = row.release, s = rowState(row);
     const detail = $("evidence");
-    const label = el("span",undefined,"status " + style(s));
+    const label = el("span",undefined,"flag " + style(s));
     label.append(icon(glyph(s)), tr(...statuses[s]));
     const [py,os] = shortLabel(row.target);
     const name = el("h2","Python " + py);
     name.id = "focusTitle";
-    detail.replaceChildren(label,name,el("small",os),el("code",row.target));
+    $("jump").querySelector("span").textContent = [py,os,tr(...statuses[s])].join(" · ");
+    const selection = el("div",undefined,"selection");
+    const heading = el("span",os);
+    name.append(heading);
+    selection.append(name,el("code",row.target),label);
+    detail.replaceChildren(selection);
     const eligible = s === "ready" || s === "later";
     if (hasTime() && eligible) {
-      detail.append(el("div",duration(stamp(m.uploaded) - start()),"delta"),
+      selection.append(el("div",duration(stamp(m.uploaded) - start()),"delta"),
         el("small", tr("after the first file","距首个文件的时间")));
     }
-    detail.append(el("p",hint(row,s),"note"));
+    selection.append(el("p",hint(row,s),"note"));
     const facts = el("div",undefined,"facts");
+    if (s === "later") {
+      const jump = el("button",tr("Go to upload","跳到上传时刻"),"to-event");
+      jump.append(icon("right"));
+      jump.onclick = () => {
+        const when=times.indexOf(m.uploaded);
+        if (when<0) return;
+        seek(when);
+        $("scrub").focus();
+      };
+      if (times.includes(m.uploaded)) selection.append(jump);
+    }
     function fact(key,value) {
       const code = el("code");
       const pieces = value.split(/(?<=[.-])/);
@@ -506,9 +581,12 @@
         row.append(el("td",f.uploaded ? moment(f.uploaded).slice(0,19) : "—"),cell,el("td",f.requires_python || "—"));
         rows.append(row);
       }
+      empty.hidden = !!rows.childElementCount;
+      table.hidden = !rows.childElementCount;
     }
+    const empty = el("p",tr("No files found. Try a shorter filename.","未找到文件，请缩短关键词再搜索。"),"empty");
     filter.oninput = show;
-    body.append(filter,table);
+    body.append(filter,table,empty);
     show();
   }
 
@@ -549,7 +627,7 @@
     }
     const repo = "https://github.com/a842869143-source/wheelwindow";
     command(tr("Install from GitHub","从 GitHub 安装"),
-      "python -m pip install " + repo + "/releases/download/v0.2.0/wheelwindow-0.2.0-py3-none-any.whl");
+      "python -m pip install " + repo + "/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl");
     if (Object.hasOwn(labels,report.example)) {
       command(tr("Replay offline","离线回放"),"wheelwindow demo " + report.example + " --html replay.html");
     }
@@ -601,7 +679,11 @@
     }
   }
 
-  $("openBtn").onclick = () => $("file").click();
+  $("jump").onclick = () => {
+    $("inspectorTitle").focus({preventScroll:true});
+    $("detail").scrollIntoView({block:"nearest"});
+  };
+  $("openBtn").onclick = () => {stop(); $("file").click();};
   $("file").onchange = () => {
     openFile($("file").files[0]);
     $("file").value = "";
@@ -628,13 +710,16 @@
     }
     draw();
   };
-  $("guide").onclick = () => $("how").showModal();
+  $("guide").onclick = () => {stop(); $("how").showModal();};
+  $("liveBtn").addEventListener("click",stop);
+  $("copyEvidence").addEventListener("click",stop);
+  $("scrub").addEventListener("pointerdown",stop);
   document.querySelectorAll("[data-close]").forEach(button => button.onclick = () => button.closest("dialog").close());
-  $("scrub").oninput = () => {index = Number($("scrub").value); refresh();};
-  $("prev").onclick = () => {index = Math.max(0,index - 1); refresh();};
-  $("nextBtn").onclick = () => {index = Math.min(times.length - 1,index + 1); refresh();};
-  $("reset").onclick = () => {index = initial; refresh();};
-  $("end").onclick = () => {index = times.length - 1; refresh();};
+  $("scrub").oninput = () => seek(Number($("scrub").value));
+  $("prev").onclick = () => seek(Math.max(0,index - 1));
+  $("nextBtn").onclick = () => seek(Math.min(times.length - 1,index + 1));
+  $("reset").onclick = () => seek(initial);
+  $("end").onclick = () => seek(times.length - 1);
   $("back").onclick = () => {page--; focus = shown[page * pageSize]; drawLanes();};
   $("more").onclick = () => {page++; focus = shown[page * pageSize]; drawLanes();};
   $("casePicker").onchange = () => {
