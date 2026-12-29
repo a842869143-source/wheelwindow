@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from . import __version__, budget, render
+from .changes import changes, format_changes
 from .engine import Options, check
 from .examples import CASES, demo
 from .history import format_history, history, read_history
@@ -109,6 +110,12 @@ def parser() -> argparse.ArgumentParser:
     past.add_argument("--json", metavar="FILE", help="Write history JSON. Use - for stdout")
     past.add_argument("--markdown", metavar="FILE", help="Write Markdown. Use - for stdout")
     past.add_argument("--html", metavar="FILE", help="Write offline comparison. Use - for stdout")
+    diff = commands.add_parser("changes", help="Compare two file lists for the same PyPI version")
+    diff.add_argument("base", metavar="BEFORE", help="Saved PyPI snapshot JSON")
+    diff.add_argument("source", metavar="AFTER", help="Snapshot JSON or pypi:project==version")
+    diff.add_argument("--offline", action="store_true", help="Reject network inputs")
+    diff.add_argument("--json", metavar="FILE", help="Write file changes. Use - for stdout")
+    diff.add_argument("--markdown", metavar="FILE", help="Write Markdown. Use - for stdout")
     snapshot = commands.add_parser("snapshot", help="Save an exact, portable file inventory")
     snapshot.add_argument("source", help=SOURCE)
     snapshot.add_argument("--offline", action="store_true", help="Reject pypi: sources")
@@ -208,6 +215,18 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "plan":
             emit(args.out, plan(load(args.source, offline=args.offline), args.python))
             return 0
+        if args.command == "changes":
+            require(not args.base.startswith("pypi:"), "Use a saved PyPI snapshot as BEFORE")
+            before = load(args.base, offline=True)
+            require(before.origin == "pypi", "Use a saved PyPI snapshot as BEFORE")
+            result = changes(before, load(args.source, offline=args.offline))
+            if args.json:
+                emit(args.json, json_text(result))
+            if args.markdown:
+                emit(args.markdown, format_changes(result, markdown=True))
+            if "-" not in (args.json, args.markdown):
+                emit("-", format_changes(result))
+            return 1 if result["rows"] else 0
         if args.command == "history":
             require(
                 args.target or args.targets or args.host,

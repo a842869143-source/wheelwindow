@@ -15,7 +15,7 @@ Add these steps after assembling one release in `dist/`. Replace the support tar
 ```yaml
 - name: Inspect the release candidate
   id: before
-  uses: a842869143-source/wheelwindow@v0.3.0
+  uses: a842869143-source/wheelwindow@v0.4.0
   with:
     source: dist/
     mode: warn
@@ -51,7 +51,7 @@ In a subsequent job that depends on your existing upload job, reuse the saved re
 
 - name: Compare public release with the build
   id: after
-  uses: a842869143-source/wheelwindow@v0.3.0
+  uses: a842869143-source/wheelwindow@v0.4.0
   with:
     source: pypi:from-build
     mode: warn

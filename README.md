@@ -1,19 +1,19 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp">
-      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp">
-      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp" width="100%" alt="WheelWindow — Catch missing Python wheels before you publish. Check a public release on PyPI.">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp?v=4">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp?v=4">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp?v=4">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp?v=4" width="100%" alt="WheelWindow — Catch missing Python wheels before you publish. Compare public PyPI releases.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en">Demo</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">Try it</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;base=0.23.1&amp;head=0.24.2&amp;changed=1#cargo-xwin">See changes</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
 </p>
 
-WheelWindow checks the wheels in `dist/` against PyPI and shows when each platform got a match.
+WheelWindow checks your `dist/` against PyPI and shows which wheels arrived late, went missing or changed after release.
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
@@ -30,16 +30,16 @@ WheelWindow checks the wheels in `dist/` against PyPI and shows when each platfo
   </a>
 </p>
 
-[0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=3600&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) covered **3/8** targets at five minutes and **8/8** after about 45 minutes. [0.24.2](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=all&v=0.24.2&target=3.12%40win_amd64#cargo-xwin) stayed at **5/8**, just like 0.24.1. Comparing those two releases alone would miss the gaps on Windows x64, Windows x86 and Linux ARMv7.
+At five minutes, cargo-xwin [0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=2703&wait=1&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) covered **3/8** targets. At 45 min 03 s it covered **8/8**. Both 0.24.1 and 0.24.2 stayed at **5/8**. Compare against the last complete release to [see the three lost targets](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&base=0.23.1&head=0.24.2&changed=1#cargo-xwin).
 
 ## Quickstart
 
-[Check a public package](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1) in your browser or [open six replays offline](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html). Neither requires a Python installation.
+[Compare a package](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&compare=1) across the last 3, 6 or 12 stable versions, or choose exact versions. Pick your platforms, set a wait time and export the results as Markdown or CSV. You can also [replay one version](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1) or [open six replays offline](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/WheelWindow-offline.html).
 
-For the CLI, download the [v0.3.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl). In the download directory, use a Python 3.10+ virtual environment.
+For the CLI, download the [v0.4.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl). In the download directory, use a Python 3.10+ virtual environment.
 
 ```sh
-python -m pip install wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install wheelwindow-0.4.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
@@ -49,10 +49,10 @@ Open `replay.html` to inspect the files behind each result. Move the slider or p
 <summary><strong>Install directly from GitHub Releases</strong></summary>
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl
 ```
 
-The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/). See the [release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0).
+The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/). See the [release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.4.0).
 
 </details>
 
@@ -75,6 +75,22 @@ wheelwindow history pypi:cargo-xwin --versions 0.22.0 0.23.0 0.23.1 0.24.1 0.24.
 ```
 
 Open `history.html` locally or [explore the saved example](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin). Pick a cell to find the first matching file. Switch from **+5 min** to **All uploads** to distinguish delays from gaps. For recent stable releases, use `--last 6` in place of `--versions` and its list.
+
+</details>
+
+<details>
+<summary><strong>Check whether the same version changed on PyPI</strong></summary>
+
+A lockfile can miss a wheel uploaded after it was generated. Save a snapshot at lock time, then compare it with a later observation of the same version.
+
+```sh
+wheelwindow snapshot pypi:pandas==2.2.3 -o before.json
+wheelwindow changes before.json pypi:pandas==2.2.3 --markdown changes.md
+```
+
+For a local comparison, use `wheelwindow changes before.json after.json --offline`. Exit **0** means the two lists agree, **1** means a filename or tracked field differs, and **2** means the check could not run. Add `--json changes.json` for the exact records.
+
+In the browser, select a release and open **Files & export**. Save its snapshot, then use **Compare saved snapshot** after a new lookup. The selected file stays in your browser.
 
 </details>
 
@@ -105,7 +121,7 @@ Try a read-only job after collecting the release files. Replace the example targ
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.3.0
+  uses: a842869143-source/wheelwindow@v0.4.0
   with:
     mode: warn
     source: dist/

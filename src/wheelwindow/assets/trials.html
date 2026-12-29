@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; img-src data:; font-src __FONT__; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>WheelWindow | Python wheel release history</title>
-<meta name="description" content="Replay Python wheel uploads. Compare platforms across releases and inspect filenames.">
+<meta name="description" content="Compare public PyPI releases for your platforms. See when wheels arrived, try a different wait time and trace repeated gaps to the files.">
 <!-- social -->
 <meta property="og:title" content="WheelWindow • Python wheel release history">
 <meta property="og:image" content="https://a842869143-source.github.io/wheelwindow/images/social.png">
@@ -44,6 +44,19 @@
         </div>
         <span id="count"></span>
         <span id="extent"></span>
+        <div class="actions">
+          <button id="editQuery" hidden><svg><use href="#sliders"/></svg><span data-t="Edit check|修改条件"></span></button>
+          <details class="exports" id="exports">
+            <summary><svg><use href="#exportIcon"/></svg><span data-t="Export|导出"></span><svg><use href="#down"/></svg></summary>
+            <div>
+              <button id="copySetup" hidden><svg><use href="#link"/></svg><span></span></button>
+              <button id="copyReport"><svg><use href="#copy"/></svg><span data-t="Copy Markdown|复制 Markdown"></span></button>
+              <a id="saveCSV"><svg><use href="#grid"/></svg><span data-t="Download CSV|下载 CSV 表格"></span></a>
+              <a id="saveSnapshot" hidden><svg><use href="#download"/></svg><span data-t="Save version snapshot|保存所选版本快照"></span></a>
+              <button id="compareSnapshot" hidden><svg><use href="#difference"/></svg><span data-t="Compare saved snapshot|对比已有快照"></span></button>
+            </div>
+          </details>
+        </div>
       </div>
       <h1 id="headline"></h1>
       <p id="intro"></p>
@@ -51,17 +64,45 @@
     <div class="workspace">
       <section class="board" aria-labelledby="boardTitle">
         <div class="tools">
-          <h2 id="boardTitle"><span data-t="Release coverage|环境覆盖"></span></h2>
+          <h2 id="boardTitle">
+            <button id="overview"><svg><use href="#grid"/></svg><span data-t="Coverage|环境覆盖"></span></button>
+            <button id="changes"><svg><use href="#difference"/></svg><span data-t="Changes|版本差异"></span></button>
+          </h2>
           <div id="cutoffs" class="segmented" role="group">
             <button data-time="300" data-t="+5 min|5 分钟"></button>
             <button data-time="3600" data-t="+1 hr|1 小时"></button>
             <button data-time="all" data-t="All uploads|全部上传"></button>
+            <button id="custom" aria-controls="analysis" aria-expanded="false"><svg><use href="#sliders"/></svg><span hidden></span></button>
           </div>
         </div>
+        <div id="pair" hidden>
+          <label><span data-t="Base|基准"></span><select id="beforeVersion"></select></label>
+          <button id="swapVersions" class="icon quiet"><svg><use href="#swap"/></svg></button>
+          <label><span data-t="Compare|对比"></span><select id="afterVersion"></select></label>
+          <label class="only"><input type="checkbox" id="only"><span data-t="Status changes only|只看状态变化"></span></label>
+        </div>
+        <div class="readout">
+          <button id="insights" aria-controls="analysis" aria-expanded="false"><span id="verdict"></span><svg><use href="#down"/></svg></button>
+          <button id="nextTime" hidden></button>
+        </div>
+        <section id="analysis" aria-labelledby="analysisTitle" hidden>
+          <div class="analysis-head">
+            <h3 id="analysisTitle" data-t="Time to full coverage|等多久能配齐"></h3>
+            <form id="customForm">
+              <label><input type="number" id="afterInput" min="0" step="1" max="3155760000" inputmode="numeric" required><span data-t="seconds|秒"></span></label>
+              <button data-t="Apply|应用"></button>
+            </form>
+          </div>
+          <div id="milestones"></div>
+          <p id="analysisNote"></p>
+          <div id="repeatGaps"></div>
+        </section>
         <p id="hint" data-t="Scroll horizontally for more releases.|左右滑动查看更多版本。" hidden></p>
+        <div id="noChanges" hidden><p data-t="No status changes for these targets at this cutoff.|这些环境在当前时间点没有状态变化。"></p><button id="showAll" data-t="Show all targets|查看所有环境"></button></div>
         <div class="grid-scroll" tabindex="-1">
           <table id="matrix" aria-labelledby="boardTitle" aria-describedby="help"></table>
         </div>
+        <p id="pairNote" hidden data-t="Each release has its own clock. Lost and gained compare all uploads. Timing marks a match crossing the cutoff.|两版各自从首个文件计时。按完整清单判断增减，匹配时间跨过等待线时标为早到或晚到。"></p>
         <button class="current-line" id="jump" hidden><span></span><svg><use href="#arrowDown"/></svg></button>
         <div class="legend">
           <span><i class="ok"><svg><use href="#check"/></svg></i><span data-t="Matched|已匹配"></span></span>
@@ -78,14 +119,15 @@
         <div id="evidence" aria-live="polite" aria-atomic="true"></div>
         <a class="outlink" id="pypi" target="_blank" rel="noreferrer"><span data-t="View files on PyPI|查看 PyPI 文件"></span><svg><use href="#external"/></svg></a>
       </aside>
+      <p id="scope" data-t="Times start at each release’s first listed file and round down. We chose the targets and used the snapshot’s yank flags. No installation test.|从各版首个现存文件起算，显示耗时向下取整。示例环境由我们选取，按快照的撤回标记判断，未测试安装。"></p>
     </div>
-    <p id="scope" data-t="Each column starts at its first listed upload. Times show the first eligible match, rounded down. Current yank flags apply. The selected targets are examples. Runtime behavior was not tested.|每列从该版本首个现存文件起算，时间向下取整，表示首次匹配。按快照中的撤回标记判断。示例环境由我们选取，未测试实际运行。"></p>
     <section class="try">
       <div>
         <h2 data-t="Reproduce this check|复现这次检查"></h2>
         <p id="caseBody"></p>
         <p id="why"></p>
         <div class="links">
+          <button class="quiet" id="recheck" hidden><svg><use href="#restart"/></svg><span data-t="Recheck on PyPI|用 PyPI 复查"></span></button>
           <a id="issue" target="_blank" rel="noreferrer"><span data-t="Related issue|相关讨论"></span><svg><use href="#external"/></svg></a>
           <a id="workflow" target="_blank" rel="noreferrer"><span data-t="Reviewed workflow|参考发布流程"></span><svg><use href="#external"/></svg></a>
         </div>
@@ -113,6 +155,7 @@
     </footer>
   </main>
 </div>
+<!-- hosted form -->
 <dialog id="fallback" aria-label="Copy"><button class="fallback-close" id="closeFallback" data-t="Close|关闭"></button><textarea readonly id="text"></textarea></dialog>
 <div id="toast" role="status" hidden></div>
 <script type="application/json" id="payload">/*DATA*/</script>

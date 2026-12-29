@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 if (!process.argv[2]) throw Error("Pass the transparent dial PNG created by scripts/dial.py.");
 const mark = path.join(root, "src/wheelwindow/assets/mark.svg");
 const output = path.resolve(
-  process.argv.slice(3).find((arg) => arg !== "--icons") || path.join(root, "docs/images"),
+  process.argv.slice(3).find((arg) => !arg.startsWith("--")) || path.join(root, "docs/images"),
 );
 const textures = {
   font: fs.readFileSync(path.join(root, "docs/type/space-grotesk-latin.woff2")).toString("base64"),
@@ -169,15 +169,15 @@ function paint({ dark, social, zh, mobile }) {
   if (!social) {
     const label = mobile
       ? zh
-        ? "查询 PyPI"
-        : "Check PyPI"
+        ? "对比 PyPI"
+        : "Compare PyPI"
       : zh
-        ? "查询 PyPI 发行版"
-        : "Check a PyPI release";
+        ? "对比 PyPI 版本"
+        : "Compare PyPI releases";
     const ctaY = mobile ? 139 : 211;
     const height = mobile ? 39 : 47;
     const ctaSize = mobile ? 15 : 18;
-    const cw = mobile ? (zh ? 123 : 136) : zh ? 204 : 239;
+    const cw = mobile ? (zh ? 123 : 155) : zh ? 186 : 258;
     const fg = dark ? "#141129" : "#ffffff";
     ctx.fillStyle = dark ? "#ffffff" : "#5b45e4";
     ctx.beginPath();
@@ -230,6 +230,9 @@ function paint({ dark, social, zh, mobile }) {
       await document.getElementById("dial").decode();
     });
     fs.mkdirSync(output, { recursive: true });
+    await sharp(process.argv[2]).resize(272).webp({ quality: 94, effort: 6 })
+      .toFile(path.join(output, "dial.webp"));
+    if (process.argv.includes("--dial-only")) return;
     async function save(name, options) {
       const body = Buffer.from(await page.evaluate(paint, options), "base64");
       const raw = sharp(body);

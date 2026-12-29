@@ -80,6 +80,8 @@
     arm: "https://github.com/crossbario/autobahn-python/issues/1848",
     floor: "https://github.com/apache/arrow/issues/44314",
   };
+  const publicLookups = new WeakSet();
+  let replayPlatform = "";
   const reports = JSON.parse($("payload").textContent);
   const byExample = reports.find(r => r.example && r.example === location.hash.slice(1));
   let report = byExample || reports[0], focus = 0, index = 0, times = [], initial = 0, page = 0;
@@ -205,7 +207,7 @@
     refresh();
   };
   document.addEventListener("visibilitychange",()=>{ if (document.hidden) stop(); });
-  function selectReport(value) {
+  function selectReport(value, target) {
     stop();
     report = value;
     const current = report.release;
@@ -216,6 +218,7 @@
     index = initial;
     focus = report.rows.findIndex(row => row.required && row.release.status !== "ready");
     if (report.example === "delay") focus = report.rows.findIndex(r=>r.target==="3.12@manylinux_2_28_aarch64");
+    if (target && report.rows.some(r=>r.target===target)) focus=report.rows.findIndex(r=>r.target===target);
     if (focus < 0) focus = 0;
     shown = report.rows.map((_,i)=>i);
     $("targetSearch").value = "";
@@ -250,10 +253,14 @@
       $("casePicker").append(extra);
     }
     $("examples").replaceChildren();
-    // Only built-in examples may pass a version to the public site.
+    // Never transfer settings from an imported report, even if it claims to be a preview.
     const trial = new URL("https://a842869143-source.github.io/wheelwindow/trials.html");
     trial.searchParams.set("lang", zh ? "zh" : "en");
-    if (["partial","recovery","repeat"].includes(report.example)) {
+    if (publicLookups.has(report)) {
+      trial.hash = "pypi?" + new URLSearchParams({
+        name:report.release.project, targets:report.rows.map(r=>r.target).join(",")
+      });
+    } else if (reports.includes(report) && ["partial","recovery","repeat"].includes(report.example)) {
       trial.searchParams.set("v", report.release.version);
       trial.hash = report.example === "repeat" ? "cargo-xwin" : "rapidfuzz";
     }
@@ -292,9 +299,10 @@
       $("group").append(o);
     }
     $("disclosure").textContent = tr(
-      "This preview sends only the public project and versions directly to pypi.org. It checks nine platforms for Python X.Y.0. Use the CLI for exact patches, host tags and release gates.",
-      "预览只向 pypi.org 直接查询公开包名和版本，检查 Python X.Y.0 的九种平台。指定补丁版本、本机标签和 CI 发布判定请用命令行。"
+      "Only the public name and versions go to PyPI. Checks nine default platforms at Python X.Y.0. Use the CLI for exact patches and release gates.",
+      "仅向 PyPI 发送公开包名和版本。默认检查 Python X.Y.0 的九种平台。指定补丁版本或设置发布条件请用命令行。"
     );
+    if (replayPlatform) $("disclosure").textContent+=tr(" Selected platform · "," 所选平台 · ")+replayPlatform;
   }
 
   function draw() {
@@ -627,7 +635,7 @@
     }
     const repo = "https://github.com/a842869143-source/wheelwindow";
     command(tr("Install from GitHub","从 GitHub 安装"),
-      "python -m pip install " + repo + "/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl");
+      "python -m pip install " + repo + "/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl");
     if (Object.hasOwn(labels,report.example)) {
       command(tr("Replay offline","离线回放"),"wheelwindow demo " + report.example + " --html replay.html");
     }

@@ -1,0 +1,22 @@
+/* The same rendered wheel as the repository cover. Only served on Pages. */
+#lookup .dialogTitle { position:relative; min-height:68px; display:flex; align-items:center; gap:14px; margin-bottom:18px }
+#lookup .dialogTitle::before {
+  content:""; width:76px; height:76px; margin:-6px 0 -5px -4px; flex:none;
+  background:center/contain no-repeat url(images/dial.webp)
+}
+#lookup .dialogTitle>div { flex:1; min-width:0 }
+#lookup .dialogTitle h2 { font:660 22px/1.23 var(--display); letter-spacing:-.03em }
+#lookup .dialogTitle h2:lang(zh-CN) { font-size:20px; letter-spacing:0 }
+#lookup .dialogTitle p { font-size:13px; margin-top:5px; line-height:1.45; color:var(--sub) }
+#lookup .dialogTitle button { align-self:flex-start; margin-top:-3px }
+@media(max-width:545px) {
+  #lookup .dialogTitle { min-height:48px; gap:9px; margin-bottom:16px }
+  #lookup .dialogTitle::before { width:54px; height:54px; margin:-4px 0 -4px -4px }
+  #lookup .dialogTitle h2,#lookup .dialogTitle h2:lang(zh-CN) { font-size:18px }
+  #lookup .dialogTitle p { font-size:12px; margin-top:4px }
+}
+@media(max-width:374px),(max-height:640px) {
+  #lookup .dialogTitle { min-height:37px }
+  #lookup .dialogTitle::before { width:42px; height:42px }
+  #lookup .dialogTitle p { display:none }
+}

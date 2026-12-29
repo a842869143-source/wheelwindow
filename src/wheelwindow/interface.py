@@ -18,7 +18,10 @@ def interface(name: str) -> tuple[str, str, str]:
     )
     if name == "trials":
         mark = '<img src="__WHEEL__" alt="" width="30" height="30">'
-        action = f'<a id="query" class="primary" href="index.html?check=1">{label}</a>'
+        action = (
+            '<button id="query" class="primary" hidden><svg><use href="#search"/></svg>'
+            '<span data-t="Compare PyPI|对比 PyPI"></span></button>'
+        )
         current = "history"
     else:
         mark = asset("mark.svg").replace("<svg ", '<svg aria-hidden="true" ')
@@ -31,5 +34,9 @@ def interface(name: str) -> tuple[str, str, str]:
     )
     markup = asset(name + ".html").replace("<!-- shell -->", header)
     style = asset("shared.css") + "\n" + asset(name + ".css")
-    script = asset("shared.js") + "\n" + asset(name + ".js")
+    modules = ["shared.js"]
+    if name == "trials":
+        modules.append("readiness.js")
+    modules.append(name + ".js")
+    script = "\n".join(asset(module) for module in modules)
     return markup, style, script

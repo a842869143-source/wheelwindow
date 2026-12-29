@@ -41,7 +41,7 @@ function wheelPreview(catalog) {
     return p.flatMap(interpreter => a.flatMap(abi => s.map(os => [interpreter+"-"+abi,os])));
   }
   function normalize(name) {
-    assert(/^[a-z0-9]([a-z0-9_.-]*[a-z0-9])?$/i.test(name) && name.length <= 100,"name");
+    assert(typeof name==="string" && name.length<=100 && /^[a-z0-9]([a-z0-9_.-]*[a-z0-9])?$/i.test(name),"name");
     return name.toLowerCase().replace(/[-_.]+/g,"-");
   }
   function unpack(obj, project) {
@@ -57,7 +57,8 @@ function wheelPreview(catalog) {
       seen.add(filename);
       const ts = raw.upload_time_iso_8601;
       assert(typeof ts === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?Z$/.test(ts)
-        && Number.isFinite(Date.parse(ts)) && /^[a-f0-9]{64}$/.test(raw.digests?.sha256),"format");
+        && Number.isFinite(Date.parse(ts)) && new Date(ts).toISOString().slice(0,19)===ts.slice(0,19)
+        && typeof raw.digests?.sha256==="string" && /^[a-f0-9]{64}$/.test(raw.digests.sha256),"format");
       const micros = ((ts.match(/\.(\d+)Z$/) || [])[1] || "").padEnd(6,"0");
       const uploaded = ts.slice(0,19) + (micros === "000000" ? "" : "." + micros) + "Z";
       return {filename, sha256:raw.digests.sha256,requires_python,uploaded,yanked};
@@ -118,9 +119,31 @@ function wheelPreview(catalog) {
     });
     return {result, unrepresented:records.filter(r=>!r.file.yanked && !r.covered).map(r=>r.file.filename)};
   }
-  function build(release,base,py) {
+  // Reuse these models across releases. Keep the caller's target order.
+  function probes(targets) {
+    const groups = new Map();
+    targets.forEach((target, index) => {
+      const [py, os] = target.split("@");
+      assert(Object.hasOwn(catalog.pythons, py) && Object.hasOwn(catalog.platforms, os), "target");
+      if (!groups.has(py)) groups.set(py, []);
+      groups.get(py).push({index, system:model(py,os)});
+    });
+    return release => {
+      const matches = [];
+      for (const [py, rows] of groups) {
+        const {result} = test(release, py, rows.map(row=>row.system));
+        rows.forEach((row,i)=>{ matches[row.index] = result[i]; });
+      }
+      return matches;
+    };
+  }
+  function build(release,base,py,extra="") {
     assert(Object.hasOwn(catalog.pythons,py),"spec");
-    const platforms = Object.keys(catalog.platforms);
+    const platforms = [...catalog.defaults];
+    if (extra && !platforms.includes(extra)) {
+      assert(Object.hasOwn(catalog.platforms, extra), "target");
+      platforms.push(extra);
+    }
     const systems = platforms.map(os => model(py,os));
     const current = test(release,py,systems);
     const previous = base && test(base,py,systems);
@@ -146,5 +169,5 @@ function wheelPreview(catalog) {
       rows,differences:[],
     };
   }
-  return {normalize,unpack,build,allows};
+  return {normalize,unpack,build,allows,probes};
 }

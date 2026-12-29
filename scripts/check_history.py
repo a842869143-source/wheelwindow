@@ -1,0 +1,79 @@
+"""Compare browser release history with the CLI, including fractional boundaries."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+from build_site import ROOT, catalog
+from build_trials import CASES, contract
+from study import DATA_HASH, read_archive
+
+from wheelwindow.examples import sample
+from wheelwindow.history import history
+from wheelwindow.history_view import matrix
+from wheelwindow.model import require
+from wheelwindow.targets import targets
+
+TIMES = (0, 300, 2702, 2703, 3600)
+
+
+def verify_history(archive: Path | None = None) -> None:
+    if archive:
+        content, digest = read_archive(archive)
+        require(digest == DATA_HASH.read_text().strip(), "Unexpected study archive")
+    else:
+        folder = ROOT / "src/wheelwindow/samples"
+        content = {}
+        for path in sorted(folder.glob("*.json")):
+            r = sample(path.stem)
+            content[r.project, r.version] = r
+    cases, expected = {}, {}
+    checks = 0
+
+    def add(name, releases, labels, sdist):
+        nonlocal checks
+        cases[name] = {
+            "releases": [r.as_dict() for r in releases],
+            "targets": labels,
+            "sdist": sdist,
+        }
+        machines = targets(labels, [])
+        summaries = [
+            history(releases, machines, after=t, require_sdist=sdist) for t in TIMES
+        ]
+        view = matrix(summaries[0])
+        expected[name] = {
+            "cells": [r["cells"] for r in view["releases"].values()],
+            "windows": [s["readiness"] for s in summaries],
+        }
+        checks += len(releases) * len(view["targets"])
+
+    if archive:
+        for name, case in CASES.items():
+            add(name, [content[name, v] for v in case["versions"]], contract(name), case["sdist"])
+    else:
+        for name in sorted({key[0] for key in content}):
+            labels = contract(name) if name in CASES else ["3.12@win_amd64", "3.14t@win_arm64"]
+            add(name, [r for (project, _), r in content.items() if project == name], labels, True)
+    run = subprocess.run(
+        ["node", str(Path(__file__).with_suffix(".cjs"))],
+        input=json.dumps({"catalog": catalog(), "cases": cases}),
+        text=True,
+        encoding="utf8",
+        stdout=subprocess.PIPE,
+        check=True,
+    )
+    got = json.loads(run.stdout)
+    for name, fields in expected.items():
+        for field, data in fields.items():
+            require(got[name][field] == data, f"History differs for {name}: {field}")
+    print(f"Browser and CLI agree on {checks} history cells and {len(cases)*len(TIMES)} windows.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path)
+    verify_history(parser.parse_args().archive)

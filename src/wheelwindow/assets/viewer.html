@@ -95,7 +95,10 @@
   <div id="instructions"></div>
 </dialog>
 <dialog id="lookup" aria-labelledby="lookupTitle">
-  <div class="dialogTitle"><h2 id="lookupTitle" data-t="Check a PyPI release|查询 PyPI 发行版"></h2>
+  <div class="dialogTitle">
+    <div><h2 id="lookupTitle" data-t="Replay a PyPI release|回放 PyPI 版本"></h2>
+      <p data-t="Follow the files in upload order.|按上传顺序查看每个文件的到达时间。"></p>
+    </div>
     <button class="icon quiet" data-close data-title="Close|关闭"><svg><use href="#close"/></svg></button></div>
   <form id="query" autocomplete="off">
     <label><span data-t="Public package|公开包名"></span><input id="project" required maxlength="100" spellcheck="false" value="pandas"></label>

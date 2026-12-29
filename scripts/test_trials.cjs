@@ -28,13 +28,16 @@ async function artwork(browser) {
     await p.evaluate(async lang=>{
       await document.fonts.ready;
       const element = document.querySelector(".board");
-      const title = document.querySelector("#boardTitle span");
+      const title = document.createElement("span");
       title.textContent = "cargo-xwin";
+      document.querySelector("#boardTitle").replaceChildren(title);
       const sub = document.createElement("span");
       sub.textContent = lang==="zh" ? "CPython 3.12   /   上传 5 分钟后" : "CPython 3.12   /   5 min after first upload";
       sub.className = "subtitle";
       title.parentElement.append(sub);
       element.querySelector(".segmented").remove();
+      element.querySelector(".readout").remove();
+      element.querySelectorAll(".mix").forEach(node=>node.remove());
       document.querySelector("thead th:first-child").textContent = lang==="zh" ? "匹配数" : "Matched";
       document.querySelectorAll("tbody th small").forEach(node=>node.remove());
       document.querySelectorAll(".focused").forEach(node=>node.classList.remove("focused"));

@@ -1,4 +1,4 @@
-"""Build the read-only history explorer from normalized release evidence."""
+"""Build the history explorer with frozen examples and opt-in PyPI metadata."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 from fnmatch import fnmatchcase
 from pathlib import Path
 
+from build_site import catalog
 from study import DATA_HASH, ROOT, STUDY, read_archive
 from wheelwindow.engine import equivalent_wheels
 from wheelwindow.history import history
@@ -74,7 +75,16 @@ def build(results: dict) -> str:
         )
         projects[key] = {**case, **values}
     require(list(projects) == list(CASES), "Inconsistent project list")
-    return page(projects, local=False)
+    scripts = ROOT / "scripts"
+    live = "\n".join(
+        (scripts / path).read_text("utf8")
+        for path in ("preview.js", "history_index.js", "history_query.js")
+    )
+    live = live.replace("/*CATALOG*/", encoded(catalog()))
+    form = (scripts / "web/history_query.html").read_text("utf8")
+    css = (scripts / "web/history_query.css").read_text("utf8")
+    css += "\n" + (scripts / "web/dialog.css").read_text("utf8")
+    return page(projects, local=False, live_script=live, live_form=form, live_css=css)
 
 
 def main() -> None:

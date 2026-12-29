@@ -307,3 +307,46 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   .wheel circle:not(.pin) { stroke:CanvasText }
   .wheel .pin { fill:Highlight }
 }
+
+/* Keep the working surface quiet around the two evidence views. */
+:root { --canvas:#f6f7fb; --sub:#5b6273; --faint:#686f82; --line:#e0e3ec; --stroke:#ced3df; --tint:#edeafd; --accent:#5446d6 }
+:root[data-theme=dark] { --canvas:#101218; --sub:#acb4c6; --faint:#989fb0; --line:#303440; --stroke:#434859; --accent:#6657e1 }
+html { background:var(--canvas) }
+.masthead,.rail,.layout::before,.inspect { background:var(--page) }
+.brand { gap:11px }
+nav a { font-weight:560 }
+nav a[aria-current] { color:var(--iris) }
+nav a[aria-current]::after { height:2.5px }
+.rail-title h2 { color:var(--sub); font-size:13px }
+.rail-list { gap:4px }
+.rail-list button { border-radius:7px; height:auto; min-height:38px }
+.rail-list button:hover { background:var(--rail) }
+.rail-list button[aria-pressed=true] { background:var(--tint) }
+.rail-link { font-weight:540 }
+main { padding-top:28px }
+.lead { margin-bottom:22px }
+.board,.inspect { border-radius:13px }
+.top,.tools { min-height:64px }
+.inspect .top { margin-inline:calc(var(--pad) * -1); padding-inline:var(--pad) }
+.coverage { padding-block:15px; margin-bottom:17px }
+#evidence .filename { word-break:normal; overflow-wrap:anywhere }
+#evidence dt { margin-top:12px }
+#evidence .flag { margin-top:10px }
+.outlink { background:var(--rail); color:var(--text); border-color:var(--line) }
+.outlink:hover { background:var(--tint); border-color:var(--tint); color:var(--iris) }
+@media(min-width:940px) {
+  .workspace { grid-template-columns:minmax(0,1fr) clamp(290px,28%,380px); gap:clamp(14px,1.25vw,22px) }
+  .inspect { align-self:start; position:sticky; top:14px }
+  .inspect .outlink { margin-top:0 }
+}
+@media(min-width:1140px) { .inspect { top:calc(var(--bar) + 15px) } }
+@media(max-width:939px) {
+  .lead { margin-bottom:18px }
+  .top { min-height:54px }
+  main { padding-top:22px }
+}
+@media(max-width:630px) {
+  .board,.inspect { border-radius:12px }
+  .lead { margin-bottom:16px }
+  main { padding-top:19px }
+}

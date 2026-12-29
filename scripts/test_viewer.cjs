@@ -194,6 +194,18 @@ async function run() {
     await p.goto(pageURL+"?lang=zh&check=1#delay");
     await p.waitForFunction(()=>document.title.includes("pandas"));
     assert.equal(requests.length,2);
+    await p.goto(pageURL+"?lang=en&check=1#pypi?name=pandas&version=2.2.3&py=3.9&os=win32");
+    assert.equal(requests.length,2,"prefill stays local");
+    assert.equal(await p.inputValue("#python"),"3.9");
+    assert((await text("#disclosure")).includes("win32"));
+    await p.click("#submit");
+    await p.locator("#lookup").waitFor({state:"hidden"});
+    assert.equal(await p.locator("#lanes .run").count(),10);
+    assert((await text("#evidence")).includes("3.9@win32"));
+    assert((await p.getAttribute("#history","href")).includes("name=pandas"));
+    await upload(JSON.stringify({...hostile, preview:true}));
+    await p.locator("#notice").waitFor({state:"hidden"});
+    assert(!(await p.getAttribute("#history","href")).includes("name="));
     assert.deepEqual(errors,[]);
     console.log("Viewer passed: slider, six replays, local imports, evidence, filters, query, 18 layouts and offline view.");
   } finally {

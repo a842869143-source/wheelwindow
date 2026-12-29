@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
+from datetime import timedelta
 
 import packaging
 from packaging.utils import canonicalize_name
@@ -82,6 +83,33 @@ def read_history(
     if offline:
         require(not any(s.startswith("pypi:") for s in sources), "Offline mode blocks PyPI")
     return [load(s, offline=offline) for s in sources], 0
+
+
+def readiness(rows: list[dict]) -> dict:
+    """Group observed completion times at the earliest usable integer cutoff."""
+    counts = Counter(row["state"] for row in rows)
+    by_second = defaultdict(list)
+    gaps = defaultdict(list)
+    second = timedelta(seconds=1)
+    for row in rows:
+        if row["complete_at"] is not None:
+            elapsed = timestamp(row["complete_at"]) - timestamp(row["first_upload"])
+            whole, remainder = divmod(elapsed, second)
+            by_second[whole + bool(remainder)].append(row["version"])
+        elif row["state"] != "yanked":
+            for target, reason in row["missing"].items():
+                if reason != "yanked":
+                    gaps[target].append(row["version"])
+    milestones = []
+    complete = 0
+    for after, versions in sorted(by_second.items()):
+        complete += len(versions)
+        milestones.append({"after": after, "versions": versions, "complete": complete})
+    return {
+        **{state: counts[state] for state in ("ready", "late", "gap", "yanked")},
+        "milestones": milestones,
+        "recurring_gaps": {key: vs for key, vs in gaps.items() if len(vs) >= 2},
+    }
 
 
 def history(
@@ -164,6 +192,7 @@ def history(
         "require_sdist": require_sdist,
         "requirements": len(machines) + int(require_sdist),
         "skipped_index_filenames": skipped,
+        "readiness": readiness(rows),
         "rows": rows,
     }
 
@@ -178,7 +207,23 @@ def _elapsed(value: float | None) -> str:
 def format_history(result: dict, *, markdown: bool = False) -> str:
     total = result["requirements"]
     title = f"{result['project']} / {total} requirements / +{result['after']}s"
-    lines = [("### WheelWindow · " if markdown else "") + title, ""]
+    window = result["readiness"]
+    count = len(result["rows"])
+    lines = [
+        ("### WheelWindow · " if markdown else "") + title,
+        "",
+        f"{window['ready']}/{count} releases complete at +{result['after']}s. "
+        f"{window['late']} complete later, {window['gap']} incomplete, "
+        f"{window['yanked']} fully yanked.",
+    ]
+    next_step = next((m for m in window["milestones"] if m["after"] > result["after"]), None)
+    if next_step:
+        added = ", ".join(next_step["versions"])
+        lines.append(
+            f"Next whole-second cutoff: `--after {next_step['after']}` "
+            f"covers {next_step['complete']}/{count} releases (adds {added})."
+        )
+    lines.append("")
     columns = ("Version", "State", "Ready", "Complete", "After cutoff", "Still missing")
 
     def line(values: tuple) -> str:
@@ -218,6 +263,10 @@ def format_history(result: dict, *, markdown: bool = False) -> str:
                 notes.append(f"- {row['version']} · {key} · {preview}{more}")
     if notes:
         lines += ["", *notes]
+    gaps = window["recurring_gaps"]
+    if gaps:
+        lines += ["", "Recurring gaps across full snapshots (excluding yanked matches)", ""]
+        lines.extend(f"- {key} · {', '.join(vs)}" for key, vs in gaps.items())
     if result["skipped_index_filenames"]:
         lines += [
             "",

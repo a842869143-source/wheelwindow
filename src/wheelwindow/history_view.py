@@ -40,7 +40,15 @@ def encoded(obj: dict) -> str:
     )
 
 
-def page(projects: dict, *, local: bool, after: int = 300) -> str:
+def page(
+    projects: dict,
+    *,
+    local: bool,
+    after: int = 300,
+    live_script: str = "",
+    live_form: str = "",
+    live_css: str = "",
+) -> str:
     assets = files("wheelwindow").joinpath("assets")
     markup, css, script = interface("trials")
 
@@ -51,6 +59,12 @@ def page(projects: dict, *, local: bool, after: int = 300) -> str:
     if local:
         markup = markup.split("<!-- social -->")[0] + markup.split("<!-- end social -->")[1]
         css = "\n".join(line for line in css.splitlines() if not line.startswith("@font-face"))
+    elif live_script:
+        css += "\n" + live_css
+        markup = markup.replace("connect-src 'none'", "connect-src https://pypi.org")
+        markup = markup.replace("img-src data:", "img-src 'self' data:")
+        markup = markup.replace("<!-- hosted form -->", live_form)
+        script = script.replace("/*HOSTED_QUERY*/", live_script)
     digest = base64.b64encode(hashlib.sha256(script.encode("utf8")).digest()).decode("ascii")
     data = {"version": __version__, "projects": projects, "local": local, "after": after}
     return (

@@ -1,0 +1,74 @@
+<dialog id="lookup" aria-labelledby="lookupTitle" aria-describedby="disclosure">
+  <div class="dialogTitle">
+    <div><h2 id="lookupTitle" data-t="Compare PyPI releases|对比 PyPI 版本"></h2>
+      <p data-t="Check up to 12 versions against the same targets.|用同一组环境，最多比较 12 个版本。"></p>
+    </div>
+    <button class="icon quiet" id="closeLookup"><svg><use href="#close"/></svg></button>
+  </div>
+  <form id="historyQuery" autocomplete="off">
+    <fieldset id="criteria">
+      <div class="query-row">
+        <label><span data-t="Public package|公开包名"></span>
+          <input id="packageName" required maxlength="100" placeholder="pandas" spellcheck="false" autocapitalize="none" autofocus>
+        </label>
+        <label><span data-t="Releases|对比范围"></span>
+          <select id="recent">
+            <option value="3" data-t="Last 3 stable|最近 3 个稳定版"></option>
+            <option value="6" selected data-t="Last 6 stable|最近 6 个稳定版"></option>
+            <option value="12" data-t="Last 12 stable|最近 12 个稳定版"></option>
+            <option value="0" data-t="Exact versions|指定版本"></option>
+          </select>
+        </label>
+      </div>
+      <label id="exactField" hidden><span data-t="Versions, up to 12 in display order|版本号，按输入顺序显示，最多 12 个"></span>
+        <input id="requested" placeholder="2.2.2, 2.2.3, 2.3.0" maxlength="1020" spellcheck="false">
+      </label>
+      <div class="target-title">
+        <h3 id="targetsTitle" data-t="Target environments|目标环境"></h3>
+        <div class="segmented">
+          <button type="button" id="quickMode" data-t="Choose|勾选"></button>
+          <button type="button" id="listMode" data-t="Paste list|粘贴清单"></button>
+        </div>
+      </div>
+      <div id="quickTargets">
+        <div class="python-row">
+          <label><span>CPython</span><select id="pythonTag"></select></label>
+          <button type="button" class="quiet" id="common" data-t="Common|常用"></button>
+          <button type="button" class="quiet" id="pickAll" data-t="Select all|全选"></button>
+        </div>
+        <div role="group" aria-labelledby="targetsTitle" id="systems">
+          <div class="system-head"><span data-t="Platform|平台"></span><span>x64</span><span>ARM64</span></div>
+        </div>
+      </div>
+      <div id="advancedTargets" hidden>
+        <textarea id="labels" rows="5" maxlength="65536" wrap="off" spellcheck="false" aria-labelledby="targetsTitle"></textarea>
+        <p data-t="One target per line, up to 48. A project header must match the public package.|每行一个环境，最多 48 个。若清单注明项目名，需要与公开包名一致。"></p>
+      </div>
+      <label class="check-line"><input id="sourceCheck" type="checkbox"><span data-t="Require a source archive too|同时要求提供源码包"></span></label>
+    </fieldset>
+    <div id="lookupInfo">
+      <p id="disclosure"></p>
+      <p id="queryError" role="alert" hidden></p>
+    </div>
+    <div class="lookup-footer">
+      <a id="single"><svg><use href="#timeline"/></svg><span data-t="Replay one release|回放单个版本"></span></a>
+      <button class="primary" id="compareNow" type="submit"></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="inventory" aria-labelledby="inventoryTitle">
+  <div class="dialogTitle">
+    <h2 id="inventoryTitle" data-t="Compare file lists|对比同版文件"></h2>
+    <button class="icon quiet" id="closeInventory"><svg><use href="#close"/></svg></button>
+  </div>
+  <p id="inventoryName"></p>
+  <p id="inventoryNote" data-t="Choose an earlier PyPI snapshot of this version. The file stays in your browser. This comparison cannot show what happened between observations.|请选择这个版本之前保存的 PyPI 快照。文件只在浏览器内处理，无法判断两次记录之间发生过什么。"></p>
+  <input id="snapshotInput" type="file" accept=".json,application/json" hidden>
+  <div class="file-actions">
+    <button id="chooseSnapshot"><svg><use href="#open"/></svg><span data-t="Open snapshot|选择快照"></span></button>
+    <button class="quiet" id="copyDelta" hidden><svg><use href="#copy"/></svg><span data-t="Copy changes|复制变更"></span></button>
+  </div>
+  <p id="inventoryError" role="alert" hidden></p>
+  <div id="inventorySummary" role="status" hidden></div>
+  <div id="inventoryList"></div>
+</dialog>

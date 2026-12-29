@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Compare public PyPI releases in the browser. Pick the last 3, 6 or 12 stable releases, or specify up to 12 versions. Reuse a targets list and edit it without repeating the lookup.
+- Inspect when each release first matched every requirement. Try exact waits, find recurring gaps and compare two releases side by side. The same controls work in offline `history --html` reports.
+- Copy Markdown or export CSV. A shared setup link fills in a form and waits for submission. Save a public snapshot for later comparison.
+- Compare two observations of the same PyPI version with `wheelwindow changes` or the browser file menu. Report added and missing filenames and changes to SHA-256, upload time, Requires-Python and yank flags.
+- Add release counts, integer-second milestones and recurring gaps to history reports. Wheel matching, `check` exit codes and GitHub Action policies are unchanged.
+
 ## 0.3.0
 
 - Switch between release history and upload replay with a shared bilingual interface, a light or dark theme, and compact mobile views. Exported HTML reports work offline.

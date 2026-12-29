@@ -1,19 +1,19 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1">
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;compare=1">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark-small.webp">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light-small.webp">
-      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark.webp">
-      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light.webp" width="100%" alt="WheelWindow · 发布前，找出缺失的 Python wheel。点击查询 PyPI 发行版。">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark-small.webp?v=4">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light-small.webp?v=4">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark.webp?v=4">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light.webp?v=4" width="100%" alt="WheelWindow · 发布前，找出缺失的 Python wheel。点击对比 PyPI 版本。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh">演示</a> &ensp; <a href="#quickstart">安装</a> &ensp; <a href="docs/action.md">接入&nbsp;CI</a> &ensp; <a href="README.md">English</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;compare=1">对比 PyPI</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;base=0.23.1&amp;head=0.24.2&amp;changed=1#cargo-xwin">看差异</a> &ensp; <a href="#quickstart">安装</a> &ensp; <a href="docs/action.md">接入&nbsp;CI</a> &ensp; <a href="README.md">English</a>
 </p>
 
-WheelWindow 核对 `dist/` 和 PyPI 里的文件，回放每个平台何时有了匹配的 wheel。
+WheelWindow 核对 `dist/` 与 PyPI 的文件，帮你找出哪些 wheel 晚到了、哪些环境缺包，以及发版后文件有没有变。
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin">
@@ -30,18 +30,18 @@ WheelWindow 核对 `dist/` 和 PyPI 里的文件，回放每个平台何时有�
   </a>
 </p>
 
-[0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=3600&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) 发布 5 分钟后，只有 **3** 个环境匹配。约 45 分钟后，**8** 个环境全部匹配。[0.24.2](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=all&v=0.24.2&target=3.12%40win_amd64#cargo-xwin) 和上一版都只匹配 **5** 个环境。只比较这两版，就会漏掉 Windows x64、Windows x86 和 Linux ARMv7 的缺口。
+cargo-xwin 的 [0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=2703&wait=1&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) 在 5 分钟内匹配了 **3/8** 个环境，等到 45 分 03 秒便能全部配齐。0.24.1 和 0.24.2 却都停在 **5/8**。用上一次配齐的版本作基准，可以直接看到[缺失的三个环境](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&base=0.23.1&head=0.24.2&changed=1#cargo-xwin)。
 
 <a id="quickstart"></a>
 
 ## 快速开始
 
-可以直接[查询 PyPI 上的包](https://a842869143-source.github.io/wheelwindow/?lang=zh&check=1)，或[下载含六个案例的离线网页](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/WheelWindow-offline.html)。这两种方式都无需安装 Python。
+直接[对比 PyPI 上的包](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&compare=1)，查看最近 3、6 或 12 个稳定版，也可以自己指定版本。选择平台和等待时间后，可复制 Markdown 或下载 CSV。还可以[回放单个版本](https://a842869143-source.github.io/wheelwindow/?lang=zh&check=1)，或[下载六个离线案例](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/WheelWindow-offline.html)。
 
-使用命令行时，先下载 [v0.3.0 安装包](https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl)，在下载目录中启用 Python 3.10 或更高版本的虚拟环境。
+使用命令行时，先下载 [v0.4.0 安装包](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl)，在下载目录中启用 Python 3.10 或更高版本的虚拟环境。
 
 ```sh
-python -m pip install wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install wheelwindow-0.4.0-py3-none-any.whl
 wheelwindow demo repeat --html replay.html
 ```
 
@@ -51,10 +51,10 @@ wheelwindow demo repeat --html replay.html
 <summary><strong>直接从 GitHub Releases 安装</strong></summary>
 
 ```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.3.0/wheelwindow-0.3.0-py3-none-any.whl
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl
 ```
 
-运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。[查看发布文件和校验值](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.3.0)。
+运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。[查看发布文件和校验值](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.4.0)。
 
 </details>
 
@@ -77,6 +77,22 @@ wheelwindow history pypi:cargo-xwin --versions 0.22.0 0.23.0 0.23.1 0.24.1 0.24.
 ```
 
 打开 `history.html` 或[查看保存的实测样例](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh#cargo-xwin)。点选单元格查看最早匹配的文件，从「5 分钟」切换到「全部上传」就能区分晚到和缺失。将 `--versions` 和后面的版本列表替换为 `--last 6`，可查看最近六个稳定版。
+
+</details>
+
+<details>
+<summary><strong>查同一版本有没有补传或撤回文件</strong></summary>
+
+如果锁定依赖后上游才补传 wheel，原来的锁文件可能没有对应记录。可以在锁定时保存快照，稍后和同一版本的 PyPI 清单核对。
+
+```sh
+wheelwindow snapshot pypi:pandas==2.2.3 -o before.json
+wheelwindow changes before.json pypi:pandas==2.2.3 --markdown changes.md
+```
+
+已有两份快照时，运行 `wheelwindow changes before.json after.json --offline`。退出码 **0** 表示清单一致，**1** 表示文件名或跟踪字段有变化，**2** 表示检查未能完成。加上 `--json changes.json` 可保存变动前后的记录。
+
+网页查询后，点选一个版本，从「文件与导出」保存快照。下次查询同一版本时，选择「对比已有快照」。旧文件只在本页读取。
 
 </details>
 
@@ -107,7 +123,7 @@ wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.3.0
+  uses: a842869143-source/wheelwindow@v0.4.0
   with:
     mode: warn
     source: dist/

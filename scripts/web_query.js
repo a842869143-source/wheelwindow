@@ -13,10 +13,18 @@ $("liveBtn").onclick = () => {
   $("project").select();
 };
 if (params.get("check") === "1") {
+  if (location.hash.startsWith("#pypi?")) {
+    const preset = new URLSearchParams(location.hash.slice(6));
+    $("project").value = (preset.get("name") || "").slice(0,100);
+    $("version").value = (preset.get("version") || "").slice(0,80);
+    if (Object.hasOwn(catalog.pythons,preset.get("py"))) $("python").value=preset.get("py");
+    if (Object.hasOwn(catalog.platforms,preset.get("os"))) replayPlatform=preset.get("os");
+  }
   $("liveBtn").click();
   if (location.protocol.startsWith("http")) {
     const clean = new URL(location.href);
     clean.searchParams.delete("check");
+    if (clean.hash.startsWith("#pypi?")) clean.hash="";
     history.replaceState(null,"",clean);
   }
 }
@@ -46,9 +54,13 @@ $("query").onsubmit = async event => {
     }
     const before = $("compare").value.trim();
     const [candidate,base] = await Promise.all([read($("version").value.trim()),before ? read(before) : null]);
-    const result = preview.build(candidate,base,py);
+    const result = preview.build(candidate,base,py,replayPlatform);
     if (controller.signal.aborted) return;
-    selectReport(validate(result));
+    validate(result);
+    publicLookups.add(result);
+    const selectedTarget=replayPlatform ? py+"@"+replayPlatform : undefined;
+    replayPlatform="";
+    selectReport(result,selectedTarget);
     $("lookup").close();
   } catch (e) {
     controller.abort();

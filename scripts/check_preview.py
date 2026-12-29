@@ -6,12 +6,13 @@ import json
 import subprocess
 from pathlib import Path
 
-from build_site import ROOT, catalog
+from build_site import BROWSER_PYTHONS, ROOT, catalog
+from check_history import verify_history
 
 from wheelwindow.engine import check
 from wheelwindow.examples import sample
 from wheelwindow.model import File, Release, timestamp
-from wheelwindow.targets import PLATFORMS, PYTHONS, targets
+from wheelwindow.targets import PLATFORMS, targets
 
 
 def main() -> None:
@@ -52,7 +53,7 @@ def main() -> None:
     count = 0
     for name, candidate in samples.items():
         baseline = samples["rapidfuzz-3.14.3"] if name.startswith("rapidfuzz") else None
-        for py in PYTHONS:
+        for py in BROWSER_PYTHONS:
             machines = targets([f"{py}@{os}" for os in PLATFORMS], [])
             expected = check(candidate, machines, base=baseline)
             got = outcomes[name][py]
@@ -61,6 +62,7 @@ def main() -> None:
                     raise ValueError(f"Preview differs: {name} {py} {field}")
             count += len(machines)
     print(f"Browser and CLI agree on {count} target checks ({len(samples)} inventories).")
+    verify_history()
 
 
 if __name__ == "__main__":

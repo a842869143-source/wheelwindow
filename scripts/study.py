@@ -180,8 +180,8 @@ def main() -> None:
         "--crosscheck", action="store_true", help="Also compare selected PyPI JSON API releases"
     )
     args = parser.parse_args()
-    if packaging.__version__ != "26.4" or __version__ not in ("0.1.0", "0.2.0", "0.3.0"):
-        raise SystemExit("Use packaging 26.4 with WheelWindow 0.1.0, 0.2.0 or 0.3.0")
+    if packaging.__version__ != "26.4" or __version__ not in ("0.1.0", "0.2.0", "0.3.0", "0.4.0"):
+        raise SystemExit("Use packaging 26.4 with WheelWindow 0.1.0, 0.2.0, 0.3.0 or 0.4.0")
     if args.live or args.pack:
         pack(args.archive, args.pack)
     content, digest = read_archive(args.archive)
@@ -200,9 +200,9 @@ def main() -> None:
     writer = csv.DictWriter(output, COLUMNS, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
-    # The 0.3 interface release must reproduce the previous engine's reviewed results.
+    # The 0.3 and 0.4 releases preserve the 0.2 matching rules.
     # An explicit --write always targets its own version, never the previous baseline.
-    baseline = "0.2.0" if __version__ == "0.3.0" and not args.write else __version__
+    baseline = "0.2.0" if __version__ in ("0.3.0", "0.4.0") and not args.write else __version__
     destination = STUDY / f"results-{baseline}.csv"
     if args.write:
         destination.write_text(output.getvalue(), encoding="utf8", newline="\n")

@@ -20,6 +20,22 @@ The list of targets stays fixed. `--after` defaults to 300 seconds for history. 
 
 The standalone HTML matrix includes filenames, timestamps and any selected host labels, plus a copy button for an individual result. Its data is embedded, with no live queries. `--json` emits `wheelwindow.history/v1` with `first_matches` (filename and UTC time per matched requirement), `later` and `missing` for each version. `--markdown` provides a short summary. Keep outputs separate from inputs.
 
+#### Reading the wait analysis
+
+The `readiness` field groups releases into `ready`, `late`, `gap` and `yanked`. Each entry in `milestones` records the earliest integer `after` in seconds, the versions added at that point and the cumulative count of complete releases. We round **up** for an actionable cutoff. A displayed match time is rounded **down**, so a match at 300.000001 seconds requires `--after 301`. A version with any missing requirement has no completion milestone. The times describe the observed files and cannot predict future uploads.
+
+`recurring_gaps` includes a target when at least two full snapshots have no eligible match. Fully yanked releases and wheel matches rejected specifically as yanked are excluded. A source requirement counts once per version. A gap can reflect a deliberate support change.
+
+In **Changes**, each release starts at its own first listed upload. The initial base is the nearest complete column to the left, falling back to the previous column. If the first column is selected, the first two are compared. You can change or swap the pair. **Lost** and **gained** compare existence of an eligible file across the complete inventories. An eligible file crossing the cutoff in either direction is a timing change. **Status changes only** hides rows with the same status and rejection reason, even if their filenames or exact times differ. The matrix uses the same cutoff on both sides. The CLI `check --base` applies a cutoff only to the candidate.
+
+### Compare the same PyPI version twice
+
+Save an earlier observation with `wheelwindow snapshot pypi:project==version -o before.json` or use **Files & export** on a live history result. Compare that file with a later snapshot using `wheelwindow changes before.json after.json --offline`. To read the second observation from PyPI, replace `after.json --offline` with `pypi:project==version`. Each input must be a PyPI inventory of the same project and version. Use `check --built` for a build receipt.
+
+The CLI compares the set of filenames and four normalized fields on shared names. It compares SHA-256, the recorded Requires-Python text, UTC upload time and current yank flag. A text-only change to a specifier can appear even if its meaning is unchanged. File sizes and yank reasons are outside this comparison. The tool cannot attribute changes to an actor or recover events between observations.
+
+Use `--json` for `wheelwindow.changes/v1`, with `before_files`, `after_files`, counts for `added`, `removed` and `changed`, and a row per differing filename with both records. A missing side is null. Use `--markdown` for a concise list of names and changed fields. The command exits 0 when records agree, 1 for differences and 2 for invalid input or an operational error.
+
 ### Three independent checks
 
 1. `--base` compares eligible targets with the previous release. A consolidated `abi3` wheel can preserve coverage even when several files disappear.
@@ -92,6 +108,10 @@ The CLI accepts at most 256 targets, 4,096 files per inventory, 512 expanded tag
 
 ### Browser preview
 
-The hosted preview uses a tag catalog generated from packaging and checked examples. It checks one of nine CPython versions on the nine fixed platforms, at patch zero. Supported Python constraints are comma-separated stable numeric comparisons with up to three components, compatible-release clauses and equality or exclusion wildcards. Other specifiers stop the preview. Use the CLI for release gates, build receipts, OS floor discovery, exact patch versions and host profiles.
+The hosted preview uses a tag catalog generated from packaging. **Upload replay** checks one CPython version on nine default platforms. Following a selected public history cell adds its platform if necessary and focuses the matching row. **Release history** accepts up to 48 distinct model targets, plus an optional source archive. Ten CPython variants and 26 platform tags cover the examples. The picker exposes ten common platform and architecture combinations. The list editor accepts literal targets and optional project headers from a targets file. Both views model the chosen minor at patch zero. Supported Python constraints are comma-separated stable numeric comparisons with up to three components, compatible-release clauses and equality or exclusion wildcards. Unsupported constraints stop the preview. Use the CLI for release gates, exact patches, host profiles and other platform floors.
+
+The history form reads one public [Index API](https://docs.pypi.org/api/index-api/) listing, limited to 24 MiB after decompression. It groups recognizable wheel and source filenames, selects up to 3, 6 or 12 stable releases in numeric PEP 440 order including post-releases, or accepts up to 12 exact versions in the order supplied. Pre-releases require explicit selection. It retains yanked releases. Legacy filenames outside the browser parser are counted as skipped. It does not check for equivalent sets of wheel tags. Use the CLI for unusual filenames or large releases.
+
+The history page keeps the last successful index in memory. **Edit check** reuses it for the same project. **Recheck on PyPI** requests a fresh listing. A setup link pins the versions, targets, pair and cutoff, then waits for the recipient to submit the form. It is not a frozen snapshot. **Download CSV** includes every cell, including filtered rows, with its elapsed microseconds, first filename or rejection. The file comparison accepts a saved PyPI snapshot for the selected version and sends no file data to the index.
 
 The browser requests public metadata directly from PyPI on explicit submission. No report is sent with that request. Standalone HTML generated by the CLI has no live query code and uses a network-blocking content policy. The viewer renders the data in a supplied report without independently verifying that its claims are true.

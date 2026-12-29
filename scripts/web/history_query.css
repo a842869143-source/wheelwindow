@@ -1,0 +1,91 @@
+/* Focused setup for one public Index API request. */
+#lookup { width:min(568px,calc(100% - 24px)); padding:22px 25px 24px }
+#lookup .dialogTitle { margin:0 0 17px }
+#lookup h2 { font-size:21px }
+#criteria { min-width:0; margin:0; padding:0; border:0 }
+#criteria:disabled { opacity:.68 }
+#criteria label { font-size:13px; font-weight:550; display:block; color:var(--text); min-width:0 }
+.query-row { display:grid; grid-template-columns:1.28fr minmax(152px,1fr); gap:14px }
+.query-row label>span,#exactField>span { display:block; margin-bottom:6px }
+#criteria :is(input,textarea,select) { font-weight:450; color:var(--ink) }
+#exactField { margin-top:13px }
+.target-title,.python-row,.lookup-footer,.lookup-footer a { display:flex; align-items:center; gap:9px }
+.target-title { margin:20px 0 15px; padding-top:17px; border-top:1px solid var(--line); justify-content:space-between }
+.target-title .segmented button { min-height:27px; padding:0 10px }
+#criteria .python-row label { display:flex; align-items:center; gap:9px; margin-right:auto }
+#pythonTag { width:89px; min-height:33px; font-size:13.5px }
+.python-row .quiet { min-height:30px; padding-inline:5px; color:var(--iris) }
+#systems { margin-top:10px; border-block:1px solid var(--line) }
+#systems>div { display:grid; grid-template-columns:1fr 20% 20%; text-align:center; align-items:center }
+#systems>div>span:first-child { text-align:left; padding-inline-start:8px }
+.system-head { font-size:12px; line-height:29px; color:var(--sub); font-weight:530; background:var(--rail) }
+.system-row { font-size:13.5px; line-height:1.35; font-weight:560; border-top:1px solid var(--line) }
+.system-row small { color:var(--sub); margin-left:9px; font-size:13px; font-weight:440 }
+#systems label,#criteria .check-line { display:flex; align-items:center; gap:8px; cursor:pointer }
+#systems label { min-height:36px; justify-content:center; position:relative }
+#systems label:hover { background:var(--soft) }
+.system-row:hover>span { color:var(--iris) }
+#criteria input[type=checkbox] { flex:none; width:16px; min-height:0; height:16px; border-radius:4px; accent-color:var(--accent); cursor:pointer }
+#systems label:has(:checked) { background:var(--wash) }
+#systems label:has(:checked):hover { background:var(--tint) }
+@media(max-width:545px) {
+  #systems label { min-height:34px }
+  .system-row,.system-row small { font-size:12.5px }
+  #systems>div>span:first-child { padding-inline-start:4px }
+}
+#criteria .check-line { margin-top:13px; min-height:27px; font-weight:500; width:fit-content }
+#labels { min-height:150px; padding:10px; font:13px/1.65 var(--mono) }
+#advancedTargets p,#lookupInfo p { color:var(--sub); font-size:12.5px; line-height:1.6 }
+#advancedTargets p { margin-top:5px }
+#lookupInfo { margin:14px 0 19px; padding-top:13px; border-top:1px solid var(--line) }
+#lookupInfo #queryError { margin-top:8px; color:var(--berry); font-weight:550 }
+.lookup-footer { justify-content:space-between; flex-wrap:wrap }
+.lookup-footer a { gap:6px; font-size:13px; font-weight:500 }
+.lookup-footer button { min-height:38px }
+#compareNow:disabled { cursor:progress; opacity:.8 }
+@media(max-width:545px) {
+  #lookup { padding:17px 16px 20px; width:calc(100% - 18px); max-height:calc(100dvh - 18px) }
+  #lookup .dialogTitle { margin-bottom:12px }
+  #lookup h2 { font-size:18px }
+  .query-row { grid-template-columns:1fr 1.1fr; gap:9px }
+  .target-title { margin:13px 0 9px; padding-top:11px }
+  .target-title .segmented button { padding-inline:7px; font-size:12px }
+  .target-title h3 { font-size:14px }
+  #criteria .python-row label { gap:7px; font-size:12px }
+  .python-row { gap:6px }
+  .python-row .quiet { padding-inline:2px; font-size:12.5px }
+  #pythonTag { width:74px }
+  #lookupInfo { margin:11px 0 15px; padding-top:10px }
+  #criteria .check-line { margin-top:9px }
+  .lookup-footer a { font-size:12.5px; gap:4px }
+  .lookup-footer button { padding-inline:11px }
+  #criteria select { font-size:14px; padding-left:7px }
+}
+@media(max-width:360px) {
+  #criteria select { font-size:12.5px }
+  #lookup { padding-inline:12px }
+  .lookup-footer { flex-direction:column-reverse; align-items:stretch }
+  .lookup-footer a { justify-content:center; min-height:29px }
+}
+#inventory { width:min(645px,calc(100% - 24px)) }
+#inventoryName { font-size:15px; font-weight:600; margin-bottom:7px }
+#inventoryNote,#inventoryList p { color:var(--sub); font-size:13px }
+.file-actions { margin:17px 0 2px; display:flex; flex-wrap:wrap; gap:7px; align-items:center }
+#inventorySummary,#inventoryError { margin-top:19px; color:var(--ink); font-size:14px; font-weight:570 }
+#inventoryError { color:var(--berry) }
+#inventoryList:not(:empty) { margin-top:12px; max-height:44vh; overflow:auto }
+#inventoryList details { border-top:1px solid var(--line); padding:10px 0; color:var(--sub) }
+#inventoryList summary { cursor:pointer; display:flex; align-items:baseline; gap:8px; line-height:1.5 }
+#inventoryList summary:hover code { color:var(--iris) }
+#inventoryList summary span { font-size:12px; font-weight:600; width:86px; flex:none }
+#inventoryList .added { color:var(--sea) }
+#inventoryList .changed { color:var(--amber) }
+#inventoryList .removed { color:var(--berry) }
+#inventoryList code { display:block; min-width:0; font-size:12.5px; overflow-wrap:anywhere }
+#inventoryList details>code { font-size:12px; margin-top:7px; color:var(--sub) }
+#inventoryList summary:focus-visible { outline-offset:-1px }
+#saveSnapshot { border-top:1px solid var(--line); margin-top:4px; border-radius:0 }
+@media(max-width:520px) {
+  #inventoryList summary { display:block }
+  #inventoryList summary span { display:block; width:auto; margin-bottom:4px }
+}

@@ -175,6 +175,59 @@ class Histories(unittest.TestCase):
         self.assertIn("00:05:00", format_history(result, markdown=True))
         self.assertEqual(result["rows"][0]["ready_at_cutoff"], 0)
 
+    def test_wait_milestones_use_ceil_and_group_ties_even_at_zero(self):
+        def pair(v, delay):
+            return release(
+                wheel("cp312-cp312-macosx_11_0_arm64", v=v, when=0),
+                wheel("cp312-cp312-win_amd64", v=v, when=delay),
+            )
+
+        releases = [pair("1", 300.000001), pair("2", 0), pair("3", 301)]
+        result = history(releases, self.selected, after=300)
+        window = result["readiness"]
+        self.assertEqual((window["ready"], window["late"]), (1, 2))
+        self.assertEqual(
+            window["milestones"],
+            [
+                {"after": 0, "versions": ["2"], "complete": 1},
+                {"after": 301, "versions": ["1", "3"], "complete": 3},
+            ],
+        )
+        self.assertIn("--after 301", format_history(result, markdown=True))
+        later = history(releases, self.selected, after=301)
+        self.assertEqual(later["readiness"]["ready"], 3)
+        self.assertNotIn("Next whole-second", format_history(later))
+
+    def test_recurring_gaps_exclude_delays_and_withdrawn_matches(self):
+        def mac(v):
+            return wheel("cp312-cp312-macosx_11_0_arm64", v=v, when=0)
+
+        releases = [
+            release(self.mac, self.win),
+            release(mac("2")),
+            release(wheel(when=0, v="3", yanked=True)),
+            release(mac("4"), wheel(when=4, v="4", yanked=True)),
+            release(mac("5")),
+        ]
+        result = history(releases, self.selected, after=0)
+        window = result["readiness"]
+        self.assertEqual(window["recurring_gaps"], {"3.12@win_amd64": ["2", "5"]})
+        self.assertEqual(
+            (window["ready"], window["late"], window["gap"], window["yanked"]), (0, 1, 3, 1)
+        )
+        self.assertIn("3.12@win_amd64 · 2, 5", format_history(result))
+
+    def test_historical_wait_keeps_last_fraction_of_a_second(self):
+        versions = ("0.22.0", "0.23.0", "0.23.1", "0.24.1", "0.24.2", "0.25.0")
+        releases = [sample("cargo-xwin-" + v) for v in versions]
+        machines = targets(entries(plan(releases[2], ["3.12"])), [])
+        result = history(releases, machines, after=2702)
+        self.assertEqual(result["readiness"]["ready"], 2)
+        self.assertEqual(result["readiness"]["milestones"][-1]["after"], 2703)
+        later = history(releases, machines, after=2703)
+        self.assertEqual(later["readiness"]["ready"], 3)
+        self.assertEqual(later["readiness"]["gap"], 3)
+
     def test_missing_and_yanked(self):
         a = release(self.win)
         b = release(wheel(when=1, yanked=True, v="2"))

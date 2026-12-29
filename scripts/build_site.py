@@ -11,20 +11,37 @@ import packaging
 import wheelwindow
 from wheelwindow.examples import CASES, demo
 from wheelwindow.render import html
-from wheelwindow.targets import PLATFORMS, PYTHONS, higher_platforms, parse_target, platforms
+from wheelwindow.targets import (
+    PLATFORMS,
+    PYTHONS,
+    higher_platforms,
+    parse_target,
+    platforms,
+    target_lines,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
+BROWSER_PYTHONS = ("3.9", *PYTHONS)
 
 
 def catalog() -> dict:
+    # Support every public example's target, including when opening a selected
+    # history cell in Upload replay. Keep the default replay grid compact.
+    examples = json.loads((ROOT / "study/projects.json").read_text("utf8"))
+    extra = {
+        target.split("@")[1]
+        for name in examples
+        for target in target_lines(ROOT / "examples/targets" / f"{name}.txt", name)
+    }
+    systems = (*PLATFORMS, *sorted(extra.difference(PLATFORMS)))
     models = {}
-    for py in PYTHONS:
+    for py in BROWSER_PYTHONS:
         sample = parse_target(py + "@win_amd64")
         models[py] = {
             key: [f"{t.interpreter}-{t.abi}" for t in sample.ordered if t.platform == platform]
             for key, platform in (("specific", "win_amd64"), ("universal", "any"))
         }
-        for os in PLATFORMS:
+        for os in systems:
             actual = [str(t) for t in parse_target(f"{py}@{os}").ordered]
             compact = [f"{pair}-{p}" for pair in models[py]["specific"] for p in platforms(os)]
             compact.extend(f"{pair}-any" for pair in models[py]["universal"])
@@ -33,8 +50,9 @@ def catalog() -> dict:
     return {
         "engine": {"wheelwindow": wheelwindow.__version__, "packaging": packaging.__version__},
         "pythons": models,
-        "platforms": {os: platforms(os) for os in PLATFORMS},
-        "higher": {os: higher_platforms(os) for os in PLATFORMS},
+        "defaults": list(PLATFORMS),
+        "platforms": {os: platforms(os) for os in systems},
+        "higher": {os: higher_platforms(os) for os in systems},
     }
 
 
@@ -54,7 +72,9 @@ def main() -> None:
         'wheelwindow/images/social.png">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
         "<style>@font-face{font-family:Space;font-weight:300 700;font-display:swap;"
-        "src:url(type/space-grotesk-latin.woff2) format('woff2')}</style>"
+        "src:url(type/space-grotesk-latin.woff2) format('woff2')}"
+        + (ROOT / "scripts/web/dialog.css").read_text("utf8")
+        + "</style>"
     )
     page = (
         html(reports, live_script=core + "\n" + ui)
@@ -70,7 +90,7 @@ def main() -> None:
         path.write_text(page, encoding="utf8", newline="\n")
     if args.offline:
         args.offline.write_text(html(reports), encoding="utf8", newline="\n")
-    print(f"{len(reports)} replays, {len(PYTHONS) * len(PLATFORMS)} preview targets")
+    print(f"{len(reports)} replays, {len(BROWSER_PYTHONS) * len(PLATFORMS)} default preview targets")
 
 
 if __name__ == "__main__":
