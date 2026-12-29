@@ -140,6 +140,14 @@ async function run() {
     assert.match(await text("evidence"), /0\.22\.0-py3-none-win_amd64\.whl/);
     assert.match(await text("code"), /--after 2703/);
     assert.match(await copy("share"), /after=2703/);
+    assert.match(await text("evidence"), /\+00:45:02\.407612/);
+    await p.click("button[data-time='300']");
+    assert.match(await text("fileCutoff"), /00:45:03/);
+    await p.locator("#fileCutoff").press("Enter");
+    assert.equal(await p.inputValue("#afterInput"), "2703");
+    assert.equal(await p.locator("#fileCutoff").count(), 0);
+    assert(await p.locator('#matrix [aria-pressed="true"]:focus').count());
+    assert.match(await text("evidence"), /win_amd64\.whl/);
     await p.locator("#milestones button").first().click();
     assert.match(await text("verdict"), /1\/6 ready/);
     await p.click("button[data-time='300']");
@@ -176,6 +184,13 @@ async function run() {
     await p.click("button[data-time='300']");
     await click("swapVersions");
     assert.equal(await p.locator("td.late").count(), 5);
+    await click("only");
+    await p.locator("#matrix tbody tr").first().locator("td button").last().click();
+    await click("fileCutoff");
+    assert(await p.locator("#noChanges").isVisible());
+    assert(await p.locator("#showAll:focus").count());
+    await click("showAll");
+    await p.click("button[data-time='300']");
     await p.click("#exports summary");
     const note = await copy("copyReport");
     assert(note.includes("0.23.1 → 0.22.0") && note.includes("Now late") && note.includes("win_amd64"));

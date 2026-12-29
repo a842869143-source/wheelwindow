@@ -76,6 +76,10 @@
     if (s >= 60) return Math.floor(s / 60) + "m";
     return us && !s ? "<1s" : s + "s";
   }
+  function exactDuration(us) {
+    const fraction = String(us % 1e6).padStart(6, "0").replace(/0+$/, "");
+    return duration(us, true) + (fraction ? "." + fraction : "");
+  }
   function cell(i, j, data = example) {
     const v = data.versions[j],
       release = data.releases[v];
@@ -169,7 +173,7 @@
     const target = example.targets[row],
       [platform, py] = label(target);
     const flag = el("span", null, "flag " + state);
-    flag.append(icon(glyph[state]), stateText(state) + (file ? "  " + duration(elapsed, true) : ""));
+    flag.append(icon(glyph[state]), stateText(state) + (file ? "  " + exactDuration(elapsed) : ""));
     const summary = el("div", null, "selection"),
       detail = el("dl");
     summary.append(
@@ -177,6 +181,25 @@
       el("code", target, "target"),
       flag
     );
+    if (state === "late") {
+      const seconds = Math.ceil(elapsed / 1e6);
+      const time = duration(seconds * 1e6, true);
+      const controls = el("div", null, "neighbors");
+      const check = el("button", t("Recheck at " + time, "按 " + time + " 复查"));
+      check.id = "fileCutoff";
+      check.title = t(
+        "Use the earliest whole second that includes this file",
+        "将等待时间设为能匹配该文件的最小整数秒"
+      );
+      check.append(icon("right"));
+      check.onclick = () => {
+        setTime(seconds);
+        const active = $("matrix").querySelector('[aria-pressed="true"]');
+        (active || $("showAll")).focus();
+      };
+      controls.append(check);
+      summary.append(controls);
+    }
     const states = example.targets.map((_, i) => cell(i, col).state);
     const count = states.filter((s) => s === "ok").length;
     const total = example.targets.length;
@@ -687,7 +710,7 @@
         const button = el("button", null, state);
         button.append(icon(glyph[state]));
         if (file) button.append(el("span", duration(elapsed)));
-        button.title = [v, target, stateText(state), file && duration(elapsed, true)]
+        button.title = [v, target, stateText(state), file && exactDuration(elapsed)]
           .filter(Boolean)
           .join(" · ");
         button.setAttribute("aria-label", button.title);
@@ -847,8 +870,8 @@
           " 项要求。点选单元格可查看首次匹配的文件或复制检查结果。"
       );
       $("scope").textContent = t(
-        "Each column starts at its first listed upload. Times are rounded down. Current yank flags apply. A match does not establish installability.",
-        "每列从该版本首个现存文件起算，时间向下取整，按快照中的撤回标记判断。匹配文件仍需实际安装测试。"
+        "Each column starts at its first listed upload. Matrix times round down. Current yank flags apply. A match does not establish installability.",
+        "每列从该版本首个现存文件起算，矩阵里的耗时向下取整，按快照中的撤回标记判断。匹配文件仍需实际安装测试。"
       );
       if (example.skipped)
         $("scope").textContent +=
@@ -870,8 +893,8 @@
         "配置链接会打开填好的表单。补传或撤回文件会改变查询结果，可导出所选版本的快照留存依据。"
       );
       $("scope").textContent = t(
-        "Each release starts at its first listed file. Times round down. Current yank flags apply. Installation and runtime behavior are untested.",
-        "网页预览按各版本首个现存文件起算，显示时间向下取整。按当前撤回标记判断，未做安装或运行测试。"
+        "Each release starts at its first listed file. Matrix times round down. Current yank flags apply. Installation and runtime behavior are untested.",
+        "网页预览按各版本首个现存文件起算，矩阵里的耗时向下取整。按当前撤回标记判断，未做安装或运行测试。"
       );
       if (example.skipped)
         $("scope").textContent +=

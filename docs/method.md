@@ -22,7 +22,7 @@ The standalone HTML matrix includes filenames, timestamps and any selected host 
 
 #### Reading the wait analysis
 
-The `readiness` field groups releases into `ready`, `late`, `gap` and `yanked`. Each entry in `milestones` records the earliest integer `after` in seconds, the versions added at that point and the cumulative count of complete releases. We round **up** for an actionable cutoff. A displayed match time is rounded **down**, so a match at 300.000001 seconds requires `--after 301`. A version with any missing requirement has no completion milestone. The times describe the observed files and cannot predict future uploads.
+The `readiness` field groups releases into `ready`, `late`, `gap` and `yanked`. Each entry in `milestones` records the earliest integer `after` in seconds, the versions added at that point and the cumulative count of complete releases. We round **up** for an actionable cutoff. The matrix and CLI round elapsed times **down**. The file panel preserves fractional seconds. For a file that arrives at 300.000001 seconds, its recheck button applies `--after 301` to the whole table. A version with any missing requirement has no completion milestone. The times describe the observed files and cannot predict future uploads.
 
 `recurring_gaps` includes a target when at least two full snapshots have no eligible match. Fully yanked releases and wheel matches rejected specifically as yanked are excluded. A source requirement counts once per version. A gap can reflect a deliberate support change.
 
