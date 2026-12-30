@@ -122,6 +122,8 @@ An unavailable version at the deadline is an operational error even in advisory 
 
 If a build receipt or GitHub comparison is present, polling needs evidence of a missing PyPI file. A complete receipt with no wheel for a required target fails immediately. When both inventories are present they must agree on the missing names and SHA-256 values. A digest mismatch, missing GitHub digest, invalid configuration or GitHub API failure ends the check without further polling. Retries read only PyPI metadata.
 
+Prefer a [build receipt](#before-publishing) when you have one. GitHub assets do not include `Requires-Python`. With GitHub alone, the action may wait for a missing wheel even if its Python requirements will ultimately exclude the target.
+
 ## Upload budgets
 
 A staged `source` can use `file-limit` alone, or `project-limit` with `project-used`. All are optional. Set your own limits. A numeric `project-used` is the amount already consumed. The value `pypi` estimates it from a public index request. The [budget rules](method.md#upload-budgets) describe retries and units. Limits apply to local builds only.

@@ -10,20 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=zh&amp;check=1">核对我的文件</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;compare=1">版本对比</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1">上传回放</a> &ensp; <a href="#quickstart">安装</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.md">English</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=zh&amp;check=1">核对文件</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;compare=1">版本对比</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1">上传回放</a> &ensp; <a href="#quickstart">CLI</a>&nbsp;&nbsp;<a href="docs/action.md">Actions</a>&nbsp;&nbsp;<a href="README.md">English</a>
 </p>
 
-WheelWindow 帮 Python 项目维护者核对发布前后的文件。先查 `dist/` 里少了哪些 wheel，再看它们何时到达 PyPI，以及 GitHub 上的同名文件是否有相同的 SHA-256。
+WheelWindow 帮你检查 Python 发行包。发布前，找出构建目录里缺少的 wheel。发布后，追踪各个平台何时配齐，核对 GitHub 和 PyPI 的同名文件。
 
-### 打开这三个版本，看看差异在哪
+### 三个真实发布案例
 
-| 保存的案例 | GitHub 文件数 | PyPI 文件数 | 发现 |
-| --- | ---: | ---: | --- |
-| [spaCy 3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.14) | 40 | 30 | 9 个 wheel 和 1 个源码包只出现在 GitHub 上。 |
-| [lxml 6.2.1](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#lxml-6.2.1) | 164 | 164 | CPython 3.10 的 Linux i686 wheel 文件名相同，SHA-256 不同。 |
-| [spaCy 3.8.16](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.16) | 40 | 40 | 所有文件名和 SHA-256 都一致。 |
+**[spaCy&nbsp;3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.14)**　GitHub 列出 40 份文件，PyPI 列出 30 份。相差 9 个 wheel 和 1 个源码包。
 
-点击版本可查看 2026 年 12 月 30 日保存的[公开记录](docs/channels.md)。点击「重新核对」可查询两站的最新清单。选择「导出 → 离线 HTML 报告」就可以把能搜索、能查看详情的结果发给同事。浏览器只读取元数据，不下载或运行安装包。
+**[lxml&nbsp;6.2.1](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#lxml-6.2.1)**　两站都有 164 份文件。CPython 3.10 的 Linux i686 wheel 同名，SHA‑256 却不同。
+
+**[spaCy&nbsp;3.8.16](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.16)**　两站的 40 份文件逐一对应，名称和 SHA‑256 全部一致。
+
+以上[公开记录](docs/channels.md)保存于 2026 年 12 月 30 日。点「重新核对」可查询最新清单，点「导出 → 离线 HTML 报告」可保存完整结果。浏览器只读取元数据。
 
 <a id="quickstart"></a>
 

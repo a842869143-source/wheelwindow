@@ -10,20 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en&amp;check=1">Check your files</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">Release history</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">Upload replay</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en&amp;check=1">Check&nbsp;files</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">History</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">Replay</a> &ensp; <a href="#quickstart">Install</a>&nbsp;&nbsp;<a href="docs/action.md">Actions</a>&nbsp;&nbsp;<a href="README.zh-CN.md">中文</a>
 </p>
 
-WheelWindow checks Python releases before and after upload. Find a missing wheel in `dist/`, trace when it reached PyPI and compare its SHA-256 with the file on GitHub.
+WheelWindow checks Python releases. Find missing wheels before you publish, see when each platform got a match and compare the files on GitHub and PyPI.
 
-### Three releases you can inspect
+### Three releases to explore
 
-| Saved check | GitHub | PyPI | What to look for |
-| --- | ---: | ---: | --- |
-| [spaCy 3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14) | 40 | 30 | Nine wheels and the source archive appeared only on GitHub. |
-| [lxml 6.2.1](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#lxml-6.2.1) | 164 | 164 | The CPython 3.10 Linux i686 wheel had the same name and a different SHA-256. |
-| [spaCy 3.8.16](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.16) | 40 | 40 | All filenames and SHA-256 values matched. |
+**[spaCy&nbsp;3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14)** &ensp; GitHub listed 40 files and PyPI listed 30. Nine wheels and one source archive were unique to GitHub.
 
-Select any version to see the [public metadata](docs/channels.md) saved on 30 December 2026. Choose **Recheck** and submit to fetch the current listings. Choose **Export → Offline HTML** to keep a searchable report without installing anything. The browser never downloads or runs a package.
+**[lxml&nbsp;6.2.1](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#lxml-6.2.1)** &ensp; Both sites listed 164 files. The CPython 3.10 Linux i686 wheel had different SHA‑256 values.
+
+**[spaCy&nbsp;3.8.16](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.16)** &ensp; All 40 filenames and hashes matched.
+
+These [public records](docs/channels.md) were saved on 30 December 2026. Choose **Recheck** to request fresh listings or **Export → Offline HTML** to save a searchable report. The browser only reads metadata.
 
 ## Quickstart
 
