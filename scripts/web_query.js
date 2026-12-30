@@ -44,13 +44,8 @@ $("query").onsubmit = async event => {
     const py = $("python").value;
     async function read(version) {
       if (!/^[a-zA-Z0-9][A-Za-z0-9._!+-]{0,79}$/.test(version)) throw Error("name");
-      const response = await fetch(urlFor({project:name,version}),{
-        credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:controller.signal
-      });
-      if (!response.ok) throw Error(response.status===404 ? "absent" : "network");
-      const data = await response.text();
-      if (data.length > 24 * 1024 * 1024) throw Error("format");
-      return preview.unpack(JSON.parse(data),name);
+      const {data} = await readMetadata(urlFor({project:name,version}),controller.signal,{missing:"absent"});
+      return preview.unpack(data,name);
     }
     const before = $("compare").value.trim();
     const [candidate,base] = await Promise.all([read($("version").value.trim()),before ? read(before) : null]);

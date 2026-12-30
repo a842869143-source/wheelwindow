@@ -1,0 +1,22 @@
+@font-face { font-family:Space; font-weight:300 700; font-display:swap; src:url(type/space-grotesk-latin.woff2) format('woff2') }
+#lookup { width:min(552px,calc(100% - 24px)) }
+#fields { border:0; margin:0; padding:0; min-width:0 }
+.form-line { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:12px; margin-bottom:16px }
+.form-line label { min-width:0; font-size:13.5px; font-weight:560; display:grid; gap:6px }
+.form-line input { font-weight:450; height:41px }
+#lookupForm p { font-size:13px; color:var(--sub); line-height:1.55 }
+#fillExample { color:var(--iris); padding-inline:3px; margin:3px 0 12px }
+#disclosure { border-top:1px solid var(--line); padding-top:14px }
+#lookupForm #formError { color:var(--berry); font-weight:500; margin-top:14px; padding:10px 12px; background:var(--blush); border-radius:8px }
+.submit-line { display:flex; gap:10px; justify-content:flex-end; margin-top:20px }
+.submit-line button { min-height:39px; padding-inline:18px }
+@media(max-width:490px) {
+  #lookup { padding:18px 15px }
+  .form-line { gap:9px; margin-bottom:12px; grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .form-line label { font-size:13px }
+  .form-line input { padding-inline:8px }
+  .submit-line button { flex:1 }
+}
+@media(max-width:359px) {
+  .form-line { grid-template-columns:1fr }
+}

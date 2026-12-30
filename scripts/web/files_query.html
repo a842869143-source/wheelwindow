@@ -1,0 +1,36 @@
+<dialog id="lookup" aria-labelledby="lookupTitle" aria-describedby="disclosure">
+  <div class="dialogTitle">
+    <div><h2 id="lookupTitle" data-t="Check release files|核对发行文件"></h2>
+      <p data-t="Compare a GitHub release with the same version on PyPI.|对比 GitHub 和 PyPI 上同一版的发行文件。"></p>
+    </div>
+    <button id="dismiss" class="quiet icon"><svg><use href="#close"/></svg></button>
+  </div>
+  <form id="lookupForm" autocomplete="off">
+    <fieldset id="fields">
+      <div class="form-line">
+        <label><span data-t="PyPI package|PyPI 包名"></span>
+          <input required id="packageName" placeholder="spacy" maxlength="300" spellcheck="false" autocapitalize="none" autofocus>
+        </label>
+        <label><span data-t="Version|版本号"></span>
+          <input required id="version" placeholder="3.8.14" maxlength="80" spellcheck="false" autocapitalize="none">
+        </label>
+      </div>
+      <div class="form-line">
+        <label><span data-t="GitHub repository|GitHub 仓库"></span>
+          <input required id="repository" placeholder="explosion/spaCy" maxlength="600" spellcheck="false" autocapitalize="none">
+        </label>
+        <label><span data-t="Release tag|发布标签"></span>
+          <input required id="tag" placeholder="release-v3.8.14" maxlength="240" spellcheck="false" autocapitalize="none">
+        </label>
+      </div>
+      <p data-t="You can paste a PyPI version URL and a GitHub release URL into the two name fields.|也可以把 PyPI 版本页和 GitHub Release 页的链接，分别粘贴到包名和仓库栏。"></p>
+      <button type="button" class="quiet" id="fillExample" data-t="Fill with spaCy 3.8.14|填入 spaCy 3.8.14 示例"></button>
+    </fieldset>
+    <p id="disclosure" data-t="Reads public metadata directly from pypi.org and api.github.com. No file downloads or sign-in.|仅向 pypi.org 和 api.github.com 查询公开元数据，无需登录，不下载发行文件。"></p>
+    <p id="formError" role="alert" hidden></p>
+    <div class="submit-line">
+      <button type="button" id="cancel" data-t="Cancel|取消"></button>
+      <button class="primary" id="run" type="submit" data-t="Compare files|开始核对"></button>
+    </div>
+  </form>
+</dialog>

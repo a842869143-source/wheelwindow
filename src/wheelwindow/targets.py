@@ -29,6 +29,32 @@ PLATFORMS = (
     "macosx_12_0_arm64",
 )
 DEFAULTS = tuple(f"{py}@{platform}" for py in PYTHONS for platform in PLATFORMS)
+# Extra floors for a pasted target list or a link from history to the replay.
+# Never add these to the implicit CLI grid or the nine default replay lanes.
+BROWSER_PLATFORMS = (
+    *PLATFORMS,
+    "win32",
+    "manylinux_2_5_i686",
+    "manylinux_2_5_x86_64",
+    "manylinux_2_17_aarch64",
+    "manylinux_2_17_armv7l",
+    "manylinux_2_17_i686",
+    "manylinux_2_17_ppc64le",
+    "manylinux_2_17_s390x",
+    "manylinux_2_28_i686",
+    "manylinux_2_31_armv7l",
+    "manylinux_2_39_riscv64",
+    *(
+        f"manylinux_2_{minor}_{arch}"
+        for minor in (24, 31, 34, 35, 39)
+        for arch in ("x86_64", "aarch64")
+    ),
+    "musllinux_1_2_armv7l",
+    "musllinux_1_2_i686",
+    "musllinux_1_2_riscv64",
+    *(f"macosx_10_{minor}_x86_64" for minor in (9, 12, 13, 14, 15)),
+    *(f"macosx_{major}_0_{arch}" for major in (11, 13, 14, 15, 26) for arch in ("x86_64", "arm64")),
+)
 LIMIT = 256
 _LINUX = re.compile(
     r"(manylinux_2|musllinux_1)_(0|[1-9]\d?)_"

@@ -14,6 +14,12 @@ on:
         required: true
         type: string
         default: 3.12@win_amd64
+      github_repository:
+        description: Optional public owner/repository (also provide the exact tag)
+        type: string
+      github_tag:
+        description: Optional GitHub Release tag (also provide the repository)
+        type: string
 
 permissions: {}
 
@@ -25,8 +31,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
-      - uses: a842869143-source/wheelwindow@v0.4.0
+      - uses: a842869143-source/wheelwindow@v0.5.0
         with:
           mode: warn
           source: pypi:${{ inputs.release }}
           targets: ${{ inputs.target }}
+          github-repository: ${{ inputs.github_repository }}
+          github-tag: ${{ inputs.github_tag }}

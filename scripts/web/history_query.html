@@ -27,7 +27,7 @@
         <h3 id="targetsTitle" data-t="Target environments|目标环境"></h3>
         <div class="segmented">
           <button type="button" id="quickMode" data-t="Choose|勾选"></button>
-          <button type="button" id="listMode" data-t="Paste list|粘贴清单"></button>
+          <button type="button" id="listMode" data-t="Custom list|自定义清单"></button>
         </div>
       </div>
       <div id="quickTargets">
@@ -41,8 +41,19 @@
         </div>
       </div>
       <div id="advancedTargets" hidden>
-        <textarea id="labels" rows="5" maxlength="65536" wrap="off" spellcheck="false" aria-labelledby="targetsTitle"></textarea>
-        <p data-t="One target per line, up to 48. A project header must match the public package.|每行一个环境，最多 48 个。若清单注明项目名，需要与公开包名一致。"></p>
+        <div class="target-builder">
+          <label><span>CPython</span><select id="listPython"></select></label>
+          <label><span data-t="Platform|平台"></span><select id="listPlatform">
+            <option value="" data-t="Choose platform|选择平台"></option>
+          </select></label>
+          <button type="button" id="addTarget" disabled data-t="Add|添加"></button>
+        </div>
+        <div class="target-status" role="status" aria-atomic="true">
+          <span id="targetFeedback"></span>
+          <span id="targetCount"></span>
+        </div>
+        <textarea id="labels" rows="5" maxlength="65536" wrap="off" spellcheck="false" aria-labelledby="targetsTitle" aria-describedby="listHint"></textarea>
+        <p id="listHint" data-t="Paste one target per line, up to 48. A project header must match the public package.|也可直接粘贴，每行一个环境，最多 48 个。若清单注明项目名，需要与公开包名一致。"></p>
       </div>
       <label class="check-line"><input id="sourceCheck" type="checkbox"><span data-t="Require a source archive too|同时要求提供源码包"></span></label>
     </fieldset>

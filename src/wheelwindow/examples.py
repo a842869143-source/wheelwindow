@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from importlib.resources import files
 
+from .channels import reconcile
 from .engine import Options, check
 from .model import Release
 from .sources import decode
@@ -80,6 +81,30 @@ CASES = {
         "expected": (5, 3, 0, False),
     },
 }
+
+
+# project-version, GitHub distributions, PyPI distributions, identical, mismatch
+FILE_CASES = {
+    "files": ("spacy-3.8.14", 40, 30, 30, 0),
+    "digest": ("lxml-6.2.1", 164, 164, 163, 1),
+    "synced": ("spacy-3.8.16", 40, 40, 40, 0),
+}
+
+
+def file_demo(key: str) -> dict:
+    name, *expected = FILE_CASES[key]
+    data = decode(files("wheelwindow").joinpath("samples", "channels", name + ".json").read_bytes())
+    result = reconcile(Release.from_dict(data["pypi"]), data["github"])
+    summary = result["summary"]
+    observed = [
+        result["github_files"],
+        result["pypi_files"],
+        summary["matched"],
+        summary["mismatch"],
+    ]
+    if observed != expected or summary["passed"] != (key == "synced"):
+        raise ValueError(f"Example {key} no longer matches its recorded outcome")
+    return result
 
 
 def sample(name: str) -> Release:

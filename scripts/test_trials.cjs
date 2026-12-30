@@ -44,6 +44,7 @@ async function artwork(browser) {
       document.querySelectorAll("td button").forEach(node=>node.removeAttribute("aria-pressed"));
       const key = element.querySelector(".legend");
       key.querySelector("#help").remove();
+      key.querySelector("#problemRows").remove();
       element.querySelector(".tools").append(key);
       document.querySelectorAll("body > *:not(.symbols)").forEach(node=>node.remove());
       document.body.append(element);
@@ -120,6 +121,19 @@ async function run() {
     assert.equal(await p.locator(".wheel circle.gap").count(),3);
     assert.equal(await p.locator(".wheel circle.ok").count(),5);
     assert((await text(".coverage")).includes("3 missing"));
+    await p.click("#problemRows");
+    assert.equal(await p.locator("#matrix tbody tr").count(),5);
+    assert.equal((await headers())[1],"3 / 8","filter keeps the original totals");
+    const problemLink = await copy("#share");
+    assert(problemLink.includes("problems=1"));
+    await p.goto(problemLink.replace(releaseLink,local));
+    assert.equal(await p.locator("#matrix tbody tr").count(),5);
+    await p.click("#changes");
+    assert(await p.isHidden("#problemRows"));
+    await p.click("#overview");
+    await p.click("#problemRows");
+    assert.equal(await p.locator("#matrix tbody tr").count(),8);
+    await p.goto(local+"?lang=en");
     await p.click("#theme");
     assert.equal(await p.locator("html").getAttribute("data-theme"),"dark");
     await p.click("#theme");

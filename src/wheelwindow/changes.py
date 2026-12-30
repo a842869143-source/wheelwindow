@@ -36,9 +36,7 @@ def changes(before: Release, after: Release) -> dict:
                 continue
             kind = "changed"
         counts[kind] += 1
-        rows.append(
-            {"filename": name, "kind": kind, "fields": fields, "before": a, "after": b}
-        )
+        rows.append({"filename": name, "kind": kind, "fields": fields, "before": a, "after": b})
     return {
         "schema": "wheelwindow.changes/v1",
         "project": after.project,
@@ -74,5 +72,7 @@ def format_changes(result: dict, *, markdown: bool = False) -> str:
         lines.append(f"- {kind} · {display} · {detail}")
     if result["rows"]:
         lines.append("")
-    lines.append("Only the two supplied inventories were compared. Changes between them are unknown.")
+    lines.append(
+        "Only the two supplied inventories were compared. Changes between them are unknown."
+    )
     return "\n".join(lines) + "\n"

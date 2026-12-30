@@ -113,7 +113,7 @@ async function run() {
         if (document.documentElement.scrollWidth > document.documentElement.clientWidth)
           result.push("document");
         for (const el of document.querySelectorAll(
-          ".bar, #pair, #pair label span, .switcher, .tools, .readout, #analysis, #milestones, #lookup, #systems, .lookup-footer, .analysis-head, .inspect, .gap-list"
+          ".bar, #pair, #pair label span, .switcher, .tools, .readout, #analysis, #milestones, #lookup, #systems, .target-builder, .target-status, .lookup-footer, .analysis-head, .inspect, .gap-list"
         )) {
           if (el.offsetWidth && el.scrollWidth > el.clientWidth + 2) result.push(el.id || el.className);
           if (el.matches("#pair label span") && el.offsetHeight > 27) result.push("wrapped label");
@@ -224,6 +224,44 @@ async function run() {
       await size(w);
       await checkLayout("setup " + w);
     }
+    await click("listMode");
+    await isSelected("listMode");
+    assert.equal(await text("targetCount"), "5 / 48");
+    assert.equal(await p.locator("#listPython option").count(), 10);
+    const platforms = p.locator("#listPlatform optgroup option");
+    const ids = await platforms.evaluateAll((options) => options.map((o) => o.value));
+    assert.equal(new Set(ids).size, 48);
+    assert.equal(new Set(await platforms.allTextContents()).size, 48);
+    await p.selectOption("#listPlatform", "win_amd64");
+    assert(await p.isDisabled("#addTarget"));
+    assert.match(await text("targetFeedback"), /Already/);
+    const custom = "# wheelwindow-project: cargo-xwin\n3.12@win_amd64  # selected\n";
+    await p.fill("#labels", custom);
+    assert(await p.isDisabled("#addTarget"));
+    await p.selectOption("#listPython", "3.14t");
+    await p.selectOption("#listPlatform", "manylinux_2_39_x86_64");
+    await click("addTarget");
+    const both = custom + "3.14t@manylinux_2_39_x86_64";
+    assert.equal(await p.inputValue("#labels"), both);
+    assert.equal(await text("targetCount"), "2 / 48");
+    assert.match(await text("targetFeedback"), /Added 3.14t@manylinux_2_39_x86_64/);
+    assert(await p.isDisabled("#addTarget"));
+    for (const w of widths) {
+      await size(w);
+      await checkLayout("custom list " + w);
+    }
+    await click("quickMode");
+    await click("pickAll");
+    await click("listMode");
+    assert.equal(await p.inputValue("#labels"), both, "preset changes must not replace edits");
+    await p.fill("#labels", ids.map((os) => "3.12@" + os).join("\n"));
+    assert.equal(await text("targetCount"), "48 / 48");
+    assert(await p.isDisabled("#addTarget"));
+    assert.match(await text("targetFeedback"), /List full/);
+    await p.fill("#labels", both + "\n3.12@win_amd64");
+    assert.match(await text("targetFeedback"), /duplicate/);
+    assert.equal(requests.length, 0);
+    await click("quickMode");
     await size(1360);
     await p.fill("#packageName", "bad/name");
     const submit = () => click("compareNow");
@@ -365,6 +403,32 @@ async function run() {
     await p.locator("#lookup").waitFor({ state: "hidden" });
     assert(await p.locator("#changes").isHidden());
     assert.equal(await text("name"), "pandas");
+    const beforeCustom = requests.length;
+    const targets = ["3.13@macosx_15_0_arm64", "3.12@manylinux_2_28_i686"];
+    const args = new URLSearchParams({ name: "cargo-xwin", targets: targets.join(",") });
+    await p.goto(trials + "?lang=zh#pypi?" + args);
+    await isSelected("listMode");
+    assert.equal(await p.inputValue("#listPython"), "3.13");
+    await click("quickMode");
+    await click("listMode");
+    assert.equal(await p.inputValue("#labels"), targets.join("\n"));
+    await p.selectOption("#listPlatform", "macosx_15_0_arm64");
+    assert(await p.isDisabled("#addTarget"));
+    await p.selectOption("#listPlatform", "win_arm64");
+    await click("addTarget");
+    assert.match(await text("targetFeedback"), /已添加 3.13@win_arm64/);
+    for (const w of widths) {
+      await size(w);
+      await checkLayout("自定义清单 " + w);
+    }
+    assert.equal(requests.length, beforeCustom);
+    await submit();
+    await p.locator("#lookup").waitFor({ state: "hidden" });
+    assert.equal(await count(), 3);
+    assert.equal(requests.length, beforeCustom + 1);
+    await p.click("#exports summary");
+    const retained = new URLSearchParams(new URL(await copy("copySetup")).hash.slice(6));
+    assert.equal(retained.get("targets"), [...targets, "3.13@win_arm64"].join(","));
     assert.deepEqual(errors, []);
     console.log(
       layouts +

@@ -19,6 +19,7 @@
     latest,
     live = false;
   const liveKey = "@current";
+  let problemsOnly = false;
   let pair = null,
     rows = [],
     columns = [];
@@ -48,7 +49,7 @@
     svg.append(use);
     return svg;
   }
-  function label(target) {
+  function label(target, showFloor = false) {
     if (target === "sdist") return [t("Source archive", "源码包"), "sdist"];
     const [py, platform] = target.split("@");
     if (py.startsWith("host-")) return [platform, py.slice(5)];
@@ -63,7 +64,7 @@
       riscv64: "RISC-V",
       i686: "x86",
     };
-    const floor = (local || live) && platform.match(/_(\d+)_(\d+)_/);
+    const floor = (showFloor || local || live) && platform.match(/_(\d+)_(\d+)_/);
     const os = family === "Linux" && floor ? "glibc" : family;
     const system = floor ? os + " " + floor[1] + "." + floor[2] : os;
     return [windows[platform] || system + " " + (display[cpu] || cpu), py];
@@ -118,7 +119,7 @@
         ...values.map((total) => {
           const bar = el("i");
           bar.style.height = (100 * total) / sample.targets.length + "%";
-          if (!total) bar.className = "zero";
+          bar.className = !total ? "zero" : total === sample.targets.length ? "full" : "partial";
           return bar;
         })
       );
@@ -142,6 +143,7 @@
     url.search = "";
     url.searchParams.set("lang", t("en", "zh"));
     if (cutoff !== "300") url.searchParams.set("after", cutoff);
+    if (!pair && problemsOnly) url.searchParams.set("problems","1");
     if (!$("analysis").hidden) url.searchParams.set("wait", "1");
     const addPair = (params) => {
       if (!pair) return;
@@ -339,6 +341,7 @@
       $("replay").href =
         "index.html?lang=" + t("en", "zh") + (live ? "&check=1#pypi?" + playback : "#" + replay);
       $("history").href = link();
+      ui.linkFiles(live ? {project:name, version:v} : null);
       if (!preloading && location.protocol.startsWith("http")) history.replaceState(null, "", link());
     }
   }
@@ -420,9 +423,23 @@
     $("boardTitle").classList.toggle("paired", !!pair);
     const indexes = example.targets.map((_, i) => i);
     const all = example.versions.map((_, j) => j);
+    $("problemRows").hidden = !!pair;
     if (!pair) {
-      rows = indexes;
+      const incomplete = indexes.filter((i) => all.some((j) => cell(i,j).state !== "ok"));
+      const filter = $("problemRows");
+      filter.setAttribute("aria-pressed",String(problemsOnly));
+      filter.disabled = !incomplete.length && !problemsOnly;
+      filter.querySelector("span").textContent = problemsOnly ?
+        t("Show all " + indexes.length + " rows","显示全部 " + indexes.length + " 行") :
+        t("Gaps & delays (" + incomplete.length + ")","缺口和延迟（" + incomplete.length + "）");
+      filter.title = t("Show rows with a late, missing or yanked file at this cutoff. Totals and exports include every target.",
+        "只显示当前等待时间内有延迟、缺失或撤回的行。统计和导出仍包含全部环境。");
+      rows = problemsOnly ? incomplete : indexes;
       columns = all;
+      if (rows.length && !rows.includes(row)) {
+        row = rows[0];
+        col = columns.find(j => cell(row,j).state !== "ok") ?? col;
+      }
       return;
     }
     columns = [pair.base, pair.head];
@@ -465,10 +482,21 @@
     if (!rows.length) $("showAll").focus({ preventScroll: true });
   }
   $("only").onchange = changeFilter;
+  $("problemRows").onclick = () => {
+    problemsOnly = !problemsOnly;
+    if (problemsOnly && cell(row,col).state === "ok") {
+      const first = example.targets.findIndex((_,i) => cell(i,col).state !== "ok");
+      if (first >= 0) row = first;
+      else col = example.versions.findIndex((_,j) => cell(row,j).state !== "ok");
+      if (col < 0) col = 0;
+    }
+    changeFilter();
+  };
   $("showAll").onclick = () => {
     $("only").checked = false;
+    if (!pair) problemsOnly = false;
     changeFilter();
-    $("only").focus({ preventScroll: true });
+    $(pair ? "only" : "problemRows").focus({ preventScroll: true });
   };
   $("overview").onclick = () => {
     if (!pair) return;
@@ -643,6 +671,12 @@
       : t("Time to full coverage", "等多久能配齐");
     for (const id of ["milestones", "analysisNote", "repeatGaps"]) $(id).hidden = !!pair;
     $("noChanges").hidden = !!rows.length;
+    $("noChanges").querySelector("p").textContent = pair ?
+      t("No status changes for these targets at this cutoff.","这些环境在当前时间点没有状态变化。") :
+      t("Every target has a match by this time.","所有环境在此时均已匹配。");
+    $("help").textContent = !pair && problemsOnly ?
+      t(rows.length + " rows shown. Totals and exports include all targets.", "显示 " + rows.length + " 行，统计和导出包含全部环境。") :
+      t("Select a cell for details","点选单元格查看依据");
     document.querySelector(".workspace").classList.toggle("empty", !rows.length);
     document
       .querySelectorAll("[data-time]")
@@ -875,7 +909,7 @@
       );
       if (example.skipped)
         $("scope").textContent +=
-          t(" Unrecognized filenames across the index: ", " 索引中无法识别的文件名数量为 ") + example.skipped;
+          t(" Skipped " + example.skipped + " index filenames.", " 已跳过索引中的 " + example.skipped + " 个文件名。");
       $("share").replaceChildren(icon("copy"), t("Copy", "复制"));
     } else if (live) {
       $("intro").hidden = true;
@@ -898,7 +932,7 @@
       );
       if (example.skipped)
         $("scope").textContent +=
-          t(" Unrecognized filenames in the index: ", " 索引中无法识别的文件名数量为 ") + example.skipped;
+          t(" Skipped " + example.skipped + " index filenames.", " 已跳过索引中的 " + example.skipped + " 个文件名。");
     } else {
       $("headline").textContent = t(...example.title);
       $("caseBody").textContent = t(...example.body);
@@ -923,6 +957,7 @@
   }
   function open(key, v, target, settings = {}) {
     pair = null;
+    problemsOnly = !!settings.problems;
     toggleAnalysis(false);
     $("only").checked = false;
     live = key === liveKey && !!latest;
@@ -1261,6 +1296,7 @@
     base: query.get("base"),
     head: query.get("head"),
     changed: query.get("changed") === "1",
+    problems: query.get("problems") === "1",
     wait: query.get("wait") === "1",
   });
   preloading = false;

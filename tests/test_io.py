@@ -6,8 +6,10 @@ import re
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import patch
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 from wheelwindow import render
@@ -203,14 +205,43 @@ class Index(unittest.TestCase):
 
     def test_public_request_is_release_specific(self):
         with patch("wheelwindow.sources.build_opener") as opener:
-            read = opener.return_value.open.return_value.__enter__.return_value.read
-            read.return_value = json.dumps(self.payload()).encode()
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(self.payload()).encode()
             got = fetch_pypi("MY_Project==1.0")
             request = opener.return_value.open.call_args.args[0]
         self.assertEqual(request.full_url, "https://pypi.org/pypi/my-project/1.0/json")
         self.assertEqual(got.files[0].requires_python, ">=3.12")
         self.assertEqual(got.files[0].uploaded.microsecond, 1234)
         self.assertEqual(Release.from_dict(got.as_dict()), got)
+
+    def test_partial_release_is_an_operational_error_even_with_valid_json(self):
+        with patch("wheelwindow.sources.build_opener") as opener:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            for status, error in ((206, None), (200, IncompleteRead(b"{}"))):
+                with self.subTest(status=status):
+                    response.status = status
+                    response.read.return_value = json.dumps(self.payload()).encode()
+                    response.read.side_effect = error
+                    code, out, err = invoke("snapshot", "pypi:my-project==1.0")
+                    self.assertEqual((code, out), (2, ""))
+                    self.assertIn("Incomplete PyPI response", err)
+
+    def test_close_http_errors_and_retain_status_for_action_polling(self):
+        errors = [
+            HTTPError("https://pypi.org/", status, "test", {}, io.BytesIO())
+            for status in (503, 404)
+        ]
+        with (
+            patch("wheelwindow.sources.build_opener") as opener,
+            patch("wheelwindow.sources.time.sleep") as delay,
+        ):
+            opener.return_value.open.side_effect = errors
+            with self.assertRaisesRegex(ValueError, "PyPI HTTP 404") as failure:
+                fetch_pypi("my-project==1.0")
+            delay.assert_called_once_with(1)
+            self.assertIs(failure.exception.__cause__, errors[1])
+            self.assertTrue(all(exc.closed for exc in errors))
 
     def test_reject_malformed_responses(self):
         for key, value in (

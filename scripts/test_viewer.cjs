@@ -90,6 +90,17 @@ async function run() {
     await p.click("#reset");
     await p.locator("#scrub").press("Home");
     assert.equal(await text("#boardTitle"),"0 of 8 targets covered");
+    assert.equal(await p.locator("#notches i").count(),8);
+    assert(await p.isDisabled("#earlier"));
+    for (let n = 1; n <= 8; n++) {
+      await p.click("#later");
+      assert.equal(await text("#boardTitle"),n+" of 8 targets covered");
+      assert.equal(await p.locator("#notches .here").count(),1);
+    }
+    assert(await p.isDisabled("#later"));
+    await p.click("#earlier");
+    assert.equal(await text("#boardTitle"),"7 of 8 targets covered");
+    assert.equal(await text("#decision"),original,"navigation must not change the decision");
     await p.locator("#scrub").press("End");
     await p.click("#prev");
     await p.click("#nextBtn");

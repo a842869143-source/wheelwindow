@@ -1,19 +1,52 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">
+  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp?v=4">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp?v=4">
-      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp?v=4">
-      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp?v=4" width="100%" alt="WheelWindow — Catch missing Python wheels before you publish. Compare public PyPI releases.">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp?v=5">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp?v=5">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp?v=5">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp?v=5" width="100%" alt="WheelWindow compares spaCy 3.8.14 release files. GitHub lists 40, PyPI lists 30. Inspect the differences.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">Try it</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;base=0.23.1&amp;head=0.24.2&amp;changed=1#cargo-xwin">See changes</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en&amp;check=1">Check your files</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">Release history</a> &ensp; <a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">Upload replay</a> &ensp; <a href="#quickstart">Install</a> &ensp; <a href="docs/action.md">Actions</a> &ensp; <a href="README.zh-CN.md">中文</a>
 </p>
 
-WheelWindow checks your `dist/` against PyPI and shows which wheels arrived late, went missing or changed after release.
+WheelWindow checks Python releases before and after upload. Find a missing wheel in `dist/`, trace when it reached PyPI and compare its SHA-256 with the file on GitHub.
+
+### Three releases you can inspect
+
+| Saved check | GitHub | PyPI | What to look for |
+| --- | ---: | ---: | --- |
+| [spaCy 3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14) | 40 | 30 | Nine wheels and the source archive appeared only on GitHub. |
+| [lxml 6.2.1](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#lxml-6.2.1) | 164 | 164 | The CPython 3.10 Linux i686 wheel had the same name and a different SHA-256. |
+| [spaCy 3.8.16](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.16) | 40 | 40 | All filenames and SHA-256 values matched. |
+
+Select any version to see the [public metadata](docs/channels.md) saved on 30 December 2026. Choose **Recheck** and submit to fetch the current listings. Choose **Export → Offline HTML** to keep a searchable report without installing anything. The browser never downloads or runs a package.
+
+## Quickstart
+
+[Paste a GitHub Release URL and a PyPI version](https://a842869143-source.github.io/wheelwindow/files.html?lang=en&check=1) to compare a public release in your browser. For the CLI, use a Python 3.10+ virtual environment. The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/).
+
+```sh
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/wheelwindow-0.5.0-py3-none-any.whl
+wheelwindow demo files --html files.html
+```
+
+Open `files.html` offline. Search for `cp314`, select a wheel and copy a note with the evidence. Try `wheelwindow demo digest` for lxml or `wheelwindow demo synced` for a complete match.
+
+[Release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.5.0) · [Six offline upload replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/WheelWindow-offline.html)
+
+### Compare a live release
+
+```sh
+wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-v3.8.14 --html files.html
+```
+
+This check returned **1** for the saved example. A difference, a missing hash on a shared file or a PyPI yank needs review. The report lists the affected files. [Save both inventories](docs/channels.md#save-the-evidence-once) to rerun the check offline or [allow an intentional GitHub-only file](docs/channels.md#allow-an-intentional-difference) by exact name.
+
+## Late upload or missing build?
 
 <p align="center">
   <a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin">
@@ -32,29 +65,7 @@ WheelWindow checks your `dist/` against PyPI and shows which wheels arrived late
 
 At five minutes, cargo-xwin [0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=2703&wait=1&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) covered **3/8** targets. At 45 min 03 s it covered **8/8**. Both 0.24.1 and 0.24.2 stayed at **5/8**. Compare against the last complete release to [see the three lost targets](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&base=0.23.1&head=0.24.2&changed=1#cargo-xwin).
 
-## Quickstart
-
-[Compare a package](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&compare=1) across the last 3, 6 or 12 stable versions, or choose exact versions. Pick your platforms, set a wait time and export the results as Markdown or CSV. You can also [replay one version](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1) or [open six replays offline](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/WheelWindow-offline.html).
-
-For the CLI, download the [v0.4.0 wheel](https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl). In the download directory, use a Python 3.10+ virtual environment.
-
-```sh
-python -m pip install wheelwindow-0.4.0-py3-none-any.whl
-wheelwindow demo repeat --html replay.html
-```
-
-Open `replay.html` to inspect the files behind each result. Move the slider or press **Play** to follow uploads without changing the original decision.
-
-<details>
-<summary><strong>Install directly from GitHub Releases</strong></summary>
-
-```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl
-```
-
-The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/). See the [release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.4.0).
-
-</details>
+[Compare PyPI versions](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&compare=1) with your own list of Python and platform pairs. Focus on gaps and delays, then export the full matrix as CSV. In [upload replay](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1), jump straight to the first wheel that matches an environment.
 
 ## Check your release
 
@@ -121,7 +132,7 @@ Try a read-only job after collecting the release files. Replace the example targ
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.4.0
+  uses: a842869143-source/wheelwindow@v0.5.0
   with:
     mode: warn
     source: dist/
@@ -131,6 +142,25 @@ Try a read-only job after collecting the release files. Replace the example targ
 ```
 
 [Try a manual check](examples/trial.yml) · [Carry a receipt across jobs](docs/action.md) · [Check upload sizes](docs/method.md#upload-budgets) · [Review a proposed integration](docs/pilots.md)
+
+<details>
+<summary><strong>Check coverage and both public listings after publication</strong></summary>
+
+In this example the requested environment matched, but the file's SHA-256 differed. Read `check-passed` and `reconciled` separately, or use `passed` for the combined result.
+
+```yaml
+- uses: a842869143-source/wheelwindow@v0.5.0
+  with:
+    source: 'pypi:lxml==6.2.1'
+    targets: '3.10@manylinux_2_28_i686'
+    github-repository: lxml/lxml
+    github-tag: lxml-6.2.1
+    mode: warn
+```
+
+Enable [`wait-seconds`](docs/action.md#wait-for-an-upload-or-inspect-a-past-cutoff) if PyPI uploads may still be arriving. Polling defaults to off. Run this step once after publication, outside the platform matrix.
+
+</details>
 
 ## More release checks
 

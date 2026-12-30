@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Compare a GitHub Release with the same PyPI version in the [browser](https://a842869143-source.github.io/wheelwindow/files.html), [CLI](docs/channels.md) or [GitHub Action](docs/action.md). Inspect one-sided files, SHA-256 differences, missing hashes and PyPI yanks. Allow intentional GitHub-only files by exact name.
+- Export an interactive offline HTML report from the browser or CLI. Save both inventories and replay them offline. The new `demo files`, `demo digest` and `demo synced` commands include public observations of spaCy and lxml.
+- Follow a wheel from the file list to release history or upload replay. Combine CPython versions and platforms in one list, filter the matrix to gaps and delays and jump between the first matching uploads.
+- Distinguish target coverage from file agreement in CI. Opt in to a short wait for uploads to reach PyPI. Defaults for existing checks are unchanged.
+- Handle unrelated legacy source filenames in the project index without silently accepting incomplete versions. Reject partial HTTP responses and inconsistent GitHub asset pages.
+
 ## 0.4.0
 
 - Compare public PyPI releases in the browser. Pick the last 3, 6 or 12 stable releases, or specify up to 12 versions. Reuse a targets list and edit it without repeating the lookup.

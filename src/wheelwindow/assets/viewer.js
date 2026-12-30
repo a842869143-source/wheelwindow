@@ -265,6 +265,7 @@
       trial.hash = report.example === "repeat" ? "cargo-xwin" : "rapidfuzz";
     }
     $("history").href = trial.href;
+    ui.linkFiles(publicLookups.has(report) ? report.release : null);
     $("replay").href = "https://a842869143-source.github.io/wheelwindow/index.html?lang=" +
       (zh ? "zh" : "en") + (report.example ? "#"+report.example : "");
     for (const r of reports) {
@@ -339,7 +340,38 @@
     drawInstructions();
   }
 
+  // Several targets may share a file and a timestamp. Jump only when coverage changes.
+  let stops = [];
+  function buildStops() {
+    const byTime = new Map();
+    const indices = new Map(times.map((value,i)=>[value,i]));
+    for (const i of shown) {
+      const match = report.rows[i].release, at = indices.get(match.uploaded);
+      if (hasTime() && at !== undefined && ["ready","later"].includes(match.status) && !byTime.has(at)) {
+        byTime.set(at,i);
+      }
+    }
+    stops = [...byTime].sort((a,b)=>a[0]-b[0]);
+    $("matchStops").hidden = stops.length < 2;
+    $("notches").replaceChildren(...stops.map(([at]) => {
+      const mark = el("i");
+      mark.style.left = 100 * at / Math.max(times.length - 1,1) + "%";
+      return mark;
+    }));
+  }
+  function jumpStop(forward) {
+    const target = forward ? stops.find(([at])=>at>index) : [...stops].reverse().find(([at])=>at<index);
+    if (!target) return;
+    stop();
+    [index,focus] = target;
+    page = Math.floor(shown.indexOf(focus)/pageSize);
+    drawLanes();
+    if ($(forward ? "later" : "earlier").disabled) $(forward ? "earlier" : "later").focus({preventScroll:true});
+  }
+  $("earlier").onclick = () => jumpStop(false);
+  $("later").onclick = () => jumpStop(true);
   function drawLanes() {
+    buildStops();
     const visibleRows = shown.slice(page * pageSize, (page + 1) * pageSize);
     $("filtered").textContent = `${shown.length} / ${report.rows.length}`;
     $("lanes").dataset.empty = tr("No targets match. Clear the search or change the filter.","没有匹配的环境。请清空搜索或更改筛选。");
@@ -392,6 +424,15 @@
     $("currentWheel").replaceChildren(ui.wheel(states,shown.length ? focus : -1,$("boardTitle").textContent));
     setPlayLabel();
     $("prev").disabled = index === 0;
+    if (!$("matchStops").hidden) {
+      $("earlier").disabled = index <= stops[0][0];
+      $("later").disabled = index >= stops[stops.length-1][0];
+      $("earlier").title = tr("Previous first match in the displayed targets","上一次有筛选范围内的环境首次匹配");
+      $("later").title = tr("Next first match in the displayed targets","下一次有筛选范围内的环境首次匹配");
+      for (const [i,mark] of [...$("notches").children].entries()) {
+        mark.className = stops[i][0] < index ? "arrived" : stops[i][0] === index ? "here" : "";
+      }
+    }
     $("nextBtn").disabled = index === times.length - 1;
     $("reset").disabled = index === initial;
     $("end").disabled = index === times.length - 1;
@@ -635,7 +676,7 @@
     }
     const repo = "https://github.com/a842869143-source/wheelwindow";
     command(tr("Install from GitHub","从 GitHub 安装"),
-      "python -m pip install " + repo + "/releases/download/v0.4.0/wheelwindow-0.4.0-py3-none-any.whl");
+      "python -m pip install " + repo + "/releases/download/v0.5.0/wheelwindow-0.5.0-py3-none-any.whl");
     if (Object.hasOwn(labels,report.example)) {
       command(tr("Replay offline","离线回放"),"wheelwindow demo " + report.example + " --html replay.html");
     }

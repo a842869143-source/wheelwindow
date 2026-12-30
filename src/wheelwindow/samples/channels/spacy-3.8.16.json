@@ -1,0 +1,459 @@
+{
+  "pypi": {
+    "schema": "wheelwindow.snapshot/v1",
+    "project": "spacy",
+    "version": "3.8.16",
+    "origin": "pypi",
+    "files": [
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-macosx_10_9_x86_64.whl",
+        "sha256": "32fe82bfbe6711a4687e427c8eec44af7cd5e09322a252b35bc8166aa84b9025",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:03:50.201866Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-macosx_11_0_arm64.whl",
+        "sha256": "b022ebde7465334c0631f74e0cd21dff257ee5f80ca68918c56fd64681b49463",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:03:52.457615Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "8681eb07f6b0e48fb3ba4a5f7f2582c0fc6df991d240b431b628131029c4ade3",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:03:55.507385Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "f08555e5204da7d9c3f8440d9d88dc3011edcfc1fd21689069091da1973c883b",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:03:59.002267Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-musllinux_1_2_aarch64.whl",
+        "sha256": "6a1523ce0a1358936fa1abdc3a43f2ec558d4166ac5c2f246b33fd88e3f238aa",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:02.390192Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "sha256": "49fe8d6a6cf343777caf59a3d4ba76f81cee0dfc1abe78be571cdc2db0d77672",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:06.273966Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp310-cp310-win_amd64.whl",
+        "sha256": "81fe468596678c7bf717650b12352c8e4d174c72d050dcc01c8ee3c6c781ccad",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:09.827037Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-macosx_10_9_x86_64.whl",
+        "sha256": "cc5a850ba2ce371ac13893ef4153a7f3cf0d7fee8ca4ddea21fac2d2628d7ea0",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:12.372485Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-macosx_11_0_arm64.whl",
+        "sha256": "cb07d4b8255be6b6ff3a34ada93173176d0937d2023b35302a34eed3364681c0",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:14.373561Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "4e91c4f9a320d964a27ffae1b62e37bb6e8c391aa837890a082d82bd9a89ed43",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:17.688861Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "bc4e59799dcb0eb4823e5946515d3ca0d503ff78ef2502172d4b59ee0fc567ec",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:21.980675Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "sha256": "ccd74917536fa82896f31c66db5f230301ec2662b7ad3c0d8c3eb790b0fc6121",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:26.175123Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "sha256": "e67052bebdeba53847d3d09058f814708d587c4fb2216c65239964a341da2280",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:30.521084Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-win_amd64.whl",
+        "sha256": "9e89bebe168ec8714b21f0225950f0525d0ef87109cfcb11e5d18ebb1f4e658a",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:33.712387Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp311-cp311-win_arm64.whl",
+        "sha256": "97bb04bd81a3690c45dfd62d4bd19584aa544bb955c8b497fb488256d10ac54c",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:36.474062Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-macosx_10_13_x86_64.whl",
+        "sha256": "e045765035e9760f38637101f41a7c89d3b69659dcc70e716bb4011a95969ac9",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:38.825470Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "44a641085abbe3a09ea56a89f2e50b5f51aea6cf69213b70305fb48e341b883b",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:40.873095Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "a2c46c35467d963a62dc0407c99d3a18562d4c85ee887a57e4a07dde020f1a38",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:44.138541Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "8d0f63c3124d0a34a37e9b519d004cee1269744be07f91f843902e6c9f3e557a",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:48.383833Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-musllinux_1_2_aarch64.whl",
+        "sha256": "397a80c4d09a6237eebaaee00a2e5f8732ff4cc165f94679b899f30179d38ea8",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:52.983254Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "sha256": "2810fd2ce41f6a8dde62642dad0d11fd9db7cb6a1cd40b1c8b70a01586e6ff9f",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:04:56.874290Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-win_amd64.whl",
+        "sha256": "5991c334e71c23b798c25e0d403295dde4d2d1fb58c2e075450b964db03c05ea",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:00.437539Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp312-cp312-win_arm64.whl",
+        "sha256": "770cc0581fc06c0723cb1488dc1d1da0570801168da786674626f342d903ed37",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:03.382034Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-macosx_10_13_x86_64.whl",
+        "sha256": "f42f257404e749d9048d3b3b97004692210057d38e03c2f156817258bf6daf2b",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:05.818447Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-macosx_11_0_arm64.whl",
+        "sha256": "ce120d4077050352f344b987354be3e3fddb207436b537cf91a891837657ce2c",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:08.320856Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "f765cb6cbef82b5d98c46936a1385e87fb05919433fbc6b953e3c093ac30f8ef",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:11.650783Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "111d817b32755d869e5ed6cc258b55c50c6687f47b78f6ebb2c14b1ce5ee707c",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:15.911582Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-musllinux_1_2_aarch64.whl",
+        "sha256": "8a8a2bf3eb3486a0992176b77ac1d38ca9c669623941fdb8d3dddacb44dfd28e",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:20.225984Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "sha256": "a237491463e351755f0167546f6a821d42971c5275a219a62d468f19f654138b",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:24.369638Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-win_amd64.whl",
+        "sha256": "cc7e449aec9a313bc037ef5ea45fb0ac99135d92dace8421d68414d16be39543",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:27.428841Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp313-cp313-win_arm64.whl",
+        "sha256": "024ce6408ea00c7f8c6387a6de65bb67aad40c51c9d63705303c5cb9a8ef51b0",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:30.354918Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-macosx_10_15_x86_64.whl",
+        "sha256": "dc17227717aa254b63c90161d8de4ec672ca5bd8e5c92effba2a8510498ee355",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:32.809530Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-macosx_11_0_arm64.whl",
+        "sha256": "39304dd9800065c09fa440983ac75cf444469b159959171c0e0d761b3e854d62",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:34.775134Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "04fd0206c9f33a0542a40049211528742b5492ef5f971d06b151b9cc49b9237b",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:38.320360Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "6c51eac85344784ca7b184f0c3f7da0fca47c354d63e05e733d90cae35a2ecc4",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:42.371624Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-musllinux_1_2_aarch64.whl",
+        "sha256": "b741266d901222dde979a802d5e9f3cf3d9bf77a15be3137b387f62905a74d57",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:46.195330Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-musllinux_1_2_x86_64.whl",
+        "sha256": "5e32a51b115674d3f42c6cde696c583dc1594f5bff6b430de4aba4c753d47f93",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:49.947669Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-win_amd64.whl",
+        "sha256": "86227a0a0d3dfee3f3dcc15f73c1387b586d77b075348afc250ffafea88ffcec",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:52.922327Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16-cp314-cp314-win_arm64.whl",
+        "sha256": "15908539b375bd8e3c627a076dac793b8fd790c5945f3a696837dd70776a4fc0",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:55.590062Z",
+        "yanked": false
+      },
+      {
+        "filename": "spacy-3.8.16.tar.gz",
+        "sha256": "a3d19da23637cc396b42d22fc33852680f675d8ddcb847d3e2a0d094712d1794",
+        "requires_python": "<3.15,>=3.9",
+        "uploaded": "2026-08-24T10:05:57.936230Z",
+        "yanked": false
+      }
+    ]
+  },
+  "github": {
+    "schema": "wheelwindow.github/v1",
+    "repository": "explosion/spaCy",
+    "tag": "release-v3.8.16",
+    "release_id": 375596794,
+    "assets": [
+      {
+        "name": "spacy-3.8.16-cp310-cp310-macosx_10_9_x86_64.whl",
+        "sha256": "32fe82bfbe6711a4687e427c8eec44af7cd5e09322a252b35bc8166aa84b9025"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-macosx_11_0_arm64.whl",
+        "sha256": "b022ebde7465334c0631f74e0cd21dff257ee5f80ca68918c56fd64681b49463"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "8681eb07f6b0e48fb3ba4a5f7f2582c0fc6df991d240b431b628131029c4ade3"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "f08555e5204da7d9c3f8440d9d88dc3011edcfc1fd21689069091da1973c883b"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-musllinux_1_2_aarch64.whl",
+        "sha256": "6a1523ce0a1358936fa1abdc3a43f2ec558d4166ac5c2f246b33fd88e3f238aa"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-musllinux_1_2_x86_64.whl",
+        "sha256": "49fe8d6a6cf343777caf59a3d4ba76f81cee0dfc1abe78be571cdc2db0d77672"
+      },
+      {
+        "name": "spacy-3.8.16-cp310-cp310-win_amd64.whl",
+        "sha256": "81fe468596678c7bf717650b12352c8e4d174c72d050dcc01c8ee3c6c781ccad"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-macosx_10_9_x86_64.whl",
+        "sha256": "cc5a850ba2ce371ac13893ef4153a7f3cf0d7fee8ca4ddea21fac2d2628d7ea0"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-macosx_11_0_arm64.whl",
+        "sha256": "cb07d4b8255be6b6ff3a34ada93173176d0937d2023b35302a34eed3364681c0"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "4e91c4f9a320d964a27ffae1b62e37bb6e8c391aa837890a082d82bd9a89ed43"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "bc4e59799dcb0eb4823e5946515d3ca0d503ff78ef2502172d4b59ee0fc567ec"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-musllinux_1_2_aarch64.whl",
+        "sha256": "ccd74917536fa82896f31c66db5f230301ec2662b7ad3c0d8c3eb790b0fc6121"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-musllinux_1_2_x86_64.whl",
+        "sha256": "e67052bebdeba53847d3d09058f814708d587c4fb2216c65239964a341da2280"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-win_amd64.whl",
+        "sha256": "9e89bebe168ec8714b21f0225950f0525d0ef87109cfcb11e5d18ebb1f4e658a"
+      },
+      {
+        "name": "spacy-3.8.16-cp311-cp311-win_arm64.whl",
+        "sha256": "97bb04bd81a3690c45dfd62d4bd19584aa544bb955c8b497fb488256d10ac54c"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-macosx_10_13_x86_64.whl",
+        "sha256": "e045765035e9760f38637101f41a7c89d3b69659dcc70e716bb4011a95969ac9"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-macosx_11_0_arm64.whl",
+        "sha256": "44a641085abbe3a09ea56a89f2e50b5f51aea6cf69213b70305fb48e341b883b"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "a2c46c35467d963a62dc0407c99d3a18562d4c85ee887a57e4a07dde020f1a38"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "8d0f63c3124d0a34a37e9b519d004cee1269744be07f91f843902e6c9f3e557a"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-musllinux_1_2_aarch64.whl",
+        "sha256": "397a80c4d09a6237eebaaee00a2e5f8732ff4cc165f94679b899f30179d38ea8"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-musllinux_1_2_x86_64.whl",
+        "sha256": "2810fd2ce41f6a8dde62642dad0d11fd9db7cb6a1cd40b1c8b70a01586e6ff9f"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-win_amd64.whl",
+        "sha256": "5991c334e71c23b798c25e0d403295dde4d2d1fb58c2e075450b964db03c05ea"
+      },
+      {
+        "name": "spacy-3.8.16-cp312-cp312-win_arm64.whl",
+        "sha256": "770cc0581fc06c0723cb1488dc1d1da0570801168da786674626f342d903ed37"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-macosx_10_13_x86_64.whl",
+        "sha256": "f42f257404e749d9048d3b3b97004692210057d38e03c2f156817258bf6daf2b"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-macosx_11_0_arm64.whl",
+        "sha256": "ce120d4077050352f344b987354be3e3fddb207436b537cf91a891837657ce2c"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "f765cb6cbef82b5d98c46936a1385e87fb05919433fbc6b953e3c093ac30f8ef"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "111d817b32755d869e5ed6cc258b55c50c6687f47b78f6ebb2c14b1ce5ee707c"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-musllinux_1_2_aarch64.whl",
+        "sha256": "8a8a2bf3eb3486a0992176b77ac1d38ca9c669623941fdb8d3dddacb44dfd28e"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-musllinux_1_2_x86_64.whl",
+        "sha256": "a237491463e351755f0167546f6a821d42971c5275a219a62d468f19f654138b"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-win_amd64.whl",
+        "sha256": "cc7e449aec9a313bc037ef5ea45fb0ac99135d92dace8421d68414d16be39543"
+      },
+      {
+        "name": "spacy-3.8.16-cp313-cp313-win_arm64.whl",
+        "sha256": "024ce6408ea00c7f8c6387a6de65bb67aad40c51c9d63705303c5cb9a8ef51b0"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-macosx_10_15_x86_64.whl",
+        "sha256": "dc17227717aa254b63c90161d8de4ec672ca5bd8e5c92effba2a8510498ee355"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-macosx_11_0_arm64.whl",
+        "sha256": "39304dd9800065c09fa440983ac75cf444469b159959171c0e0d761b3e854d62"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl",
+        "sha256": "04fd0206c9f33a0542a40049211528742b5492ef5f971d06b151b9cc49b9237b"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "6c51eac85344784ca7b184f0c3f7da0fca47c354d63e05e733d90cae35a2ecc4"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-musllinux_1_2_aarch64.whl",
+        "sha256": "b741266d901222dde979a802d5e9f3cf3d9bf77a15be3137b387f62905a74d57"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-musllinux_1_2_x86_64.whl",
+        "sha256": "5e32a51b115674d3f42c6cde696c583dc1594f5bff6b430de4aba4c753d47f93"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-win_amd64.whl",
+        "sha256": "86227a0a0d3dfee3f3dcc15f73c1387b586d77b075348afc250ffafea88ffcec"
+      },
+      {
+        "name": "spacy-3.8.16-cp314-cp314-win_arm64.whl",
+        "sha256": "15908539b375bd8e3c627a076dac793b8fd790c5945f3a696837dd70776a4fc0"
+      },
+      {
+        "name": "spacy-3.8.16.tar.gz",
+        "sha256": "a3d19da23637cc396b42d22fc33852680f675d8ddcb847d3e2a0d094712d1794"
+      }
+    ]
+  },
+  "checked": "2026-12-30T02:08:45Z"
+}

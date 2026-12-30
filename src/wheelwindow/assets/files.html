@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; font-src 'none'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Check GitHub and PyPI files · WheelWindow</title>
+<meta name="description" content="Compare the wheels and source archives listed for one version on GitHub and PyPI. Inspect filenames, SHA-256 differences and yanks.">
+<!-- hosted assets -->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<!-- shell -->
+<noscript>JavaScript is required. You can also compare releases with the WheelWindow CLI.</noscript>
+<div class="layout">
+  <aside class="rail" id="library" aria-labelledby="railTitle">
+    <div class="rail-content">
+      <div class="rail-title"><h2 id="railTitle" data-t="Release checks|核对记录"></h2><span id="caseCount"></span></div>
+      <div class="rail-list" id="pairs"></div>
+      <div class="rail-guide">
+        <h2 data-t="Check your release|核对自己的版本"></h2>
+        <p data-t="Enter a PyPI version and a GitHub release tag. Only public metadata is read.|输入 PyPI 版本和 GitHub 发布标签。只读取公开元数据。"></p>
+        <button id="start"><svg><use href="#compareIcon"/></svg><span data-t="New check|新建核对"></span></button>
+      </div>
+    </div>
+    <a class="rail-link" href="https://github.com/a842869143-source/wheelwindow/blob/main/docs/channels.md" target="_blank" rel="noreferrer"><svg><use href="#book"/></svg><span data-t="How it works|核对方法"></span><svg><use href="#external"/></svg></a>
+  </aside>
+  <main id="content" tabindex="-1">
+    <div class="file-lead">
+      <div>
+        <h1 id="title"></h1>
+        <select id="examples" hidden></select>
+        <span id="observation"></span>
+      </div>
+      <div class="file-actions">
+        <button id="again" hidden><svg><use href="#restart"/></svg><span data-t="Recheck|重新核对"></span></button>
+        <button id="share" hidden><svg><use href="#link"/></svg><span></span></button>
+        <details id="exports">
+          <summary><svg><use href="#exportIcon"/></svg><span data-t="Export|导出"></span><svg><use href="#down"/></svg></summary>
+          <div>
+            <button id="markdown"><svg><use href="#copy"/></svg><span data-t="Copy Markdown|复制 Markdown"></span></button>
+            <button id="saveHTML" hidden><svg><use href="#download"/></svg><span data-t="Offline HTML|离线 HTML 报告"></span></button>
+            <button id="json"><svg><use href="#download"/></svg><span data-t="Download JSON|下载 JSON"></span></button>
+            <button id="saveGithub" hidden><svg><use href="#download"/></svg><span data-t="GitHub snapshot|GitHub 快照"></span></button>
+            <button id="savePypi" hidden><svg><use href="#download"/></svg><span data-t="PyPI snapshot|PyPI 快照"></span></button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div id="sourceRef"><svg><use href="#cube"/></svg><span></span></div>
+    <section class="manifest" aria-labelledby="headline">
+      <div class="decision">
+        <h2 id="headline"></h2>
+        <p id="description"></p>
+      </div>
+      <div class="ruling">
+        <div class="paired">
+          <a id="githubPage" rel="noreferrer" target="_blank">GitHub <svg><use href="#external"/></svg></a>
+          <strong id="githubTotal"></strong>
+          <div id="githubRail" class="ruler" aria-hidden="true"></div>
+          <a id="pypiPage" rel="noreferrer" target="_blank">PyPI <svg><use href="#external"/></svg></a>
+          <strong id="pypiTotal"></strong>
+          <div id="pypiRail" class="ruler" aria-hidden="true"></div>
+        </div>
+        <div class="file-legend" id="key"></div>
+      </div>
+    </section>
+    <div class="workspace">
+      <div class="file-primary">
+      <section class="board files-board" aria-labelledby="tableTitle">
+        <div class="tools">
+          <h2 id="tableTitle" data-t="Release files|发行文件"></h2>
+          <div id="filters" role="group"></div>
+          <label class="find"><svg><use href="#search"/></svg><input id="fileSearch" type="search" maxlength="512" autocomplete="off"><kbd>/</kbd></label>
+        </div>
+        <div id="fileList"></div>
+        <div id="empty" hidden><p></p><button id="reset" data-t="Show all files|查看全部文件"></button></div>
+        <div class="file-foot">
+          <span id="count" role="status"></span>
+          <button id="more" hidden></button>
+          <a href="#steps"><svg><use href="#terminal"/></svg><span data-t="Use in CI|接入 CI"></span></a>
+        </div>
+      </section>
+      </div>
+      <aside class="inspect" id="detail" aria-labelledby="details">
+        <div class="top"><h2 id="details" tabindex="-1" data-t="File details|文件详情"></h2>
+          <button class="quiet" id="issue"><svg><use href="#copy"/></svg><span data-t="Copy note|复制说明"></span></button>
+        </div>
+        <div id="evidence" aria-live="polite" aria-atomic="true"></div>
+      </aside>
+    </div>
+    <div id="followup">
+    <section id="scope">
+      <p data-t="Compares the listed filenames and SHA-256 values. The two sites may intentionally carry different files. This check cannot establish provenance or test installation.|按两站列出的文件名和 SHA-256 核对。项目可能有意分开发行，此检查无法验证来源或安装结果。"></p>
+      <details id="ignored" hidden><summary></summary><ul></ul></details>
+    </section>
+    <section id="steps">
+      <div>
+        <h2 data-t="Run this check|复现这次核对"></h2>
+        <p id="instructions"></p>
+        <a id="guide" target="_blank" rel="noreferrer"><span data-t="Read the guide|查看接入说明"></span><svg><use href="#external"/></svg></a>
+      </div>
+      <div class="file-code">
+        <div class="command-head">
+          <div id="formats" role="group">
+            <button data-format="cli"><svg><use href="#terminal"/></svg>CLI</button>
+            <button data-format="ci">GitHub Actions</button>
+          </div>
+          <button class="quiet" id="copySnippet"><svg><use href="#copy"/></svg><span data-t="Copy|复制"></span></button>
+        </div>
+        <pre><code id="command"></code></pre>
+        <a href="https://github.com/a842869143-source/wheelwindow#quickstart" rel="noreferrer" target="_blank"><span data-t="Install WheelWindow|安装 WheelWindow"></span><svg><use href="#external"/></svg></a>
+      </div>
+    </section>
+    </div>
+    <footer>
+      <span id="edition"></span>
+      <a href="https://github.com/a842869143-source/wheelwindow/blob/main/docs/channels.md" data-t="Method &amp; limitations|方法与限制"></a>
+      <a href="https://github.com/a842869143-source/wheelwindow">GitHub<svg><use href="#external"/></svg></a>
+    </footer>
+  </main>
+</div>
+<!-- hosted form -->
+<dialog id="fallback" aria-label="Copy"><button class="fallback-close" id="closeFallback" data-t="Close|关闭"></button><textarea id="text" readonly></textarea></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

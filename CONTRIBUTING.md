@@ -20,11 +20,16 @@ python -B -m unittest discover -s tests -v
 python scripts/check_preview.py
 python scripts/build_site.py --check
 python scripts/build_trials.py --check
+python scripts/build_files.py --check
+node scripts/check_files.cjs
+node scripts/coverage.cjs --check
 ```
 
 The preview check needs Node.js 20 or later. It compares browser decisions with the Python engine across real and synthetic inventories. Run `python scripts/build_site.py` to regenerate `docs/index.html` and `python scripts/build_trials.py` for `docs/trials.html`. The templates live in `src/wheelwindow/assets`. The study uses [pinned evidence](study/README.md). Run `python scripts/build_trials.py --archive WheelWindow-study.zip --check` to recompute the matches from release metadata.
 
-Run `node scripts/test_viewer.cjs`, `node scripts/test_trials.cjs` and `node scripts/test_history.cjs` with Playwright for Node and a local Chrome installation. The first uses saved PyPI responses. The second checks every example cell at three cutoffs, keyboard controls, shared links and offline reports. The third checks two-version comparisons, custom waits, exports, opt-in lookups, browser-only snapshot diffs and mobile layouts. It intercepts HTTP requests with test fixtures. Add `--screenshots` to the first two commands to refresh their screenshots. The matrix exports also use Sharp. Ruff can format and lint the Python files using `pyproject.toml`.
+To rebuild the file comparison, run `python scripts/build_files.py`. The wheel and website share the [same snapshots](src/wheelwindow/samples/channels). Only use `--refresh` when deliberately updating the evidence from public APIs. Inspect file changes, dates and any affected README artwork before committing. The default build and all checks work without fetching those listings.
+
+Run `node scripts/test_viewer.cjs`, `node scripts/test_trials.cjs`, `node scripts/test_history.cjs` and `node scripts/test_files.cjs` with Playwright for Node and a local Chrome installation. The first uses saved PyPI responses. The second checks every example cell at three cutoffs, keyboard controls, shared links and offline reports. The third checks two-version comparisons, custom waits, exports, opt-in lookups, browser-only snapshot diffs and mobile layouts. The fourth checks file comparisons, API pagination, evidence export and standalone HTML. It uses `PYTHON` or `python` to generate a report. HTTP requests are intercepted with test fixtures. Add `--screenshots` to the first two commands to refresh their screenshots. The matrix exports also use Sharp. Ruff can format and lint the Python files using `pyproject.toml`.
 
 For the full history comparison run `python scripts/check_history.py --archive WheelWindow-study.zip`. It exercises the browser's Index API adapter and compares each cell and five cutoffs per project to Python. Hosted form assets are under `scripts/web`. Keep all fetch logic out of standalone exports.
 

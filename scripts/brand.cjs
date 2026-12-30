@@ -15,9 +15,20 @@ const textures = {
   dial: fs.readFileSync(process.argv[2]).toString("base64"),
 };
 
-function paint({ dark, social, zh, mobile }) {
+// Read the same evidence as the file check instead of transcribing counts.
+const pair = JSON.parse(fs.readFileSync(path.join(root,"src/wheelwindow/samples/channels/spacy-3.8.14.json"), "utf8"));
+const listed = new Map(pair.pypi.files.map(f => [f.filename, f.sha256]));
+const summary = {
+  name: "spaCy " + pair.pypi.version,
+  total: pair.github.assets.length,
+  shared: pair.github.assets.filter(f => listed.has(f.name) && listed.get(f.name) === f.sha256).length
+};
+if (summary.shared !== listed.size || summary.total !== 40 || pair.pypi.files.some(f=>f.yanked))
+  throw Error("Review the two file lists before redrawing the banner.");
+
+function paint({ dark, social, zh, mobile, summary }) {
   const W = mobile ? 428 : social ? 1280 : 1000,
-    H = mobile ? 207 : social ? 640 : 312;
+    H = mobile ? 230 : social ? 640 : 342;
   const ctx = document.querySelector("canvas").getContext("2d");
   const ratio = social ? 1 : mobile ? 3 : 2;
   ctx.canvas.width = W * ratio;
@@ -41,13 +52,13 @@ function paint({ dark, social, zh, mobile }) {
   }
   const ink = dark ? "#fafaff" : "#151331";
   const copy = dark ? "#c2c2dc" : "#484660";
-  const ground = dark ? "#111120" : "#f5f5fe";
+  const ground = dark ? "#13132a" : "#f5f6fe";
   ctx.fillStyle = ground;
   ctx.fillRect(0, 0, W, H);
   const s = mobile ? 0.575 : social ? 1.42 : 1;
-  const x = mobile ? 329 : social ? 985 : 784,
-    y = mobile ? 102 : social ? 315 : 155;
-  const size = mobile ? 207 : social ? 596 : 348;
+  const x = mobile ? 336 : social ? 985 : 784,
+    y = mobile ? 113 : social ? 315 : 170;
+  const size = mobile ? 199 : social ? 585 : 373;
   {
     glow(
       x - 85 * s,
@@ -142,72 +153,65 @@ function paint({ dark, social, zh, mobile }) {
     ctx.letterSpacing = tracking + "px";
     ctx.fillText(value, x, y);
   }
-  const titleSize = mobile ? 36 : social ? 94 : 76;
-  const titleY = mobile ? 63 : social ? 302 : 126;
+  const titleSize = mobile ? 36 : social ? 96 : 73;
+  const titleY = mobile ? 55 : social ? 213 : 99;
   type("WheelWindow", left - 2, titleY, titleSize, 700, ink, -0.048 * titleSize);
   const lines = zh
-    ? mobile
-      ? ["发布前检查缺失的", "Python wheel"]
-      : ["发布前，找出缺失的 Python wheel"]
-    : mobile || social
-      ? ["Catch missing Python wheels", "before you publish."]
-      : ["Catch missing Python wheels before you publish."];
-  const subSize = mobile ? 15.4 : social ? (zh ? 31 : 34) : zh ? 23 : 21.6;
-  const subY = titleY + (mobile ? 32 : social ? 75 : 48);
-  lines.forEach((line, i) =>
-    type(
-      line,
-      left,
-      subY + i * (mobile ? 23 : 46),
-      subSize,
-      zh ? 500 : 490,
-      copy,
-      zh ? 0 : -0.023 * subSize,
-      zh,
-    ),
-  );
+    ? mobile ? ["GitHub 和 PyPI 的", "发行文件一致吗？"] : ["GitHub 和 PyPI 的发行文件一致吗？"]
+    : mobile ? ["Do GitHub and PyPI", "list the same files?"] : ["Do GitHub and PyPI list the same files?"];
+  const subSize = mobile ? 16 : social ? 31 : zh ? 23 : 24;
+  lines.forEach((line, i) => type(line, left, titleY + (mobile ? 28 : social ? 59 : 44)
+      + i * 22, subSize, zh ? 500 : 490, copy, zh ? 0 : -0.023 * subSize, zh));
+
+  // A pair of aligned strips. Each pair of marks represents one real filename.
+  const top = mobile ? 144 : social ? 381 : 209;
+  const unit = mobile ? 13 : social ? 23 : 17;
+  const x0 = left + (mobile ? 77 : social ? 160 : 119);
+  const dx = mobile ? 3.65 : social ? 11 : 8.25;
+  const h = mobile ? 13 : social ? 22 : 17;
+  const gap = mobile ? 1.1 : social ? 3 : 2.3;
+  const full = dark ? "#53d6b2" : "#0c997d";
+  const diff = dark ? "#ff8a9f" : "#d94b69";
+  const action = dark ? "#bab4ff" : "#5145cd";
+  type(summary.name, left, top, unit, 660, ink, -unit * 0.02);
   if (!social) {
-    const label = mobile
-      ? zh
-        ? "对比 PyPI"
-        : "Compare PyPI"
-      : zh
-        ? "对比 PyPI 版本"
-        : "Compare PyPI releases";
-    const ctaY = mobile ? 139 : 211;
-    const height = mobile ? 39 : 47;
-    const ctaSize = mobile ? 15 : 18;
-    const cw = mobile ? (zh ? 123 : 155) : zh ? 186 : 258;
-    const fg = dark ? "#141129" : "#ffffff";
-    ctx.fillStyle = dark ? "#ffffff" : "#5b45e4";
-    ctx.beginPath();
-    ctx.roundRect(left, ctaY, cw, height, mobile ? 9 : 11);
-    ctx.fill();
-    type(
-      label,
-      left + (mobile ? 14 : 19),
-      ctaY + height / 2 + (zh ? 0.35 : 0.34) * ctaSize,
-      ctaSize,
-      zh ? 600 : 630,
-      fg,
-      -0.013 * ctaSize,
-      zh,
-    );
+    const label = zh ? "查看核对结果" : "Inspect files";
+    const end = x0 + dx * summary.total - gap;
+    ctx.textAlign = "right";
+    type(label, end - unit * 1.1, top, unit * .95, zh ? 550 : 630, action, 0, zh);
+    ctx.textAlign = "left";
     ctx.save();
-    ctx.translate(left + cw - (mobile ? 20 : 24), ctaY + height / 2);
-    ctx.scale(mobile ? 0.89 : 1, mobile ? 0.89 : 1);
-    ctx.strokeStyle = fg;
+    ctx.translate(end - unit * .4, top - unit * .36);
+    ctx.scale(unit / 17, unit / 17);
+    ctx.strokeStyle = action;
     ctx.lineWidth = 1.8;
-    ctx.lineJoin = "round";
-    ctx.lineCap = "round";
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(-5, 5);
-    ctx.lineTo(5, -5);
-    ctx.moveTo(-4, -5);
-    ctx.lineTo(5, -5);
-    ctx.lineTo(5, 4);
+    ctx.moveTo(-5, 5); ctx.lineTo(5, -5);
+    ctx.moveTo(-4, -5); ctx.lineTo(5, -5); ctx.lineTo(5, 4);
     ctx.stroke();
     ctx.restore();
+  }
+  for (const [i, channel, n] of [[0,"GitHub",summary.total],[1,"PyPI",summary.shared]]) {
+    const y = top + (mobile ? 24 : social ? 53 : 38) + i * (mobile ? 22 : social ? 41 : 30);
+    type(channel, left, y, unit, 540, copy, -unit*.023);
+    type(String(n), left+(mobile ? 49 : social ? 100 : 76), y, unit, 670, ink);
+    for (let j=0; j<summary.total; j++) {
+      const x = x0 + j * dx;
+      const y0 = y - h*.84;
+      const present = j<n;
+      const tone = j<summary.shared ? full : diff;
+      ctx.beginPath();
+      ctx.roundRect(x,y0,dx-gap,h,mobile ? 0.8:1.55);
+      if (present) {
+        ctx.fillStyle=tone;
+        ctx.fill();
+      } else {
+        ctx.strokeStyle=tone;
+        ctx.lineWidth=mobile ? 0.7:1.1;
+        ctx.stroke();
+      }
+    }
   }
   ctx.restore();
   return ctx.canvas.toDataURL("image/png").split(",")[1];
@@ -234,7 +238,7 @@ function paint({ dark, social, zh, mobile }) {
       .toFile(path.join(output, "dial.webp"));
     if (process.argv.includes("--dial-only")) return;
     async function save(name, options) {
-      const body = Buffer.from(await page.evaluate(paint, options), "base64");
+      const body = Buffer.from(await page.evaluate(paint, {...options,summary}), "base64");
       const raw = sharp(body);
       const detail = await (
         options.social

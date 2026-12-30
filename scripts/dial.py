@@ -7,7 +7,7 @@ from pathlib import Path
 import bpy
 from mathutils import Quaternion, Vector
 
-options = sys.argv[sys.argv.index("--") + 1:]
+options = sys.argv[sys.argv.index("--") + 1 :]
 out = Path(options[0]).resolve()
 width = int(options[1]) if len(options) > 1 else 1440
 samples = int(options[2]) if len(options) > 2 else 72
@@ -123,8 +123,18 @@ def mesh(name, vertices, polys, surfaces, bevel=0, face_ids=None, lip=False):
 
 
 def ring(
-    name, outer, inner, z, thick, face, bevel=0.015, side=None, lip=None,
-    angle=0, span=tau, shift=(0, 0, 0),
+    name,
+    outer,
+    inner,
+    z,
+    thick,
+    face,
+    bevel=0.015,
+    side=None,
+    lip=None,
+    angle=0,
+    span=tau,
+    shift=(0, 0, 0),
 ):
     n = max(10, round(span * 48))
     loop = span > tau - 0.0001
@@ -174,7 +184,7 @@ def etch(name, coords, material, radius=0.008):
     curve.bevel_resolution = 2
     spl = curve.splines.new("POLY")
     spl.points.add(len(coords) - 1)
-    for p, co in zip(spl.points, coords):
+    for p, co in zip(spl.points, coords, strict=True):
         p.co = (*co, 1)
     curve.materials.append(material)
     ob = bpy.data.objects.new(name, curve)
@@ -238,6 +248,7 @@ cylinder("Core", 0.423, 0.27, 0.208, smoke, 0.04)
 cylinder("Center", 0.395, 0.471, 0.088, navy, 0.036)
 ring("Index", 0.343, 0.337, 0.558, 0.002, edge, 0.0005)
 
+
 # Lift a single key above its socket to reveal the missing segment.
 def make_key(i):
     a = i * tau / 8 + 0.181
@@ -252,12 +263,30 @@ def make_key(i):
     outline = turq if lifted else edge
     ring("Pad", 1.362, 0.586, 0.208, 0.065, navy, 0.013, angle=a, span=tau / 8 - 0.067)
     ring(
-        "Key", 1.455, 0.565, 0.277, 0.301, face, 0.034, pine if lifted else indigo,
-        lip=outline, angle=a, span=tau / 8 - 0.047, shift=off,
+        "Key",
+        1.455,
+        0.565,
+        0.277,
+        0.301,
+        face,
+        0.034,
+        pine if lifted else indigo,
+        lip=outline,
+        angle=a,
+        span=tau / 8 - 0.047,
+        shift=off,
     )
     ring(
-        "Face engraving", 1.36, 1.351, 0.5778, 0.0015, outline, 0.0003,
-        angle=a, span=tau / 8 - 0.154, shift=off,
+        "Face engraving",
+        1.36,
+        1.351,
+        0.5778,
+        0.0015,
+        outline,
+        0.0003,
+        angle=a,
+        span=tau / 8 - 0.154,
+        shift=off,
     )
     for j in range(-4, 5):
         theta = a + j * 0.065

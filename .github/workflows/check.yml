@@ -67,6 +67,9 @@ jobs:
           python scripts/check_preview.py
           python scripts/build_site.py --check --offline WheelWindow-offline.html
           python scripts/build_trials.py --check
+          python scripts/build_files.py --check
+          node scripts/check_files.cjs
+          node scripts/coverage.cjs --check
       - name: Check release with the local action
         uses: ./
         id: audit
@@ -93,6 +96,40 @@ jobs:
           test "$READY" = true
           test "$PASSED" = false
           test "$MISSING" = 3
+      - name: Prepare the frozen lxml listings without downloading packages
+        shell: python
+        run: |
+          import json, os, pathlib
+          pair = json.loads(pathlib.Path("src/wheelwindow/samples/channels/lxml-6.2.1.json").read_text())
+          for site in ("pypi", "github"):
+              path = pathlib.Path(os.environ["RUNNER_TEMP"]) / (site + ".json")
+              path.write_text(json.dumps(pair[site]))
+      - name: Catch a digest difference despite full coverage of the requested target
+        uses: ./
+        id: channels
+        with:
+          source: ${{ runner.temp }}/pypi.json
+          github-snapshot: ${{ runner.temp }}/github.json
+          targets: 3.10@manylinux_2_28_i686
+          mode: warn
+          offline: 'true'
+      - name: Verify independent judgments and the downloadable reports
+        env:
+          COVERAGE: ${{ steps.channels.outputs.check-passed }}
+          MATCHED: ${{ steps.channels.outputs.reconciled }}
+          PASSED: ${{ steps.channels.outputs.passed }}
+          DIFFERENT: ${{ steps.channels.outputs.mismatch }}
+          ATTEMPTS: ${{ steps.channels.outputs.attempts }}
+          RESULT: ${{ steps.channels.outputs.reconciliation }}
+          OFFLINE: ${{ steps.channels.outputs.reconciliation-html }}
+        run: |
+          test "$COVERAGE" = true
+          test "$MATCHED" = false
+          test "$PASSED" = false
+          test "$DIFFERENT" = 1
+          test "$ATTEMPTS" = 1
+          test -s "$RESULT"
+          grep -q "connect-src 'none'" "$OFFLINE"
       - name: Positive and negative handoff tests
         run: python scripts/acceptance.py dist "${{ steps.audit.outputs.receipt }}"
       - name: Print digests for independent release verification
@@ -111,3 +148,5 @@ jobs:
             ${{ steps.audit.outputs.receipt }}
             ${{ steps.audit.outputs.report }}
             ${{ steps.audit.outputs.html }}
+            ${{ steps.channels.outputs.reconciliation }}
+            ${{ steps.channels.outputs.reconciliation-html }}

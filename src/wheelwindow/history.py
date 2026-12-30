@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from datetime import timedelta
 
@@ -16,6 +17,29 @@ from .sources import fetch_index, load
 from .targets import Target
 
 MAX_HISTORY = 24
+
+# An old source archive can contain another dash *inside* the version. A
+# rightmost split then makes part of the version look like the project name.
+_LEGACY_SOURCE = re.compile(
+    r"(?P<name>[a-z0-9_.-]+)-(?P<raw>"
+    r"(?P<base>\d+(?:\.\d+)+)(?:\.post|(?P<dev>-dev))?-\d+|\d{4}-\d\d-\d\d"
+    r")\.(?:tar\.gz|zip)",
+    re.ASCII | re.IGNORECASE,
+)
+
+
+def _ambiguous_version(filename: str, project: str, listed: set[str]) -> Version | None:
+    """Identify a version to withhold, never a file to accept."""
+    old = _LEGACY_SOURCE.fullmatch(filename)
+    error = "Unexpected package in index"
+    require(old and canonicalize_name(old["name"], validate=True) == project, error)
+    if old["raw"] in listed:
+        # A dashed date isn't a PEP 440 version and cannot be selected.
+        return Version(old["raw"]) if old["base"] else None
+    # Some publishers used a numeric rebuild suffix on the base release.
+    # Require that exact base in the same listing. Never guess a dev release.
+    require(old["base"] in listed and not old["dev"], error)
+    return Version(old["base"])
 
 
 def _from_index(
@@ -32,15 +56,28 @@ def _from_index(
             f"Choose up to {MAX_HISTORY} distinct versions",
         )
     groups: dict[Version, list[dict]] = defaultdict(list)
+    index = fetch_index(name)
+    versions_list = index.get("versions", [])
+    require(
+        isinstance(versions_list, list) and all(isinstance(v, str) for v in versions_list),
+        "Invalid index version list",
+    )
+    listed = set(versions_list)
+    ambiguous: set[Version] = set()
     skipped = 0
-    for row in fetch_index(name)["files"]:
+    for row in index["files"]:
         try:
             package, version, _ = identity(row["filename"])
         except ValueError:
             # Older projects may include eggs, installers or pre-standard names.
             skipped += 1
             continue
-        require(package == name, "Unexpected package in index")
+        if package != name:
+            old = _ambiguous_version(row["filename"], name, listed)
+            if old is not None:
+                ambiguous.add(old)
+            skipped += 1
+            continue
         if selected is not None:
             if version not in selected:
                 continue
@@ -48,10 +85,14 @@ def _from_index(
             continue
         groups[version].append(row)
     if not selected:
-        selected = sorted(groups)[-count:]
+        selected = sorted(groups.keys() | {v for v in ambiguous if not v.is_prerelease})[-count:]
     require(selected, "No indexed stable versions with recognized files")
     result = []
     for v in selected:
+        require(
+            v not in ambiguous,
+            f"{name}=={v} has an ambiguous source filename. Inspect its file list on PyPI.",
+        )
         require(v in groups, f"No recognized files for {name}=={v}")
         files = []
         for row in groups[v]:
@@ -270,7 +311,7 @@ def format_history(result: dict, *, markdown: bool = False) -> str:
     if result["skipped_index_filenames"]:
         lines += [
             "",
-            f"Unrecognized filenames across the index: {result['skipped_index_filenames']}.",
+            f"Skipped filenames across the index: {result['skipped_index_filenames']}.",
         ]
     lines += [
         "",

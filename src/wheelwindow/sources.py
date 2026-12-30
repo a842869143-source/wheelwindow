@@ -9,6 +9,7 @@ import re
 import time
 import zlib
 from email.parser import BytesHeaderParser
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
@@ -106,13 +107,17 @@ def _request(url: str, accept: str, label: str) -> dict:
     for attempt in range(3):
         try:
             with client.open(request, timeout=18) as response:
+                require(response.status == 200, f"Incomplete PyPI response for {label}")
                 if response.headers.get("Content-Encoding") == "gzip":
                     with gzip.GzipFile(fileobj=response) as stream:
                         return decode(stream.read(MAX_JSON + 1))
                 return decode(response.read(MAX_JSON + 1))
         except HTTPError as exc:
+            exc.close()
             if exc.code not in (500, 502, 503, 504) or attempt == 2:
                 raise ValueError(f"PyPI HTTP {exc.code} for {label}") from exc
+        except HTTPException as exc:
+            raise ValueError(f"Incomplete PyPI response for {label}") from exc
         except (gzip.BadGzipFile, EOFError, zlib.error) as exc:
             raise ValueError(f"Invalid compressed PyPI response for {label}") from exc
         except (TimeoutError, URLError) as exc:

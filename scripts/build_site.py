@@ -12,6 +12,7 @@ import wheelwindow
 from wheelwindow.examples import CASES, demo
 from wheelwindow.render import html
 from wheelwindow.targets import (
+    BROWSER_PLATFORMS,
     PLATFORMS,
     PYTHONS,
     higher_platforms,
@@ -33,7 +34,7 @@ def catalog() -> dict:
         for name in examples
         for target in target_lines(ROOT / "examples/targets" / f"{name}.txt", name)
     }
-    systems = (*PLATFORMS, *sorted(extra.difference(PLATFORMS)))
+    systems = (*BROWSER_PLATFORMS, *sorted(extra.difference(BROWSER_PLATFORMS)))
     models = {}
     for py in BROWSER_PYTHONS:
         sample = parse_target(py + "@win_amd64")
@@ -62,7 +63,9 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Check for a stale site")
     args = parser.parse_args()
     data = json.dumps(catalog(), separators=(",", ":"))
-    core = (ROOT / "scripts/preview.js").read_text("utf8")
+    core = "\n".join(
+        (ROOT / "scripts" / file).read_text("utf8") for file in ("preview.js", "metadata.js")
+    )
     ui = (ROOT / "scripts/web_query.js").read_text("utf8").replace("/*CATALOG*/", data)
     reports = [demo(case) for case in CASES]
     # Serve type and social art only on Pages. Exported reports are self-contained.
@@ -90,7 +93,9 @@ def main() -> None:
         path.write_text(page, encoding="utf8", newline="\n")
     if args.offline:
         args.offline.write_text(html(reports), encoding="utf8", newline="\n")
-    print(f"{len(reports)} replays, {len(BROWSER_PYTHONS) * len(PLATFORMS)} default preview targets")
+    print(
+        f"{len(reports)} replays, {len(BROWSER_PYTHONS) * len(PLATFORMS)} default preview targets"
+    )
 
 
 if __name__ == "__main__":

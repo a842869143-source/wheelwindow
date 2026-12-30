@@ -80,14 +80,32 @@ function historyIndex(catalog) {
     require(labels.length >= 1 && labels.length <= 48 && new Set(labels).size === labels.length, "targets");
     return labels;
   }
-  function identify(filename, project) {
-    if (typeof filename !== "string" || !/^[a-z0-9][a-z0-9_.!+-]{0,510}$/i.test(filename)) return null;
+  // History can count unsupported old files as skipped. In a release inventory
+  // a malformed wheel is a hard error, even in a multi-package repository.
+  function identify(filename, project, strict = false) {
+    const wheel = typeof filename === "string" && filename.endsWith(".whl");
+    function invalid() {
+      require(!strict || !wheel);
+      return null;
+    }
+    if (typeof filename !== "string" || !/^[a-z0-9][a-z0-9_.!+-]{0,510}$/i.test(filename))
+      return invalid();
     let name, text;
-    if (filename.endsWith(".whl")) {
+    if (wheel) {
       const sections = filename.slice(0, -4).split("-");
       if (![5, 6].includes(sections.length) || (sections.length === 6 && !/^\d/.test(sections[2])))
-        return null;
+        return invalid();
       [name, text] = sections;
+      if (strict) {
+        require(/^[\w.]+$/.test(name) && !name.includes("__"));
+        const [py, abi, os] = sections.slice(-3).map((axis) => axis.split("."));
+        require(
+          py.length * abi.length * os.length <= 512 &&
+          py.every((tag) => /^[a-z_]\w*$/i.test(tag)) &&
+          abi.every((tag) => /^\w+$/.test(tag)) &&
+          os.every((tag) => /^\w+$/.test(tag))
+        );
+      }
     } else if (/\.(tar\.gz|zip)$/.test(filename)) {
       const stem = filename.replace(/\.(tar\.gz|zip)$/, "");
       const separator = stem.lastIndexOf("-");
@@ -96,22 +114,50 @@ function historyIndex(catalog) {
       text = stem.slice(separator + 1);
     } else return null;
     const v = version(text);
-    if (!v) return null;
-    require(preview.normalize(name) === project);
-    return v;
+    if (!v) return invalid();
+    let canonical;
+    try {
+      canonical = preview.normalize(name);
+    } catch (error) {
+      if (strict) return invalid();
+      throw error;
+    }
+    require(project === null || canonical === project);
+    return strict || project === null ? { ...v, project: canonical } : v;
+  }
+  // Keep this exception inside history grouping. The index can corroborate an
+  // old archive name, but never turn it into evidence for a guessed release.
+  function ambiguousSource(filename, project, listed) {
+    if (
+      typeof filename !== "string" ||
+      filename.length > 511 ||
+      !(filename.endsWith(".zip") || filename.endsWith(".tar.gz"))
+    ) return null;
+    const old = filename.match(
+      /^([a-z0-9_.-]+)-((\d+(?:\.\d+)+)(\.post|-dev)?-\d+|\d{4}-\d\d-\d\d)\.(?:tar\.gz|zip)$/i
+    );
+    if (!old || preview.normalize(old[1]) !== project) return null;
+    const [, , raw, base, kind] = old;
+    if (listed.has(raw)) return raw;
+    require(listed.has(base) && kind?.toLowerCase() !== "-dev");
+    return base;
   }
   function group(index, project) {
     require(index && preview.normalize(index.name) === project && Array.isArray(index.files));
+    const versions = index.versions === undefined ? [] : index.versions;
+    require(Array.isArray(versions) && versions.every((v) => typeof v === "string"));
+    const listed = new Set(versions);
     const groups = new Map();
     let skipped = 0;
     for (const file of index.files) {
-      const v = identify(file?.filename, project);
-      if (!v) {
-        skipped++;
-        continue;
-      }
+      const old = ambiguousSource(file?.filename, project, listed);
+      const v = old ? version(old) : identify(file?.filename, project);
+      if (!v || old) skipped++;
+      if (!v) continue;
       if (!groups.has(v.key)) groups.set(v.key, { v, files: [] });
-      groups.get(v.key).files.push(file);
+      const release = groups.get(v.key);
+      if (old) release.ambiguous = true;
+      else release.files.push(file);
     }
     return { groups, skipped, project };
   }
@@ -129,6 +175,7 @@ function historyIndex(catalog) {
     let tags = 0;
     for (const v of versions) {
       require(groups.has(v.key), "absent");
+      require(!groups.get(v.key).ambiguous, "legacy");
       const raw = groups.get(v.key).files;
       require(raw.length <= 4096);
       const urls = raw.map((f) => {
@@ -230,5 +277,7 @@ function historyIndex(catalog) {
     }
     return result;
   }
-  return { normalize: preview.normalize, selection, targets, group, measure, compareSnapshots };
+  return {
+    normalize: preview.normalize, version, identify, selection, targets, group, measure, compareSnapshots,
+  };
 }

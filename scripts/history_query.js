@@ -20,8 +20,30 @@
     ["macOS", "12.0", "macosx_12_0_x86_64", "macosx_12_0_arm64"],
     ["Windows", "", "win_amd64", "win_arm64"],
   ];
-  const profile = $("pythonTag");
-  for (const py of Object.keys(catalog.pythons)) profile.add(new Option(py, py));
+  const profile = $("pythonTag"),
+    listPython = $("listPython"),
+    listPlatform = $("listPlatform");
+  for (const py of Object.keys(catalog.pythons)) {
+    profile.add(new Option(py, py));
+    listPython.add(new Option(py, py));
+  }
+  const platformNames = Object.keys(catalog.platforms).sort(new Intl.Collator("en", { numeric: true }).compare);
+  for (const [prefix, family] of [
+    ["manylinux", "Linux · glibc"],
+    ["musllinux", "Linux · musl"],
+    ["macosx", "macOS"],
+    ["win", "Windows"],
+  ]) {
+    const group = el("optgroup");
+    group.label = family;
+    for (const os of platformNames) {
+      if (!os.startsWith(prefix)) continue;
+      const option = new Option(label("3.12@" + os, true)[0], os);
+      option.title = os;
+      group.append(option);
+    }
+    listPlatform.append(group);
+  }
   const checks = [];
   for (const [os, floor, x64, arm] of systems) {
     const line = el("div", null, "system-row"),
@@ -54,19 +76,64 @@
     $("advancedTargets").hidden = !advanced;
     $("quickMode").setAttribute("aria-pressed", String(!advanced));
     $("listMode").setAttribute("aria-pressed", String(advanced));
+    if (advanced) describeList();
   }
   $("common").onclick = () => pick(common);
   $("pickAll").onclick = () => pick(checks.map((b) => b.value));
   $("quickMode").onclick = () => mode(false);
+  const list = $("labels");
   let edited = false;
-  $("labels").oninput = () => {
+  const selectedTarget = () => listPlatform.value && listPython.value + "@" + listPlatform.value;
+  const separator = () => (list.value && !list.value.endsWith("\n") ? "\n" : "");
+  function describeList(added = false) {
+    const rows = list.value.split("\n").map((line) => line.split("#", 1)[0].trim()).filter(Boolean);
+    const target = selectedTarget();
+    let message = target || t("Combine Python versions and platforms.", "可组合不同的 Python 版本和平台。");
+    let warn = false;
+    if (added) {
+      message = t("Added ", "已添加 ") + target;
+    } else if (rows.length > 48) {
+      message = t("Remove targets to stay within 48.", "请删减到 48 个环境以内。");
+      warn = true;
+    } else if (new Set(rows).size !== rows.length) {
+      message = t("Remove duplicate targets before comparing.", "请先删除清单中的重复环境。");
+      warn = true;
+    } else if (rows.includes(target)) {
+      message = t("Already on the list.", "清单中已有这个环境。");
+      warn = true;
+    } else if (rows.length === 48) {
+      message = t("List full. Remove a target to add another.", "已满 48 个环境，请先删除一项。");
+      warn = true;
+    } else if (target && list.value.length + separator().length + target.length > list.maxLength) {
+      message = t("Shorten comments before adding a target.", "请缩短注释再添加环境。");
+      warn = true;
+    }
+    $("addTarget").disabled = !target || warn || added;
+    const feedback = $("targetFeedback"), count = rows.length + " / 48";
+    // Avoid announcing the same status on each keystroke in the textarea.
+    if (feedback.textContent !== message) feedback.textContent = message;
+    feedback.className = warn ? "warning" : added ? "added" : "";
+    if ($("targetCount").textContent !== count) $("targetCount").textContent = count;
+  }
+  listPython.onchange = listPlatform.onchange = () => describeList();
+  list.oninput = () => {
     edited = true;
+    describeList();
+  };
+  $("addTarget").onclick = () => {
+    // Preserve comments, project bindings and the user's ordering.
+    list.value += separator() + selectedTarget();
+    list.scrollTop = list.scrollHeight;
+    edited = true;
+    describeList(true);
+    listPlatform.focus({ preventScroll: true });
   };
   $("listMode").onclick = () => {
-    if (!edited && $("advancedTargets").hidden) $("labels").value = picked().join("\n");
+    if (!edited && $("advancedTargets").hidden) {
+      list.value = picked().join("\n");
+      listPython.value = profile.value;
+    }
     mode(true);
-    $("labels").focus();
-    $("labels").select();
   };
 
   let cache, pending, focus, refresh;
@@ -117,7 +184,8 @@
     }
     const advanced = targets.length > 0 && (!simple || picked().join() !== targets.join());
     edited = advanced;
-    $("labels").value = targets.join("\n");
+    list.value = targets.join("\n");
+    listPython.value = Object.hasOwn(catalog.pythons, py) ? py : profile.value;
     mode(advanced);
     focus = options;
     refresh = !!options.refresh;
@@ -160,32 +228,9 @@
   $("library").querySelector(".rail-content").prepend(last);
 
   async function read(project, signal) {
-    const response = await fetch("https://pypi.org/simple/" + project + "/", {
-      headers: { Accept: "application/vnd.pypi.simple.v1+json" },
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      redirect: "error",
-      signal,
+    const {data: obj} = await readMetadata("https://pypi.org/simple/" + project + "/", signal, {
+      accept: "application/vnd.pypi.simple.v1+json",
     });
-    if (!response.ok) throw Error(response.status === 404 ? "unknown" : "network");
-    if (!response.headers.get("Content-Type")?.includes("json")) throw Error("format");
-    const reader = response.body.getReader(),
-      decoder = new TextDecoder("utf-8", { fatal: true });
-    let size = 0,
-      text = "";
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > 24 * 1024 * 1024) throw Error("large");
-      text += decoder.decode(value, { stream: true });
-    }
-    let obj;
-    try {
-      obj = JSON.parse(text + decoder.decode());
-    } catch {
-      throw Error("format");
-    }
     const grouped = index.group(obj, project);
     grouped.readAt = new Date().toISOString().slice(0, 19).replace("T", " ");
     return grouped;
@@ -217,6 +262,10 @@
       absent: t(
         "At least one version has no recognized files. Check the list or use recent releases.",
         "有版本没有可识别的发行文件，请核对版本号或选择最近的稳定版。"
+      ),
+      legacy: t(
+        "An old source filename is ambiguous. Check the file list on PyPI or select other versions.",
+        "所选版本含有无法确认归属的旧源码包，请到 PyPI 核对文件清单，或选择其他版本。"
       ),
       spec: t(
         "The Python requirement needs the full CLI. No partial results are shown.",
@@ -409,6 +458,7 @@
       head: q.get("head"),
       changed: q.get("changed") === "1",
       wait: query.get("wait") === "1",
+      problems: query.get("problems") === "1",
     });
   }
   if (firstHash.startsWith("#pypi?")) prefill(firstHash);

@@ -1,4 +1,4 @@
-"""Command line. Network access is opt-in through explicit PyPI inputs."""
+"""Command line. Network access requires explicit PyPI or GitHub inputs."""
 
 from __future__ import annotations
 
@@ -8,10 +8,11 @@ from pathlib import Path
 
 from . import __version__, budget, render
 from .changes import changes, format_changes
+from .channels import fetch_github, format_reconciliation, reconcile
 from .engine import Options, check
-from .examples import CASES, demo
+from .examples import CASES, FILE_CASES, demo, file_demo
 from .history import format_history, history, read_history
-from .model import require, timestamp
+from .model import Release, require, timestamp
 from .plan import plan
 from .sources import json_text, load, load_json
 from .targets import Target, discover, host, target_lines, targets
@@ -22,7 +23,9 @@ SOURCE = "dist directory, snapshot JSON or pypi:project==version"
 def outputs(p: argparse.ArgumentParser) -> None:
     for key, label in (("json", "JSON"), ("markdown", "GitHub Markdown"), ("html", "offline HTML")):
         p.add_argument(f"--{key}", metavar="FILE", help=f"Write {label}. Use - for stdout")
-    p.add_argument("--all", action="store_true", help="Print even unchanged targets")
+    p.add_argument(
+        "--all", action="store_true", help="Print even unchanged targets or matching files"
+    )
 
 
 def selection(audit: argparse.ArgumentParser) -> None:
@@ -47,7 +50,20 @@ def selection(audit: argparse.ArgumentParser) -> None:
 
 
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="wheelwindow", description="Audit Python wheel releases.")
+    root = argparse.ArgumentParser(
+        prog="wheelwindow",
+        description="Check Python wheel coverage, file integrity and release timing.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Try offline\n"
+            "  wheelwindow demo files --html files.html\n"
+            "  wheelwindow demo delay --html replay.html\n"
+            "  wheelwindow check dist/ --target 3.13@win_amd64 --offline\n\n"
+            "Public metadata\n"
+            "  wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-v3.8.14\n"
+            "  wheelwindow history pypi:pandas --last 3 --target 3.12@win_amd64\n"
+        ),
+    )
     root.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = root.add_subparsers(dest="command", required=True)
     audit = commands.add_parser("check", help="Check a build or a published release")
@@ -116,6 +132,27 @@ def parser() -> argparse.ArgumentParser:
     diff.add_argument("--offline", action="store_true", help="Reject network inputs")
     diff.add_argument("--json", metavar="FILE", help="Write file changes. Use - for stdout")
     diff.add_argument("--markdown", metavar="FILE", help="Write Markdown. Use - for stdout")
+    pair = commands.add_parser(
+        "reconcile", help="Compare public GitHub Release assets with PyPI filenames and SHA-256"
+    )
+    pair.add_argument("source", help="pypi:project==version or a saved PyPI snapshot")
+    github = pair.add_mutually_exclusive_group(required=True)
+    github.add_argument("--github", metavar="OWNER/REPO", help="Public repository, requires --tag")
+    github.add_argument("--github-snapshot", type=Path, metavar="FILE", help="Saved GitHub JSON")
+    pair.add_argument("--tag", help="Exact GitHub release tag, e.g. v1.2.3")
+    pair.add_argument(
+        "--allow-github-only",
+        action="append",
+        default=[],
+        metavar="FILENAME",
+        help="Allow one exact distribution listed only on GitHub. Repeatable",
+    )
+    pair.add_argument("--offline", action="store_true", help="Require two saved snapshots")
+    pair.add_argument(
+        "--save-github", metavar="FILE", help="Save GitHub inventory. Use - for stdout"
+    )
+    pair.add_argument("--save-pypi", metavar="FILE", help="Save PyPI snapshot. Use - for stdout")
+    outputs(pair)
     snapshot = commands.add_parser("snapshot", help="Save an exact, portable file inventory")
     snapshot.add_argument("source", help=SOURCE)
     snapshot.add_argument("--offline", action="store_true", help="Reject pypi: sources")
@@ -123,7 +160,13 @@ def parser() -> argparse.ArgumentParser:
     machine = commands.add_parser("host", help="Export Python version and installer tags only")
     machine.add_argument("-o", "--out", default="-", metavar="FILE")
     example = commands.add_parser("demo", help="Replay a known outcome offline")
-    example.add_argument("case", choices=tuple(CASES), default="delay", nargs="?")
+    example.add_argument(
+        "case",
+        choices=(*CASES, *FILE_CASES),
+        default="delay",
+        nargs="?",
+        help="File checks: files (missing), digest (different hash), synced (all match). Other cases replay uploads.",
+    )
     outputs(example)
     return root
 
@@ -135,7 +178,8 @@ def selected_targets(args: argparse.Namespace, project: str) -> list[Target]:
     return targets(labels, [load_json(path) for path in args.host])
 
 
-def evaluate(args: argparse.Namespace) -> dict:
+def prepare_check(args: argparse.Namespace) -> tuple[str, Release | None, Release | None]:
+    """Resolve the candidate and load the comparison inputs once, even for CI polling."""
     built = load(args.built, offline=args.offline) if args.built else None
     if built:
         require(built.origin == "dist", "--built requires a build directory or receipt")
@@ -143,8 +187,18 @@ def evaluate(args: argparse.Namespace) -> dict:
     if source == "pypi:from-build":
         require(built, "pypi:from-build requires --built")
         source = f"pypi:{built.project}=={built.version}"
-    release = load(source, offline=args.offline)
     base = load(args.base, offline=args.offline) if args.base else None
+    return source, base, built
+
+
+def evaluate(args: argparse.Namespace) -> dict:
+    source, base, built = prepare_check(args)
+    return evaluate_release(args, load(source, offline=args.offline), base, built)
+
+
+def evaluate_release(
+    args: argparse.Namespace, release: Release, base: Release | None, built: Release | None
+) -> dict:
     explicit = bool(args.target or args.targets or args.host)
     selected = (
         selected_targets(args, release.project)
@@ -183,11 +237,16 @@ def emit(path: str, value: str) -> None:
 
 def validate_paths(args: argparse.Namespace) -> None:
     inputs = [getattr(args, key, None) for key in ("source", "base", "built", "targets")]
+    inputs.append(getattr(args, "github_snapshot", None))
     inputs.extend(getattr(args, "host", []))
     inputs.extend(getattr(args, "sources", []))
-    paths = {Path(x).resolve() for x in inputs if x and not str(x).startswith("pypi:")}
+    paths = {
+        Path(x).resolve()
+        for x in inputs
+        if x and not (isinstance(x, str) and x.startswith("pypi:"))
+    }
     seen = set()
-    for key in ("out", "json", "markdown", "html"):
+    for key in ("out", "json", "markdown", "html", "save_github", "save_pypi"):
         path = getattr(args, key, None)
         if not path:
             continue
@@ -200,6 +259,47 @@ def validate_paths(args: argparse.Namespace) -> None:
                 "Refusing to write a report over a distribution",
             )
         seen.add(output)
+
+
+def compare_channels(args: argparse.Namespace) -> int:
+    if args.github_snapshot is None:
+        require(not args.offline, "Offline mode needs --github-snapshot instead of --github")
+        require(args.tag, "Use --tag with --github")
+    else:
+        require(args.tag is None, "A GitHub snapshot already specifies a tag")
+        require(not args.save_github, "Use --save-github with --github")
+    release = (
+        load(args.source, offline=args.offline)
+        if args.source.startswith("pypi:")
+        else Release.from_dict(load_json(Path(args.source)))
+    )
+    require(release.origin == "pypi", "Use a PyPI snapshot or an exact pypi:project==version")
+    github = (
+        load_json(args.github_snapshot)
+        if args.github_snapshot is not None
+        else fetch_github(args.github, args.tag)
+    )
+    result = reconcile(release, github, allow_github_only=args.allow_github_only)
+    if args.save_github:
+        emit(args.save_github, json_text(github))
+    if args.save_pypi:
+        emit(args.save_pypi, json_text(release.as_dict()))
+    write_comparison(args, result)
+    return 0 if result["summary"]["passed"] else 1
+
+
+def write_comparison(args: argparse.Namespace, result: dict) -> None:
+    if args.json:
+        emit(args.json, json_text(result))
+    if args.markdown:
+        emit(args.markdown, format_reconciliation(result, markdown=True, all_files=args.all))
+    if args.html:
+        from .channels_view import html
+
+        emit(args.html, html(result))
+    destinations = ("save_github", "save_pypi", "json", "markdown", "html")
+    if all(getattr(args, key, None) != "-" for key in destinations):
+        emit("-", format_reconciliation(result, all_files=args.all))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -215,6 +315,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "plan":
             emit(args.out, plan(load(args.source, offline=args.offline), args.python))
             return 0
+        if args.command == "reconcile":
+            return compare_channels(args)
         if args.command == "changes":
             require(not args.base.startswith("pypi:"), "Use a saved PyPI snapshot as BEFORE")
             before = load(args.base, offline=True)
@@ -252,6 +354,9 @@ def main(argv: list[str] | None = None) -> int:
                 emit(args.html, history_html(result))
             if "-" not in (args.json, args.markdown, args.html):
                 emit("-", format_history(result))
+            return 0
+        if args.command == "demo" and args.case in FILE_CASES:
+            write_comparison(args, file_demo(args.case))
             return 0
         report = demo(args.case) if args.command == "demo" else evaluate(args)
         if args.json:

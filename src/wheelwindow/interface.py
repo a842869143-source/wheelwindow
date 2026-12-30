@@ -1,4 +1,4 @@
-"""Compose both viewers from the same navigation, status marks and theme."""
+"""Compose all viewers from the same navigation, status marks and theme."""
 
 from __future__ import annotations
 
@@ -12,10 +12,7 @@ def interface(name: str) -> tuple[str, str, str]:
         return assets.joinpath(filename).read_text(encoding="utf8")
 
     header = asset("shell.html")
-    label = (
-        '<svg><use href="#search"/></svg>'
-        '<span data-t="Check PyPI|查询 PyPI"></span>'
-    )
+    label = '<svg><use href="#search"/></svg><span data-t="Check PyPI|查询 PyPI"></span>'
     if name == "trials":
         mark = '<img src="__WHEEL__" alt="" width="30" height="30">'
         action = (
@@ -25,8 +22,15 @@ def interface(name: str) -> tuple[str, str, str]:
         current = "history"
     else:
         mark = asset("mark.svg").replace("<svg ", '<svg aria-hidden="true" ')
-        action = f'<button id="liveBtn" class="primary" hidden>{label}</button>'
-        current = "replay"
+        if name == "files":
+            action = (
+                '<button id="newCheck" class="primary" hidden><svg><use href="#search"/></svg>'
+                '<span data-t="Check files|核对文件"></span></button>'
+            )
+            current = "fileAudit"
+        else:
+            action = f'<button id="liveBtn" class="primary" hidden>{label}</button>'
+            current = "replay"
     header = (
         header.replace("<!-- brand -->", mark)
         .replace("<!-- primary -->", action)

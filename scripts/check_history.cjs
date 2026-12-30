@@ -35,11 +35,18 @@ for (const [key, sample] of Object.entries(cases)) {
   );
   result[key] = {
     cells: projection.versions.map((v) => projection.releases[v].cells),
+    matches: projection.versions.map((v) => projection.releases[v].matches),
     windows: times.map((t) => releaseReadiness(projection, t)),
   };
   for (const release of releases) {
     const actual = plain(projection.releases[release.version].snapshot);
     assert.deepEqual(actual, release);
+    const version = adapter.version(release.version);
+    for (const { filename } of release.files) {
+      const identity = adapter.identify(filename, null, true);
+      assert.equal(identity.project, release.project, filename);
+      assert.equal(identity.key, version.key, filename);
+    }
     assert.equal(adapter.compareSnapshots(release, actual).rows.length, 0);
     const updated = structuredClone(release);
     updated.files[0].yanked = !updated.files[0].yanked;
@@ -77,6 +84,79 @@ assert.throws(() => choose(sample, "1 1.0"), /versions/);
 assert.throws(() => choose(sample, "9.1"), /absent/);
 assert.throws(() => choose({ ...sample, name: "other" }), /format/);
 assert.throws(() => choose({ name: "model", files: [file("1"), file("1")] }), /format/);
+for (const [filename, old] of [
+  ["model-2.0.6-1.tar.gz", "2.0.6"],
+  ["model-0.8.4-2.zip", "0.8.4-2"],
+  ["model-1.4.2-1.zip", "1.4.2"],
+  ["Model-1.14.19.post-2.tar.gz", "1.14.19"],
+  ["model-2013-02-16.tar.gz", "2013-02-16"],
+  ["model-2.0-dev-9138.tar.gz", "2.0-dev-9138"],
+]) {
+  const data = {
+    name: "model",
+    versions: [old, "4", "5", "6"],
+    files: [file("4"), { filename }, file("5"), file("6")],
+  };
+  const clean = choose(data);
+  assert.deepEqual(plain(clean.versions), ["4", "5", "6"]);
+  assert.equal(clean.skipped, 1);
+  assert.throws(() => adapter.identify(filename, "model"), /format/);
+  if (adapter.version(old)) {
+    assert.throws(() => choose(data, old), /legacy/);
+    // A wheel doesn't make the missing source or the first upload observable.
+    data.files.unshift(file(adapter.version(old).value));
+    assert.throws(() => choose(data, old), /legacy/);
+  }
+}
+const oldSource = { name: "model", files: [file("1"), { filename: "model-1.1-2.zip" }] };
+assert.throws(() => choose(oldSource), /format/);
+assert.throws(() => choose({ ...oldSource, versions: ["1", "1.1"] }), /legacy/);
+for (const versions of [null, "1.1", [null]]) {
+  assert.throws(() => choose({ ...oldSource, versions }), /format/);
+}
+const numeric = adapter.group(
+  { name: "Suite-1.2", versions: ["1"], files: [{ filename: "Suite-1.2-1.tar.gz" }] },
+  "suite-1-2"
+);
+assert.equal(numeric.groups.get("1").files.length, 1);
+assert.equal(numeric.skipped, 0);
+// A release can contain other packages and non-distribution attachments. Only
+// an explicit null project accepts other names, and a bad wheel must stop it.
+const asset = (filename) => adapter.identify(filename, null, true);
+for (const filename of [
+  "Suite_Lib-01.0-12abc-py3.py2-none-any.whl",
+  "suite.lib-1.0-cp315-abi3.abi3t-win_arm64.whl",
+  "Suite-Lib-1.tar.gz",
+  "suite_lib-1.zip",
+]) {
+  const v = asset(filename);
+  assert.equal(v.project, "suite-lib");
+  assert.equal(v.key, "1");
+  assert.throws(() => adapter.identify(filename, "model", true), /format/);
+}
+for (const other of ["manual.zip", "release-notes.tar.gz", "readme.md", "../model-1.zip"]) {
+  assert.equal(asset(other), null);
+}
+const axis = (n) => Array(n).fill("a").join(".");
+assert.equal(asset("m-1-" + [axis(8), axis(8), axis(8)].join("-") + ".whl").key, "1");
+for (const bad of [
+  "bad.whl",
+  "m__x-1-py3-none-any.whl",
+  "m-1-x1-py3-none-any.whl",
+  "m-bad-py3-none-any.whl",
+  "m-1-py3.3-none-any.whl",
+  "m-1-py3..py2-none-any.whl",
+  "m-1-py3-none-.whl",
+  "m-1-py3-no+ne-any.whl",
+  "m-1-py3-none-any!.whl",
+  "m-1-" + [axis(9), axis(8), axis(8)].join("-") + ".whl",
+  "../m-1-py3-none-any.whl",
+]) assert.throws(() => asset(bad), /format/);
+assert.equal(adapter.identify("bad.whl", "model"), null);
+for (const filename of ["model-1.2-2.zip", "model-1.1-dev-2.zip", "model-extra-1.1-2.tar.gz"]) {
+  const data = { name: "model", versions: ["1.1", "4"], files: [file("4"), { filename }] };
+  assert.throws(() => choose(data, "4"), /format/);
+}
 for (const fields of [
   { yanked: null },
   { "upload-time": null },

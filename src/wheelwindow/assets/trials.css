@@ -7,8 +7,11 @@
 .find input:not(:placeholder-shown)+kbd,.find:focus-within kbd { display:none }
 .rail-list button { justify-content:space-between; gap:5px }
 .mini { display:flex; align-items:end; justify-content:end; gap:2px; width:38px; flex:none; height:15px }
-.mini i { border-radius:1px; background:var(--graphite); opacity:.49; width:4px; min-width:1px; min-height:2px }
-.mini .zero { opacity:.2 }
+.mini i { border-radius:1px; background:var(--graphite); opacity:.62; width:4px; min-width:1px; min-height:2px }
+.mini i.full { background:var(--leaf); opacity:.68 }
+.mini i.partial { background:var(--ochre); opacity:.8 }
+.mini i.zero { background:var(--coral); opacity:.84 }
+.mini i { min-height:3px }
 .rail-list button:hover .mini i,.rail-list button[aria-pressed=true] .mini i { opacity:.85; background:currentColor }
 .rail-list button[aria-pressed=true] .mini .zero { opacity:.4 }
 #noResults { font-size:13px; padding:8px 10px; color:var(--sub) }
@@ -68,6 +71,13 @@ td button[aria-pressed=true] { background:color-mix(in srgb,var(--shade) 90%,var
 @media(min-width:940px) { .grid-scroll { padding-bottom:16px } }
 .legend i { width:22px; height:21px; border-radius:5px; background:var(--shade) }
 #help { margin-left:auto }
+#problemRows { margin-left:auto; min-height:32px; font-size:12.5px; color:var(--iris); background:var(--wash); padding-inline:9px }
+#problemRows:not([disabled]):hover,#problemRows[aria-pressed=true] { background:var(--tint); color:var(--iris) }
+#problemRows[aria-pressed=true] { box-shadow:inset 0 0 0 1px var(--iris) }
+.legend:has(#problemRows[aria-pressed=true]) #help { display:inline-flex; flex:1 0 100%; order:3 }
+@media(max-width:510px) {
+  #problemRows { flex:1 0 100%; margin:1px 0; min-height:36px }
+}
 #scope,#note { font-size:12.5px; color:var(--sub); line-height:1.65; max-width:90ch; margin-top:15px }
 #details:focus { outline:none }
 #evidence .neighbors { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px }

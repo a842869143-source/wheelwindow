@@ -69,6 +69,12 @@
           <button id="more" data-t="Next|下一页"></button>
         </div>
         <button class="current-line" id="jump" hidden><span></span><svg><use href="#arrowDown"/></svg></button>
+        <div id="matchStops" hidden>
+          <span id="stopTitle" data-t="First matches|首次匹配"></span>
+          <div id="notches" aria-hidden="true"></div>
+          <button id="earlier" class="quiet"><svg><use href="#right"/></svg><span data-t="Previous|上一处"></span></button>
+          <button id="later" class="quiet"><span data-t="Next match|下一处匹配"></span><svg><use href="#right"/></svg></button>
+        </div>
         <div class="legend" id="legend"></div>
       </section>
       <aside class="inspect" id="detail" aria-labelledby="inspectorTitle">

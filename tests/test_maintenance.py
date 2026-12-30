@@ -273,9 +273,9 @@ class Histories(unittest.TestCase):
     def test_one_index_request_pep440_selection_and_yank_reasons(self):
         with patch("wheelwindow.sources.build_opener") as client:
             handle = client.return_value.open
-            handle.return_value.__enter__.return_value.read.return_value = json.dumps(
-                self.payload()
-            ).encode()
+            response = handle.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(self.payload()).encode()
             got, skipped = read_history(["pypi:Model"], offline=False, last=2, versions=None)
             self.assertEqual(handle.call_count, 1)
             request = handle.call_args.args[0]
@@ -291,6 +291,7 @@ class Histories(unittest.TestCase):
     def test_compressed_index(self):
         with patch("wheelwindow.sources.build_opener") as client:
             body = io.BytesIO(gzip.compress(json.dumps(self.payload()).encode()))
+            body.status = 200
             body.headers = {"Content-Encoding": "gzip"}
             client.return_value.open.return_value.__enter__.return_value = body
             got, _ = read_history(

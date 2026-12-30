@@ -8,6 +8,7 @@ from fnmatch import fnmatchcase
 from pathlib import Path
 
 from build_site import catalog
+
 from study import DATA_HASH, ROOT, STUDY, read_archive
 from wheelwindow.engine import equivalent_wheels
 from wheelwindow.history import history
@@ -78,7 +79,7 @@ def build(results: dict) -> str:
     scripts = ROOT / "scripts"
     live = "\n".join(
         (scripts / path).read_text("utf8")
-        for path in ("preview.js", "history_index.js", "history_query.js")
+        for path in ("preview.js", "metadata.js", "history_index.js", "history_query.js")
     )
     live = live.replace("/*CATALOG*/", encoded(catalog()))
     form = (scripts / "web/history_query.html").read_text("utf8")

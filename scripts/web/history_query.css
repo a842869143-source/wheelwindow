@@ -34,7 +34,17 @@
   #systems>div>span:first-child { padding-inline-start:4px }
 }
 #criteria .check-line { margin-top:13px; min-height:27px; font-weight:500; width:fit-content }
-#labels { min-height:150px; padding:10px; font:13px/1.65 var(--mono) }
+.target-builder { display:grid; grid-template-columns:89px minmax(0,1fr) auto; align-items:end; gap:9px }
+.target-builder label span { display:block; margin-bottom:5px }
+.target-builder select,#addTarget { min-height:36px }
+#addTarget { padding-inline:18px; color:var(--iris); background:var(--wash); border-color:var(--tint) }
+#addTarget:hover:not(:disabled) { background:var(--tint) }
+.target-status { display:flex; gap:10px; align-items:baseline; justify-content:space-between; margin:8px 0; font-size:12.5px; line-height:1.5; color:var(--sub) }
+#targetFeedback { overflow-wrap:anywhere }
+#targetFeedback.added { color:var(--sea) }
+#targetFeedback.warning { color:var(--amber) }
+#targetCount { white-space:nowrap; font-variant-numeric:tabular-nums }
+#labels { display:block; min-height:128px; padding:9px 10px; font:13px/1.65 var(--mono) }
 #advancedTargets p,#lookupInfo p { color:var(--sub); font-size:12.5px; line-height:1.6 }
 #advancedTargets p { margin-top:5px }
 #lookupInfo { margin:14px 0 19px; padding-top:13px; border-top:1px solid var(--line) }
@@ -55,6 +65,10 @@
   .python-row { gap:6px }
   .python-row .quiet { padding-inline:2px; font-size:12.5px }
   #pythonTag { width:74px }
+  .target-builder { grid-template-columns:73px minmax(0,1fr) auto; gap:6px }
+  #addTarget { padding-inline:9px }
+  .target-status { font-size:12px; gap:6px }
+  #labels { min-height:112px; font-size:12px }
   #lookupInfo { margin:11px 0 15px; padding-top:10px }
   #criteria .check-line { margin-top:9px }
   .lookup-footer a { font-size:12.5px; gap:4px }
@@ -63,6 +77,8 @@
 }
 @media(max-width:360px) {
   #criteria select { font-size:12.5px }
+  .target-builder { grid-template-columns:66px minmax(0,1fr) auto; gap:5px }
+  #addTarget { padding-inline:7px }
   #lookup { padding-inline:12px }
   .lookup-footer { flex-direction:column-reverse; align-items:stretch }
   .lookup-footer a { justify-content:center; min-height:29px }

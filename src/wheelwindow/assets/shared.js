@@ -1,4 +1,4 @@
-// Shared UI for both standalone documents. The theme is the only saved preference.
+// Shared UI for all standalone reports. The theme is the only saved preference.
 function toolsForPage(translate, glyphFor) {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
@@ -43,6 +43,15 @@ function toolsForPage(translate, glyphFor) {
       document.getElementById("content").focus();
     };
   }
+  // Only a public, explicitly requested lookup can prefill another hosted tool.
+  function linkFiles(release) {
+    const link = new URL("https://a842869143-source.github.io/wheelwindow/files.html");
+    link.searchParams.set("lang", translate("en", "zh"));
+    if (release) {
+      link.hash = "check?" + new URLSearchParams({name:release.project, version:release.version});
+    }
+    document.getElementById("fileAudit").href = link.href;
+  }
   function wheel(states, selected, title) {
     const ns = "http://www.w3.org/2000/svg";
     const view = document.createElementNS(ns, "svg");
@@ -83,5 +92,5 @@ function toolsForPage(translate, glyphFor) {
     mark.append(view,score);
     return mark;
   }
-  return {update, wheel};
+  return {update, wheel, linkFiles};
 }

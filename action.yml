@@ -1,5 +1,5 @@
 name: WheelWindow release check
-description: Compare Python wheel coverage and reconcile published files against a staged build.
+description: Check Python wheel coverage and compare PyPI files with a build or GitHub Release.
 author: WheelWindow contributors
 branding:
   color: blue
@@ -21,6 +21,14 @@ inputs:
     description: 'Previous version as a snapshot, distribution directory or pypi:project==version.'
   built:
     description: 'Expected dist directory or build snapshot for the same version.'
+  github-repository:
+    description: 'Public owner/repository to compare with PyPI. Requires github-tag.'
+  github-tag:
+    description: 'Exact public release tag. Requires github-repository.'
+  github-snapshot:
+    description: 'Path to a saved GitHub snapshot instead of a live repository and tag.'
+  allow-github-only:
+    description: 'Expected GitHub-only distribution filenames, one exact name per line.'
   targets:
     description: 'One target per line, e.g. 3.13@manylinux_2_28_aarch64.'
   targets-file:
@@ -32,6 +40,9 @@ inputs:
     default: 'false'
   after:
     description: 'Check the published inventory as of N seconds after the first file.'
+  wait-seconds:
+    description: 'Allow up to 300 seconds for missing PyPI files to appear. Incompatible with after.'
+    default: '0'
   offline:
     description: 'Use preinstalled packaging 26.4 and reject network sources.'
     default: 'false'
@@ -46,8 +57,14 @@ outputs:
     description: Standalone HTML path
     value: ${{ steps.check.outputs.html }}
   passed:
-    description: True if the release check passed
+    description: True if all enabled checks passed, even in advisory mode
     value: ${{ steps.check.outputs.passed }}
+  check-passed:
+    description: Coverage and build decision independent of GitHub reconciliation
+    value: ${{ steps.check.outputs.check-passed }}
+  attempts:
+    description: Number of release checks, including the initial check
+    value: ${{ steps.check.outputs.attempts }}
   lost:
     description: Number of previously covered targets that lost their wheel
     value: ${{ steps.check.outputs.lost }}
@@ -57,6 +74,36 @@ outputs:
   differences:
     description: Number of differences from the build receipt
     value: ${{ steps.check.outputs.differences }}
+  reconciliation:
+    description: GitHub and PyPI comparison JSON path, empty if disabled
+    value: ${{ steps.check.outputs.reconciliation }}
+  reconciliation-html:
+    description: Standalone GitHub and PyPI comparison HTML path, empty if disabled
+    value: ${{ steps.check.outputs.reconciliation-html }}
+  github-receipt:
+    description: GitHub snapshot JSON path for offline replay, empty if disabled
+    value: ${{ steps.check.outputs.github-receipt }}
+  reconciled:
+    description: GitHub and PyPI comparison decision, empty if disabled
+    value: ${{ steps.check.outputs.reconciled }}
+  github-only:
+    description: Number of GitHub-only files, including allowed exceptions
+    value: ${{ steps.check.outputs.github-only }}
+  allowed:
+    description: Number of explicitly allowed GitHub-only files
+    value: ${{ steps.check.outputs.allowed }}
+  pypi-only:
+    description: Number of PyPI-only files
+    value: ${{ steps.check.outputs.pypi-only }}
+  mismatch:
+    description: Number of common filenames with different SHA-256 digests
+    value: ${{ steps.check.outputs.mismatch }}
+  unverified:
+    description: Number of common filenames without a verifiable GitHub digest
+    value: ${{ steps.check.outputs.unverified }}
+  yanked:
+    description: Number of yanked files in the comparison
+    value: ${{ steps.check.outputs.yanked }}
 runs:
   using: composite
   steps:
@@ -71,10 +118,15 @@ runs:
         WW_PROJECT_USED: ${{ inputs.project-used }}
         WW_BASE: ${{ inputs.base }}
         WW_BUILT: ${{ inputs.built }}
+        WW_GITHUB_REPOSITORY: ${{ inputs.github-repository }}
+        WW_GITHUB_TAG: ${{ inputs.github-tag }}
+        WW_GITHUB_SNAPSHOT: ${{ inputs.github-snapshot }}
+        WW_ALLOW_GITHUB_ONLY: ${{ inputs.allow-github-only }}
         WW_TARGETS: ${{ inputs.targets }}
         WW_LIST: ${{ inputs.targets-file }}
         WW_POLICY: ${{ inputs.policy }}
         WW_REQUIRE_SDIST: ${{ inputs.require-sdist }}
         WW_AFTER: ${{ inputs.after }}
+        WW_WAIT_SECONDS: ${{ inputs.wait-seconds }}
         WW_OFFLINE: ${{ inputs.offline }}
-      run: python -I "$GITHUB_ACTION_PATH/scripts/action.py"
+      run: python -I -B -X utf8 "$GITHUB_ACTION_PATH/scripts/action.py"

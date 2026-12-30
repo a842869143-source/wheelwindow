@@ -1,29 +1,30 @@
-/* Shared frame for releases and individual file replays. */
+/* Shared frame for file checks, history and upload replays. */
 :root {
   color-scheme: light;
   --page: #fff;
-  --rail: #f7f8fa;
+  --canvas: #f5f7fb;
+  --rail: #f6f8fc;
   --soft: #f3f4f7;
   --highlight: #ebedf2;
-  --line: #e4e6ec;
-  --stroke: #d6d9e2;
-  --ink: #191b24;
-  --text: #363947;
-  --sub: #656979;
-  --faint: #737888;
-  --iris: #5247ce;
-  --accent: #594ddb;
+  --line: #e0e4ef;
+  --stroke: #cbd1e0;
+  --ink: #171a30;
+  --text: #383e54;
+  --sub: #596177;
+  --faint: #667086;
+  --iris: #4d40c0;
+  --accent: #5145cd;
   --accent-hover: #463ac3;
-  --tint: #ebeafd;
+  --tint: #eae9ff;
   --wash: #f4f3ff;
   --sea: #087359;
-  --leaf: #1ba482;
+  --leaf: #149e80;
   --mint: #e6f6f0;
   --amber: #935009;
   --ochre: #e39a31;
   --honey: #fff3db;
-  --berry: #b03850;
-  --coral: #e06a7d;
+  --berry: #a42c4c;
+  --coral: #d85370;
   --blush: #fcebef;
   --ash: #606374;
   --graphite: #868b9b;
@@ -41,18 +42,19 @@
 }
 :root[data-theme=dark] {
   color-scheme:dark;
-  --page:#191b22;
-  --rail:#14161c;
+  --page:#191c26;
+  --canvas:#10121b;
+  --rail:#141720;
   --soft:#21242d;
   --highlight:#2a2e39;
-  --line:#2f333e;
-  --stroke:#404552;
-  --ink:#f0f1f6;
+  --line:#313644;
+  --stroke:#444c62;
+  --ink:#f2f3fa;
   --text:#d4d6e1;
-  --sub:#a0a6b7;
-  --faint:#9197a8;
+  --sub:#b2b9cb;
+  --faint:#99a3ba;
   --iris:#afaaff;
-  --accent:#6558df;
+  --accent:#5f51ce;
   --accent-hover:#5545d6;
   --tint:#302c51;
   --wash:#26243c;
@@ -73,7 +75,7 @@
 }
 * { box-sizing:border-box; scrollbar-width:thin; scrollbar-color:var(--stroke) transparent }
 [hidden] { display:none!important }
-html { background:var(--page); color:var(--ink); font:14px/1.5 var(--type); -webkit-text-size-adjust:100%; text-size-adjust:100%; font-variant-numeric:tabular-nums }
+html { background:var(--canvas); color:var(--ink); font:14px/1.5 var(--type); -webkit-text-size-adjust:100%; text-size-adjust:100%; font-variant-numeric:tabular-nums }
 body, h1, h2, h3, p, pre, dl, dd { margin:0 }
 body { min-width:0 }
 ::selection { background:var(--tint); color:var(--iris) }
@@ -94,7 +96,7 @@ button,select { cursor:pointer }
 button,.primary,.outlink,.quiet {
   display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:0 12px; min-height:34px;
   background:var(--page); border:1px solid var(--stroke); border-radius:8px; line-height:1.25;
-  white-space:nowrap; color:var(--text); font-size:13px; font-weight:550; text-decoration:none;
+  white-space:nowrap; color:var(--text); font-size:13.5px; font-weight:550; text-decoration:none;
   transition:color var(--fast),background-color var(--fast),border-color var(--fast)
 }
 button:hover,.outlink:hover,.quiet:hover { background-color:var(--soft); color:var(--ink); text-decoration:none }
@@ -126,7 +128,8 @@ noscript { display:block; padding:28px; font-size:16px }
 .brand img,.brand svg { width:30px; height:30px; display:block; flex:none }
 .brand svg path { stroke-linecap:butt }
 nav, .utilities { display:flex; align-items:center }
-nav { align-items:stretch; gap:26px }
+nav { align-items:stretch; gap:clamp(18px,2vw,32px) }
+nav .short { display:none }
 nav a { display:flex; align-items:center; justify-content:center; position:relative; gap:8px; font-weight:550; font-size:14px; color:var(--sub); white-space:nowrap }
 nav a:is(:hover,[aria-current]) { color:var(--ink); text-decoration:none }
 nav a[aria-current]::after { content:""; height:2px; border-radius:2px 2px 0 0; background:var(--accent); position:absolute; inset:auto 0 -1px }
@@ -234,11 +237,19 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   :root { --side:clamp(20px,3vw,32px) }
   main { padding-top:26px }
 }
+@media(max-width:1039px) {
+  .utilities .repo { display:none }
+  .bar { gap:22px }
+}
+@media(max-width:859px) {
+  nav span:not(.short) { display:none }
+  nav .short { display:inline }
+}
 @media(max-width:939px) {
   .workspace { grid-template-columns: minmax(0,1fr) }
   .utilities .repo { display:none }
-  .bar { gap:24px }
-  nav { gap:18px }
+  .bar { gap:18px }
+  nav { gap:15px }
   .top { min-height:56px }
   .inspect { padding-bottom:18px }
   .lead { margin-bottom:20px }
@@ -249,6 +260,7 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   .brand { grid-area:1/1; width:fit-content; font-size:18px; gap:8px; align-self:center }
   .brand img,.brand svg { width:27px; height:27px }
   .bar nav { grid-row:2; grid-column:1/-1; gap:24px }
+  .bar nav a { flex:1 }
   .utilities { grid-area:1/2; gap:2px }
   .utilities .primary { margin-left:4px; min-height:34px; padding-inline:10px }
   .utilities .quiet { font-size:13px; padding-inline:6px }
@@ -265,7 +277,8 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   .brand { gap:6px; font-size:17px; letter-spacing:-.035em }
   .brand img,.brand svg { width:24px; height:24px }
   nav a { font-size:14px; gap:6px; flex:1 }
-  .bar nav { gap:16px }
+  .bar nav { gap:10px }
+  .bar nav a { gap:5px; font-size:13.5px }
   .utilities .repo,#lang svg { display:none }
   .utilities .primary { margin-left:2px; padding-inline:9px; gap:5px }
   .utilities .icon { width:30px }
@@ -290,6 +303,8 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   .brand { font-size:16.5px }
 }
 @media(max-width:355px) {
+  .bar nav a { font-size:13px; gap:3px }
+  .bar nav { gap:3px }
   .bar .brand { font-size:15px; gap:4px }
   .brand img,.brand svg { height:21px; width:21px }
   .utilities .icon { width:26px }
@@ -308,25 +323,26 @@ dialog textarea { min-height:160px; padding:12px; resize:vertical }
   .wheel .pin { fill:Highlight }
 }
 
-/* Keep the working surface quiet around the two evidence views. */
-:root { --canvas:#f6f7fb; --sub:#5b6273; --faint:#686f82; --line:#e0e3ec; --stroke:#ced3df; --tint:#edeafd; --accent:#5446d6 }
-:root[data-theme=dark] { --canvas:#101218; --sub:#acb4c6; --faint:#989fb0; --line:#303440; --stroke:#434859; --accent:#6657e1 }
-html { background:var(--canvas) }
+/* Give the work area and the evidence pane a common baseline. */
 .masthead,.rail,.layout::before,.inspect { background:var(--page) }
 .brand { gap:11px }
 nav a { font-weight:560 }
 nav a[aria-current] { color:var(--iris) }
-nav a[aria-current]::after { height:2.5px }
+nav a[aria-current]::after { height:3px; inset-inline:-2px }
+nav a[aria-current] { font-weight:640 }
+.brand svg { overflow:visible }
+.rail-title h2 { letter-spacing:0 }
 .rail-title h2 { color:var(--sub); font-size:13px }
 .rail-list { gap:4px }
 .rail-list button { border-radius:7px; height:auto; min-height:38px }
 .rail-list button:hover { background:var(--rail) }
-.rail-list button[aria-pressed=true] { background:var(--tint) }
+.rail-list button[aria-pressed=true] { background:var(--tint); box-shadow:inset 3px 0 0 var(--iris) }
 .rail-link { font-weight:540 }
 main { padding-top:28px }
-.lead { margin-bottom:22px }
-.board,.inspect { border-radius:13px }
-.top,.tools { min-height:64px }
+.lead { margin-bottom:21px }
+.lead p { color:var(--text) }
+.board,.inspect { border-radius:14px; box-shadow:0 2px 3px -3px #2027542b }
+.top,.tools { min-height:62px }
 .inspect .top { margin-inline:calc(var(--pad) * -1); padding-inline:var(--pad) }
 .coverage { padding-block:15px; margin-bottom:17px }
 #evidence .filename { word-break:normal; overflow-wrap:anywhere }

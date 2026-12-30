@@ -7,15 +7,16 @@ import json
 import subprocess
 from pathlib import Path
 
-from build_site import ROOT, catalog
+from build_site import BROWSER_PYTHONS, ROOT, catalog
 from build_trials import CASES, contract
-from study import DATA_HASH, read_archive
 
+from study import DATA_HASH, read_archive
+from wheelwindow.engine import match
 from wheelwindow.examples import sample
 from wheelwindow.history import history
 from wheelwindow.history_view import matrix
-from wheelwindow.model import require
-from wheelwindow.targets import targets
+from wheelwindow.model import File, Release, require, timestamp
+from wheelwindow.targets import BROWSER_PLATFORMS, targets
 
 TIMES = (0, 300, 2702, 2703, 3600)
 
@@ -41,12 +42,11 @@ def verify_history(archive: Path | None = None) -> None:
             "sdist": sdist,
         }
         machines = targets(labels, [])
-        summaries = [
-            history(releases, machines, after=t, require_sdist=sdist) for t in TIMES
-        ]
+        summaries = [history(releases, machines, after=t, require_sdist=sdist) for t in TIMES]
         view = matrix(summaries[0])
         expected[name] = {
             "cells": [r["cells"] for r in view["releases"].values()],
+            "matches": [[match(r, t, False) for t in machines] for r in releases],
             "windows": [s["readiness"] for s in summaries],
         }
         checks += len(releases) * len(view["targets"])
@@ -58,6 +58,21 @@ def verify_history(archive: Path | None = None) -> None:
         for name in sorted({key[0] for key in content}):
             labels = contract(name) if name in CASES else ["3.12@win_amd64", "3.14t@win_arm64"]
             add(name, [r for (project, _), r in content.items() if project == name], labels, True)
+        # Exercise each optional history target, including higher-floor evidence
+        # for platforms that cannot use the selected release.
+        files = tuple(
+            File(f"probe-1-py3-none-{os}.whl", "a" * 64, uploaded=timestamp("2026-01-01T00:00:00Z"))
+            for os in (
+                "manylinux_2_28_i686",
+                "manylinux_2_35_aarch64",
+                "manylinux_2_39_x86_64",
+                "macosx_14_0_arm64",
+                "macosx_15_0_x86_64",
+            )
+        )
+        probe = Release("probe", "1", "pypi", files)
+        for py in BROWSER_PYTHONS:
+            add(f"probe-{py}", [probe], [f"{py}@{os}" for os in BROWSER_PLATFORMS], False)
     run = subprocess.run(
         ["node", str(Path(__file__).with_suffix(".cjs"))],
         input=json.dumps({"catalog": catalog(), "cases": cases}),
@@ -70,7 +85,7 @@ def verify_history(archive: Path | None = None) -> None:
     for name, fields in expected.items():
         for field, data in fields.items():
             require(got[name][field] == data, f"History differs for {name}: {field}")
-    print(f"Browser and CLI agree on {checks} history cells and {len(cases)*len(TIMES)} windows.")
+    print(f"Browser and CLI agree on {checks} history cells and {len(cases) * len(TIMES)} windows.")
 
 
 if __name__ == "__main__":
