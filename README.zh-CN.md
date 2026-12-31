@@ -1,21 +1,81 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.14">
+  <a href="https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark-small.webp?v=5">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light-small.webp?v=5">
-      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark.webp?v=5">
-      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light.webp?v=5" width="100%" alt="WheelWindow 核对 spaCy 3.8.14 的发行文件。GitHub 40 份，PyPI 30 份。打开逐项查看。">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark-small.webp?v=6">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light-small.webp?v=6">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-zh-dark.webp?v=6">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-zh-light.webp?v=6" width="100%" alt="WheelWindow 在 Python 3.12 的四个平台上检查六个包。Linux ARM64 只有五个包有匹配的 wheel。">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=zh&amp;check=1">核对文件</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&amp;compare=1">版本对比</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/?lang=zh&amp;check=1">上传回放</a> &ensp; <a href="#quickstart">CLI</a>&nbsp;&nbsp;<a href="docs/action.md">Actions</a>&nbsp;&nbsp;<a href="README.md">English</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh">依赖矩阵</a>&ensp;·&ensp;<a href="https://a842869143-source.github.io/wheelwindow/footprint.html?lang=zh&amp;check=1">打开本地包</a>&ensp;·&ensp;<a href="#quickstart">安装</a>&ensp;·&ensp;<a href="docs/action.md">Actions</a>&ensp;·&ensp;<a href="README.md">English</a>
 </p>
 
-WheelWindow 帮你检查 Python 发行包。发布前，找出构建目录里缺少的 wheel。发布后，追踪各个平台何时配齐，核对 GitHub 和 PyPI 的同名文件。
+**WheelWindow 帮你找出哪些 Python 依赖在目标平台缺少 wheel。** 点开一个缺口，可以看哪个文件不匹配、上次配齐是哪个版本。准备发布时，还能比较两个安装包，核对 GitHub 和 PyPI 的文件。
 
-### 三个真实发布案例
+### 24 个组合里，只有一个缺口
+
+在 Python 3.12 上，[六个固定版本的依赖](examples/stack/requirements.txt)能在四个平台中的三个配齐。Linux ARM64 缺少 `hdbscan==0.8.42` 的 wheel。这个版本虽然有源码包，安装时仍可能需要编译。[查看 uv 用户报告的场景](https://github.com/astral-sh/uv/issues/19372)。
+
+[打开依赖矩阵](https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh)，切到 [Python 3.13 自由线程版](https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh&python=3.13t)或 [Python 3.14](https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh&python=3.14)，同一份清单的缺口会变成 **5 个**或 **16 个**。切换版本直接用已有快照重算。
+
+| 你遇到的问题 | 打开工具 | 可以查到 |
+| --- | --- | --- |
+| 准备迁移平台 | [依赖检查](https://a842869143-source.github.io/wheelwindow/stack.html?lang=zh&check=1) | 卡在哪个包、预计下载量 |
+| wheel 突然变大 | [体积分析](https://a842869143-source.github.io/wheelwindow/footprint.html?lang=zh) | 文件增减、重复内容和体积预算 |
+| 两站文件对不上 | [文件核对](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh&check=1) | 缺失文件、SHA-256 和撤回状态 |
+| 想选一个可用版本 | [版本对比](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&finder=1#cargo-xwin) | 所选范围内最新匹配版本和恢复记录 |
+| 锁文件漏掉了上传 | [上传回放](https://a842869143-source.github.io/wheelwindow/?lang=zh#delay) | 首个匹配文件及其上传时间 |
+
+按 **Ctrl K** 或 **⌘ K** 搜索工具。公开查询会把你确认的包名和版本发给 PyPI，两站核对还会查询 GitHub。本地 wheel 始终留在设备上。
+
+<a id="quickstart"></a>
+
+## 快速开始
+
+在 Python 3.10 或更高版本的虚拟环境里安装 [GitHub 发布版](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.6.0)。运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。
+
+```sh
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.6.0/wheelwindow-0.6.0-py3-none-any.whl
+wheelwindow demo stack --html stack.html
+wheelwindow demo footprint --html size.html
+```
+
+两个 HTML 文件都可以离线打开。检查自己的依赖时，按[示例清单](examples/stack/requirements.txt)每行写一个 `包名==版本`，先确认其中都是公开项目，再按需替换目标。
+
+```sh
+wheelwindow stack requirements.txt --pypi --target 3.12@manylinux_2_28_aarch64 --save-bundle bundle.json --html stack.html
+wheelwindow stack bundle.json --offline --target 3.12@win_amd64
+```
+
+发现缺口会返回 **1**，仍会写出报告和快照包。这里只检查清单中列出的版本，依赖解析、实际安装和导入还需单独验证。[输入格式](docs/stack.md) · [六个离线上传回放](https://github.com/a842869143-source/wheelwindow/releases/download/v0.6.0/WheelWindow-offline.html)
+
+## 哪个文件让 wheel 变大了？
+
+WheelWindow 自己的 wheel 从 0.4.0 到 0.5.0 增加了 **44,832 字节**。最大的新增文件是一份 lxml 发布快照，展开后为 76,669 字节，压缩后在包内占 13,007 字节。
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/footprint.html?lang=zh">
+    <picture>
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/size-zh-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/size-zh-light-small.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/size-zh-dark.webp">
+      <img src="docs/images/size-zh-light.webp" width="100%" alt="体积分析实测。0.5.0 的 wheel 增长 36.1%，点选矩形查看包内各文件的体积。">
+    </picture>
+  </a>
+</p>
+
+[点选文件](https://a842869143-source.github.io/wheelwindow/footprint.html?lang=zh&view=change)，查看前后体积和 SHA-256。检查自己的构建时，将下方示例路径替换为同一项目、兼容标签相同的两个 wheel。
+
+```sh
+wheelwindow footprint dist/widget-2.0-py3-none-any.whl --base previous/widget-1.9-py3-none-any.whl --max-growth 100KiB --html size.html
+```
+
+[体积预算](docs/footprint.md)按整个压缩包计算。矩形图按文件展开后的大小计算。重复内容可能是需要随包保留的许可证，请先核实用途。
+
+## GitHub 和 PyPI 的文件一致吗？
 
 **[spaCy&nbsp;3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh#spacy-3.8.14)**　GitHub 列出 40 份文件，PyPI 列出 30 份。相差 9 个 wheel 和 1 个源码包。
 
@@ -25,28 +85,16 @@ WheelWindow 帮你检查 Python 发行包。发布前，找出构建目录里缺
 
 以上[公开记录](docs/channels.md)保存于 2026 年 12 月 30 日。点「重新核对」可查询最新清单，点「导出 → 离线 HTML 报告」可保存完整结果。浏览器只读取元数据。
 
-<a id="quickstart"></a>
-
-## 快速开始
-
-[粘贴 GitHub Release 链接和 PyPI 版本](https://a842869143-source.github.io/wheelwindow/files.html?lang=zh&check=1)，就能在浏览器里核对公开的发行文件。使用命令行时，请在 Python 3.10 或更高版本的虚拟环境中安装。运行时只依赖 [packaging](https://packaging.pypa.io/en/stable/)。
-
-```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/wheelwindow-0.5.0-py3-none-any.whl
-wheelwindow demo files --html files.html
-```
-
-离线打开 `files.html`，搜索 `cp314`，选中一个文件，就可以复制包含核对依据的说明。运行 `wheelwindow demo digest` 可查看 lxml 的摘要差异，`wheelwindow demo synced` 可查看完全一致的案例。
-
-[发布文件和校验值](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.5.0) · [六个离线上传回放](https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/WheelWindow-offline.html)
-
-### 核对实时清单
+<details>
+<summary><strong>从命令行核对 GitHub 和 PyPI</strong></summary>
 
 ```sh
 wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-v3.8.14 --html files.html
 ```
 
 保存案例时，这条命令返回 **1**。两站文件有差异、同名文件缺少摘要或 PyPI 文件已撤回，都会提示复核。报告中会列出涉及的文件。可以[保存两份快照](docs/channels.md#save-the-evidence-once)离线重查，或按完整文件名[允许特定文件只在 GitHub 分发](docs/channels.md#allow-an-intentional-difference)。
+
+</details>
 
 ## 是上传晚了，还是一直缺文件？
 
@@ -68,6 +116,8 @@ wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-
 cargo-xwin 的 [0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&after=2703&wait=1&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) 在 5 分钟内匹配了 **3/8** 个环境，等到 45 分 03 秒便能全部配齐。0.24.1 和 0.24.2 却都停在 **5/8**。用上一次配齐的版本作基准，可以直接看到[缺失的三个环境](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&base=0.23.1&head=0.24.2&changed=1#cargo-xwin)。
 
 在[版本对比](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&compare=1)中，可以自选 Python 版本和平台，只看有缺口或延迟的环境，导出时仍保留完整矩阵。在[上传回放](https://a842869143-source.github.io/wheelwindow/?lang=zh&check=1)中，可以跳到所选环境首次匹配的时间。
+
+[查找最新匹配版本](https://a842869143-source.github.io/wheelwindow/trials.html?lang=zh&finder=1&target=3.12%40win_amd64#cargo-xwin)，可以同时查看单个平台和全部目标。所选版本中，Windows x64 连续缺了两个版本，直到 0.25.0 才恢复。[版本排序和判定规则](docs/history-choice.md)
 
 ## 检查自己的发行版
 
@@ -129,12 +179,14 @@ wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html
 
 ## GitHub Actions
 
+可以[检查固定依赖](docs/action.md#check-pinned-packages)或[限制单个 wheel 的增长](docs/action.md#measure-wheel-size-and-growth)。以下是发版前的目录检查。
+
 收齐文件后，先在独立的只读任务里试用。把下方环境替换成自己的支持范围。`warn` 模式会在任务摘要中列出未通过的检查，并输出 `passed=false`。输入错误和运行错误仍会让步骤失败。
 
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.5.0
+  uses: a842869143-source/wheelwindow@v0.6.0
   with:
     mode: warn
     source: dist/
@@ -151,7 +203,7 @@ wheelwindow check pypi:from-build --built built.json --targets wheels.txt --html
 下面这个例子里，指定的环境能匹配，文件摘要却有差异。查看 `check-passed` 和 `reconciled` 可分别判断两项结果。`passed` 表示整体是否通过。
 
 ```yaml
-- uses: a842869143-source/wheelwindow@v0.5.0
+- uses: a842869143-source/wheelwindow@v0.6.0
   with:
     source: 'pypi:lxml==6.2.1'
     targets: '3.10@manylinux_2_28_i686'

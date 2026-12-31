@@ -1,6 +1,55 @@
-# A release check in GitHub Actions
+# WheelWindow in GitHub Actions
 
 Run the check in a separate job with Python 3.10+, pip and Bash. For public releases, use `permissions: {}` and skip checkout. Keep publishing credentials out of this job. The action writes a [job summary](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#adding-a-job-summary) and saves reports under the runner's temporary directory.
+
+| `command` | Use it to | `source` |
+| --- | --- | --- |
+| `check` (default) | Check one release, compare build receipts or reconcile two channels | Distribution directory, snapshot, `pypi:project==version` or `pypi:from-build` |
+| [`stack`](#check-pinned-packages) | Find the pins missing a wheel on each target | One saved bundle, one PyPI snapshot or one public pins file with `pypi: 'true'` |
+| [`footprint`](#measure-wheel-size-and-growth) | Inspect a wheel and track its archive size | One local `.whl` file |
+
+Use `mode: warn` for an advisory run. A failed policy emits a warning and sets `passed=false`. The default `mode: enforce` fails the step for that result. Both modes stop on invalid input, a network error or a failed dependency install.
+
+For `stack` and `footprint`, local inputs must be regular files under [`GITHUB_WORKSPACE` or `RUNNER_TEMP`](https://docs.github.com/en/actions/reference/workflows-and-actions/variables). Relative paths start at the workspace. Supply exact paths without glob patterns, symbolic links or `..`. Use `permissions: { contents: read }` and checkout with `persist-credentials: false` if the files are in your repository. Pin third-party actions to [reviewed commit SHAs](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions) in production.
+
+## Check pinned packages
+
+Assuming `ci/releases.json` is a [saved stack bundle](stack.md#recheck-without-a-network) in the checkout, this step checks two deployment environments. The public metadata in the bundle stays fixed.
+
+```yaml
+- name: Check pins on Linux x64 and ARM64
+  id: pins
+  uses: a842869143-source/wheelwindow@v0.6.0
+  with:
+    command: stack
+    source: ci/releases.json
+    mode: warn
+    targets: |
+      3.12@manylinux_2_28_x86_64
+      3.12@manylinux_2_28_aarch64
+```
+
+To refresh metadata, replace `source: ci/releases.json` with `source: ci/public-pins.txt` and add `pypi: 'true'`. **Review every name in that file first.** This authorizes requests to public PyPI for the specified names and versions. With the default `pypi: 'false'`, the command accepts only local JSON. The action's own [dependency setup](#outputs-and-installation) is separate.
+
+Use `targets-file` to share a target list. Omitting both target inputs checks the [three CLI defaults](stack.md#recheck-without-a-network). The `receipt` output is the normalized bundle for offline replay, including on a coverage failure. The gate requires a matching active wheel for every pin on every selected target. The checker never installs the listed pins or resolves their dependencies.
+
+## Measure wheel size and growth
+
+Run after a build or artifact retrieval. Supply the actual candidate and baseline filenames for your project. Both wheels must belong to the same project and have the same compatibility tags.
+
+```yaml
+- name: Detect unexpected growth in the published archive
+  id: size
+  uses: a842869143-source/wheelwindow@v0.6.0
+  with:
+    command: footprint
+    source: dist/widget-1.1-py3-none-any.whl
+    base: previous/widget-1.0-py3-none-any.whl
+    file-limit: 8MiB
+    max-growth: 128KiB
+```
+
+`file-limit` caps the actual archive bytes. `max-growth` requires `base` and allows zero to forbid any increase. Omit both limits to inspect contents without a size gate. The report compares uncompressed paths and lists repeated content. No wheel is imported or extracted. Target coverage, publishing checks and channel comparisons belong in separate steps.
 
 ## Try it without changing a release
 
@@ -14,7 +63,7 @@ Copy the [manual workflow](../examples/trial.yml) to `.github/workflows/wheelwin
 
 Live results can change. See the [cargo-xwin snapshots](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en#cargo-xwin), [spaCy on PyPI](https://pypi.org/project/spacy/3.8.14/) and [the corresponding GitHub Release](https://github.com/explosion/spaCy/releases/tag/release-v3.8.14).
 
-Use `mode: warn` for a trial in a separate job. A failed policy emits a warning and sets `passed=false`. The default `mode: enforce` fails the step for that result. Both modes stop on invalid input, a network error or a failed dependency install. Keep the trial out of a publishing job's required dependencies until the team has reviewed the results.
+Keep the trial out of a publishing job's required dependencies until the team has reviewed the results.
 
 ## Check GitHub Release assets against PyPI
 
@@ -23,7 +72,7 @@ Add both GitHub inputs to compare a public release tag with the **same** PyPI ve
 ```yaml
 - name: Check the wheel and compare public files
   id: compare
-  uses: a842869143-source/wheelwindow@v0.5.0
+  uses: a842869143-source/wheelwindow@v0.6.0
   with:
     mode: warn
     source: 'pypi:spacy==3.8.14'
@@ -59,7 +108,7 @@ Add these steps after assembling one release in `dist/`. Replace the support tar
 ```yaml
 - name: Inspect the release candidate
   id: before
-  uses: a842869143-source/wheelwindow@v0.5.0
+  uses: a842869143-source/wheelwindow@v0.6.0
   with:
     source: dist/
     mode: warn
@@ -95,7 +144,7 @@ In a subsequent job that depends on your existing upload job, reuse the saved re
 
 - name: Compare public release with the build
   id: after
-  uses: a842869143-source/wheelwindow@v0.5.0
+  uses: a842869143-source/wheelwindow@v0.6.0
   with:
     source: pypi:from-build
     mode: warn
@@ -130,20 +179,23 @@ A staged `source` can use `file-limit` alone, or `project-limit` with `project-u
 
 ## Outputs and installation
 
-All outputs are strings. Use `steps.compare.outputs.passed == 'true'` with a step named `id: compare`. Operational errors may leave outputs empty. GitHub comparison outputs are empty when disabled.
+All outputs are strings. Use `steps.compare.outputs.passed == 'true'` with a step named `id: compare`. Operational errors may leave outputs empty. Outputs that do not apply to the chosen command are empty.
 
 | Outputs | Meaning |
 | --- | --- |
-| `passed`, `attempts` | Combined decision and number of candidate checks, including the first |
-| `check-passed`, `lost`, `missing`, `differences` | Coverage and build decision, previously covered targets lost, required targets absent, differing filenames against the build receipt |
-| `receipt`, `report`, `html` | Paths to the final input inventory, coverage and build JSON, and its standalone HTML |
+| `passed`, `check-passed`, `attempts` | Combined decision, decision before optional GitHub reconciliation and number of checks including the first |
+| `report`, `html` | Paths to the full JSON result and standalone HTML for all commands |
+| `receipt` | Snapshot path for `check` or bundle path for `stack` |
+| `lost`, `missing`, `differences` | For `check`, previously covered targets lost, required targets absent and differing filenames against the build receipt |
+| `complete`, `blocked`, `missing` | For `stack`, fully covered targets, distinct blocking projects and failed package/target matches |
+| `archive-bytes`, `unpacked-bytes`, `growth-bytes` | For `footprint`, candidate archive size, total uncompressed bytes and signed archive change in bytes when a baseline exists |
 | `reconciled`, `github-receipt` | GitHub comparison decision and GitHub snapshot path |
 | `reconciliation`, `reconciliation-html` | Paths to the file comparison JSON and its standalone HTML |
 | `github-only`, `allowed`, `pypi-only` | Counts by side. GitHub-only includes approved exceptions, also counted separately under `allowed` |
 | `mismatch`, `unverified`, `yanked` | Counts of different SHA-256 values, unverified common files and current PyPI yanks |
 
-Supply at least one target selection, baseline, build receipt, explicit policy, size limit or GitHub reference. Use `passed` for the complete decision. A zero count under `missing` alone does not cover the source distribution, byte limits or file comparisons.
+For `check`, supply at least one target selection, baseline, build receipt, explicit policy, size limit or GitHub reference. Use `passed` for the complete decision. A zero count under `missing` alone does not cover the source distribution, byte limits or file comparisons.
 
 By default the adapter uses isolated pip to install the pinned, hash-checked `packaging` wheel under the runner's temporary directory. Set `offline: 'true'` to require a preinstalled packaging 26.4 visible to `python -I` and block live PyPI and GitHub inputs. This setting controls the checker. GitHub still retrieves the action itself. See the [repository workflow](../.github/workflows/check.yml) for an offline build check and controlled failures.
 
-Filter artifact contents before sharing. The JSON receipt includes project, filenames, versions, hashes and timestamps. In a public repository, people with read access to the run may be able to download its artifacts.
+Filter artifact contents before sharing. Receipts include projects, filenames, versions, hashes and timestamps. Footprint reports and job summaries expose internal wheel paths and byte counts. In a public repository, people with read access to the run may be able to download its artifacts.

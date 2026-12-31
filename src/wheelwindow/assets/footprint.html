@@ -1,0 +1,64 @@
+<section class="sheet footprint" aria-labelledby="archiveTitle">
+  <div class="archive">
+    <h2 id="archiveTitle" data-t="Archive size|安装包体积"></h2>
+    <div id="archiveBytes"></div>
+    <div id="growth"></div>
+    <div id="bars"></div>
+    <div id="budgetResult" role="status"></div>
+    <button id="budgetBtn" hidden><svg><use href="#targetMark"/></svg><span data-t="Set budget|设置预算"></span></button>
+  </div>
+  <div class="map-section">
+    <div class="map-head">
+      <div><h2 id="mapTitle"></h2><span id="mapLabel"></span></div>
+      <div class="mode-buttons" id="mapOptions">
+        <button id="bySize" data-t="Size|体积"></button>
+        <button id="byDelta" data-t="Change|变动"></button>
+      </div>
+    </div>
+    <div id="treemap" role="group" aria-labelledby="mapTitle" aria-describedby="mapLabel"></div>
+    <div class="map-key"><div id="mapLegend"></div><div id="mapInfo" hidden></div></div>
+  </div>
+</section>
+<div class="study-grid">
+  <section class="sheet" id="fileSheet" aria-labelledby="filesTitle">
+    <h2 id="filesTitle" class="reader-only" data-t="Archive members|包内文件"></h2>
+    <div class="work-tools">
+      <div class="work-tabs">
+        <button id="allFiles"><b data-t="All|全部"></b><span></span></button>
+        <button id="diffFiles"><b data-t="Changes|变动"></b><span></span></button>
+        <button id="repeated"><b data-t="Duplicates|重复"></b><span></span></button>
+      </div>
+      <label><svg><use href="#search"/></svg><input id="filter" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+    </div>
+    <div id="scopeStrip" hidden>
+      <span id="scopeText"></span>
+      <button class="quiet" id="removeScope"><svg><use href="#close"/></svg><span data-t="Show all|查看全部"></span></button>
+    </div>
+    <div class="path-grid file-header">
+      <button id="pathSort" class="quiet" data-t="Path|文件路径"></button>
+      <button id="sizeSort" class="quiet" data-t="Unpacked|展开体积"></button>
+      <button id="changeSort" class="quiet" data-t="Change|变动"></button>
+    </div>
+    <div class="work-empty" id="blank" hidden>
+      <p></p><button id="clearFilters" data-t="Show all files|显示全部文件"></button>
+    </div>
+    <div id="paths"></div>
+    <div class="work-bottom" id="pagination">
+      <span id="range" aria-live="polite"></span>
+      <button class="icon" id="previous" data-alt="Previous files|上一页"><svg><use href="#right"/></svg></button>
+      <button class="icon" id="next" data-alt="Next files|下一页"><svg><use href="#right"/></svg></button>
+    </div>
+  </section>
+  <aside class="detail" id="fileDetail" tabindex="-1" aria-labelledby="memberTitle">
+    <div class="detail-title">
+      <h2 id="memberTitle" data-t="File details|文件详情"></h2>
+      <button class="quiet" id="copyFile"><svg><use href="#copy"/></svg><span data-t="Copy note|复制说明"></span></button>
+    </div>
+    <div class="detail-body" id="fileEvidence"></div>
+  </aside>
+</div>
+<details id="archiveDetails" class="sheet">
+  <summary data-t="Archive digests and directories|归档摘要和目录分布"></summary>
+  <div id="manifest"></div>
+</details>
+<p class="limits" data-t="Budgets use the whole compressed archive. The map uses unpacked file sizes. Repeated bytes are a review hint and may be intentional.|预算按整个压缩包计算，矩形图按文件展开后的体积计算。重复内容可能有意保留，仅作为排查线索。"></p>

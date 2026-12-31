@@ -45,14 +45,14 @@ python scripts/study.py WheelWindow-study.zip
 
 The script reads the ZIP in memory, checks normalized fields and verifies the digest of the uncompressed records in selection order against [inventories.sha256](inventories.sha256). It reruns the installed engine and checks its CSV byte for byte after normalizing line endings. The inventory digest differs from the compressed file digest. Keep `PYTHONPATH` unset when comparing installed wheels.
 
-Releases 0.3.0 through 0.5.0 use the same wheel matching engine. Check out the tag matching the installed wheel. The same offline command compares results directly with `results-0.2.0.csv`.
+Releases 0.3.0 through 0.6.0 use the same wheel matching engine. Check out the tag matching the installed wheel. The same offline command compares results directly with `results-0.2.0.csv`.
 
-With 0.2.0 through 0.5.0, also verify the focused examples, the four NumKong globs and 42 Grimp pairs.
+With 0.2.0 through 0.6.0, also verify the focused examples, the four NumKong globs and 42 Grimp pairs.
 
 ```sh
 python scripts/build_trials.py --archive WheelWindow-study.zip --check
 ```
 
-With 0.4.0 or 0.5.0 and Node.js 20+, run `python scripts/check_history.py --archive WheelWindow-study.zip` to compare all 511 cells and 70 wait summaries in the browser engine with the CLI.
+With 0.4.0 through 0.6.0 and Node.js 22 or 24, run `python scripts/check_history.py --archive WheelWindow-study.zip` to compare all 511 cells and 70 wait summaries in the browser engine with the CLI.
 
 For optional **network** checks, run `python scripts/study.py WheelWindow-study.zip --crosscheck` for the 31 JSON endpoints or `python scripts/study.py new-study.zip --live` to fetch all 40 Index API listings into a new file. PyPI records can change. A changed inventory stops the comparison so that a data change cannot masquerade as an engine change.

@@ -69,6 +69,7 @@ def pypi_release(data: dict, name: str, version: str) -> Release:
             row["requires_python"],
             timestamp(row["upload_time_iso_8601"]),
             row["yanked"],
+            row.get("size"),
         )
         require(bool(file.tags) == (kind == "bdist_wheel"), "Inconsistent distribution type")
         files.append(file)

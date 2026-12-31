@@ -7,7 +7,9 @@ const { catalog, cases } = JSON.parse(fs.readFileSync(0, "utf8"));
 const code = ["preview.js", "history_index.js", "../src/wheelwindow/assets/readiness.js"]
   .map((file) => fs.readFileSync(__dirname + "/" + file, "utf8"))
   .join("\n");
-const { historyIndex, releaseReadiness } = vm.runInNewContext(code + "\n;({historyIndex,releaseReadiness})");
+const { historyIndex, releaseReadiness, versionChoice } = vm.runInNewContext(
+  code + "\n;({historyIndex,releaseReadiness,versionChoice})"
+);
 const adapter = historyIndex(catalog);
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const times = [0, 300, 2702, 2703, 3600];
@@ -37,6 +39,7 @@ for (const [key, sample] of Object.entries(cases)) {
     cells: projection.versions.map((v) => projection.releases[v].cells),
     matches: projection.versions.map((v) => projection.releases[v].matches),
     windows: times.map((t) => releaseReadiness(projection, t)),
+    choices: times.map((t) => versionChoice(projection, t)),
   };
   for (const release of releases) {
     const actual = plain(projection.releases[release.version].snapshot);
@@ -79,6 +82,19 @@ assert.deepEqual(plain(matrix.versions), ["1.10.post1", "2.0", "1!0.1"]);
 assert.equal(matrix.skipped, 1);
 assert.equal(matrix.releases["2.0"].cells[0][1], "yanked");
 assert.equal(releaseReadiness(matrix, "all").yanked, 1);
+assert.equal(versionChoice(matrix, "all").common.latest, "1!0.1");
+for (const versions of [
+  ["1.dev0", "1.0.dev456", "1.0a1", "1.0a2.dev456", "1.0a12.dev456", "1.0a12", "1b1", "1rc1", "1.0"],
+  ["1", "1+abc", "1+abc.2", "1+abc.10", "1+b", "1+5", "1.post0.dev4", "1.post0", "1.post122"],
+  ["1b2.post345.dev456", "1b2.post345", "1rc1.dev456", "1rc1", "1", "1.post1", "1.0.1", "1.1.dev1"],
+  ["1.9", "1.10", "1.9007199254740992", "1.9007199254740993", "1!0.1"],
+]) {
+  const input = versions.slice().reverse();
+  const explicit = choose({ name: "model", files: input.map((v) => file(v)) }, input.join(","));
+  assert.deepEqual(plain(explicit.versions), input);
+  assert.deepEqual(plain(explicit.version_order), versions);
+  assert.equal(versionChoice(explicit, "all").common.latest, versions.at(-1));
+}
 assert.deepEqual(plain(choose(sample, "1.11rc1, v1.10.0, 2.dev1").versions), ["1.11rc1", "1.10.0", "2.dev1"]);
 assert.throws(() => choose(sample, "1 1.0"), /versions/);
 assert.throws(() => choose(sample, "9.1"), /absent/);

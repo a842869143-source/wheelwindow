@@ -112,6 +112,28 @@
           <span id="help" data-t="Select a cell for details|点选单元格查看依据"></span>
           <button class="quiet" id="problemRows" aria-controls="matrix" aria-pressed="false"><svg><use href="#sliders"/></svg><span></span></button>
         </div>
+        <details id="versionFinder">
+          <summary>
+            <span class="finder-title"><svg><use href="#timeline"/></svg><span data-t="Latest in selection|所选版本中的最新匹配"></span></span>
+            <span class="finder-item"><span id="finderLabel"></span><strong id="finderLatest"></strong></span>
+            <span class="finder-item"><span data-t="All targets|全部目标"></span><strong id="finderCommon"></strong></span>
+            <svg><use href="#down"/></svg>
+          </summary>
+          <div class="finder-body">
+            <div class="finder-matches">
+              <select id="finderTarget" aria-controls="matrix"></select>
+              <span id="finderCutoff"></span>
+              <span id="finderFull"></span>
+              <strong class="finder-selected" data-t="This target|所选目标"></strong>
+              <div id="targetBy"></div><div id="targetFull"></div><time id="targetTime"></time>
+              <strong id="finderTotal"></strong>
+              <div id="commonBy"></div><div id="commonFull"></div><time id="commonTime"></time>
+            </div>
+            <div id="finderGaps"></div>
+            <div id="finderExceptions"></div>
+            <p data-t="Only selected versions, in PEP 440 order. Gaps use all uploads and exclude yanked matches. Select a version to inspect the file evidence.|仅按 PEP 440 排列本次所选版本。缺口按全部上传判断，排除撤回的匹配。点版本可查看文件依据。"></p>
+          </div>
+        </details>
       </section>
       <aside class="inspect" id="detail" aria-labelledby="details">
         <div class="top"><h2 id="details" tabindex="-1" data-t="File details|文件详情"></h2>

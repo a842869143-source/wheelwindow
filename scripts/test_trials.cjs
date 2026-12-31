@@ -37,6 +37,7 @@ async function artwork(browser) {
       title.parentElement.append(sub);
       element.querySelector(".segmented").remove();
       element.querySelector(".readout").remove();
+      element.querySelector("#versionFinder").remove();
       element.querySelectorAll(".mix").forEach(node=>node.remove());
       document.querySelector("thead th:first-child").textContent = lang==="zh" ? "匹配数" : "Matched";
       document.querySelectorAll("tbody th small").forEach(node=>node.remove());
@@ -121,6 +122,31 @@ async function run() {
     assert.equal(await p.locator(".wheel circle.gap").count(),3);
     assert.equal(await p.locator(".wheel circle.ok").count(),5);
     assert((await text(".coverage")).includes("3 missing"));
+    const selectedCell = "td button[aria-pressed=true]";
+    await p.locator("#versionFinder summary").press("Enter");
+    assert.equal(await text("#finderLatest"),"0.25.0");
+    assert.equal(await text("#finderCommon"),"0.25.0");
+    assert.equal(await text("#finderGaps .previous button"),"0.23.1");
+    assert.equal(await text("#finderGaps .first-gap button"),"0.24.1");
+    assert.equal(await text("#finderGaps .last-gap button"),"0.24.2");
+    assert.equal(await text("#finderExceptions .late"),"0.22.0");
+    await p.locator("#finderGaps .first-gap button").press("Enter");
+    assert.match(await p.getAttribute(selectedCell,"title"),/0\.24\.1.*win_amd64.*No match/);
+    assert(await p.locator(selectedCell).evaluate(el=>el===document.activeElement));
+    await p.click("#finderGaps .return button");
+    assert.match(await p.getAttribute(selectedCell,"title"),/0\.25\.0.*win_amd64.*Matched/);
+    await p.click("#exports summary");
+    const report = await copy("#copyReport");
+    assert(report.includes("0.24.1 … 0.24.2 (2) → returned 0.25.0") && report.includes("PEP 440"));
+    await p.click("#problemRows");
+    await p.selectOption("#finderTarget","5");
+    assert.equal(await p.locator("#matrix tbody tr").count(),8,"selecting a hidden target reveals it");
+    assert.match(await p.getAttribute(selectedCell,"title"),/aarch64/);
+    await p.goto(local+"?lang=en&finder=1#cargo-xwin");
+    assert(await p.locator("#finderTarget").isVisible());
+    assert((await copy("#share")).includes("finder=1"));
+    await p.locator("#versionFinder summary").press("Escape");
+    assert(await p.locator("#finderTarget").isHidden());
     await p.click("#problemRows");
     assert.equal(await p.locator("#matrix tbody tr").count(),5);
     assert.equal((await headers())[1],"3 / 8","filter keeps the original totals");
@@ -130,6 +156,7 @@ async function run() {
     assert.equal(await p.locator("#matrix tbody tr").count(),5);
     await p.click("#changes");
     assert(await p.isHidden("#problemRows"));
+    assert(await p.isHidden("#versionFinder"));
     await p.click("#overview");
     await p.click("#problemRows");
     assert.equal(await p.locator("#matrix tbody tr").count(),8);
@@ -178,8 +205,11 @@ async function run() {
     assert.equal(await text("#name"),"cargo-xwin");
     await switchTo("lancedb");
     assert((await text("#evidence")).includes("+88:05:52"));
+    await p.click("#versionFinder summary");
+    assert.match(await text("#versionFinder"),/所选版本中的最新匹配/);
     await cutoff("all");
     assert((await text("#evidence")).includes("已匹配"));
+    assert(await p.isHidden("#targetFull"));
     await switchTo("rapidfuzz");
     assert.equal(await p.locator("td .yanked").count(),7);
     await switchTo("grimp");
@@ -219,7 +249,7 @@ async function run() {
           const brand = document.querySelector(".brand").getBoundingClientRect();
           const controls = document.querySelector(".utilities").getBoundingClientRect();
           if (brand.right > controls.left+1) result.push("header collision");
-          for(const node of document.querySelectorAll(".switcher,th:first-child,.top,.command-head,.tools,nav")) {
+          for(const node of document.querySelectorAll(".switcher,th:first-child,.top,.command-head,.tools,nav,#versionFinder,.finder-rail,.finder-matches")) {
             if (node.scrollWidth>node.clientWidth+2) result.push(node.className||node.tagName);
           }
           return result;

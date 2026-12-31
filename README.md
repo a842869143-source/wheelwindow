@@ -1,21 +1,79 @@
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14">
+  <a href="https://a842869143-source.github.io/wheelwindow/stack.html?lang=en">
     <picture>
-      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp?v=5">
-      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp?v=5">
-      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp?v=5">
-      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp?v=5" width="100%" alt="WheelWindow compares spaCy 3.8.14 release files. GitHub lists 40, PyPI lists 30. Inspect the differences.">
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark-small.webp?v=6">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-light-small.webp?v=6">
+      <source media="(prefers-color-scheme: dark)" srcset="https://a842869143-source.github.io/wheelwindow/images/cover-en-dark.webp?v=6">
+      <img src="https://a842869143-source.github.io/wheelwindow/images/cover-en-light.webp?v=6" width="100%" alt="WheelWindow checks six pinned Python packages across four platforms. Five have wheels on Linux ARM64.">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://a842869143-source.github.io/wheelwindow/files.html?lang=en&amp;check=1">Check&nbsp;files</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&amp;compare=1">History</a>&nbsp;&nbsp;<a href="https://a842869143-source.github.io/wheelwindow/?lang=en&amp;check=1">Replay</a> &ensp; <a href="#quickstart">Install</a>&nbsp;&nbsp;<a href="docs/action.md">Actions</a>&nbsp;&nbsp;<a href="README.zh-CN.md">中文</a>
+  <a href="https://a842869143-source.github.io/wheelwindow/stack.html?lang=en">Try&nbsp;the&nbsp;matrix</a>&ensp;·&ensp;<a href="https://a842869143-source.github.io/wheelwindow/footprint.html?lang=en&amp;check=1">Open&nbsp;a&nbsp;wheel</a>&ensp;·&ensp;<a href="#quickstart">Install</a>&ensp;·&ensp;<a href="docs/action.md">Actions</a>&ensp;·&ensp;<a href="README.zh-CN.md">中文</a>
 </p>
 
-WheelWindow checks Python releases. Find missing wheels before you publish, see when each platform got a match and compare the files on GitHub and PyPI.
+**WheelWindow checks whether your Python packages have wheels for the environments you ship to.** Select a gap to see the file that failed to match. Trace the last working version, compare two archives or check what reached PyPI.
 
-### Three releases to explore
+### One missing wheel out of 24
+
+[Six pinned packages](examples/stack/requirements.txt) cover three of four platforms on Python 3.12. Linux ARM64 is missing `hdbscan==0.8.42`. That release has a source archive, so a successful version resolution can still leave a build to do. [See the original report in uv](https://github.com/astral-sh/uv/issues/19372).
+
+[Open the matrix](https://a842869143-source.github.io/wheelwindow/stack.html?lang=en) and try [free-threaded 3.13](https://a842869143-source.github.io/wheelwindow/stack.html?lang=en&python=3.13t) or [Python 3.14](https://a842869143-source.github.io/wheelwindow/stack.html?lang=en&python=3.14). The saved pins now have **5** or **16** gaps. Switching versions uses the same snapshots.
+
+| What are you checking? | Open a tool | Evidence |
+| --- | --- | --- |
+| Moving to a new platform | [Stack](https://a842869143-source.github.io/wheelwindow/stack.html?lang=en&check=1) | Missing pins and download estimates |
+| A wheel got bigger | [Wheel size](https://a842869143-source.github.io/wheelwindow/footprint.html?lang=en) | File changes, duplicates and size limits |
+| GitHub and PyPI disagree | [File check](https://a842869143-source.github.io/wheelwindow/files.html?lang=en&check=1) | Missing files, SHA-256 and yank flags |
+| Choosing a release | [Release history](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&finder=1#cargo-xwin) | Latest matching version and recovery |
+| A lockfile missed an upload | [Upload replay](https://a842869143-source.github.io/wheelwindow/?lang=en#delay) | First matching file on a timeline |
+
+Press **Ctrl K** or **⌘ K** to switch tools. Public lookups send reviewed names and versions to PyPI. A file check also queries GitHub. Local wheels stay on your device.
+
+## Quickstart
+
+Install the [GitHub release](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.6.0) in a Python 3.10+ virtual environment. The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/).
+
+```sh
+python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.6.0/wheelwindow-0.6.0-py3-none-any.whl
+wheelwindow demo stack --html stack.html
+wheelwindow demo footprint --html size.html
+```
+
+Open either HTML file offline. For your own public pins, use one `name==version` per line. Start with a [reviewed list](examples/stack/requirements.txt) and adapt the target.
+
+```sh
+wheelwindow stack requirements.txt --pypi --target 3.12@manylinux_2_28_aarch64 --save-bundle bundle.json --html stack.html
+wheelwindow stack bundle.json --offline --target 3.12@win_amd64
+```
+
+A gap returns **1** and still writes the report and bundle. Only listed pins are checked. Test dependency resolution, installation and imports separately. [Supported input](docs/stack.md) · [Six offline upload replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.6.0/WheelWindow-offline.html)
+
+## What made the wheel bigger?
+
+WheelWindow’s own wheel grew by **44,832 bytes** from 0.4.0 to 0.5.0. The largest new file was an lxml release snapshot. It took 76,669 bytes unpacked and 13,007 bytes in the archive.
+
+<p align="center">
+  <a href="https://a842869143-source.github.io/wheelwindow/footprint.html?lang=en">
+    <picture>
+      <source media="(max-width: 680px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 940px) and (prefers-color-scheme: dark)" srcset="docs/images/size-en-dark-small.webp">
+      <source media="(max-width: 680px), (min-width: 768px) and (max-width: 940px)" srcset="docs/images/size-en-light-small.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/size-en-dark.webp">
+      <img src="docs/images/size-en-light.webp" width="100%" alt="The wheel grew by 36.1%. Open the treemap to inspect individual file sizes and changes.">
+    </picture>
+  </a>
+</p>
+
+[Select a file](https://a842869143-source.github.io/wheelwindow/footprint.html?lang=en&view=change) to see its previous size and SHA-256. To check your build, replace the example paths with two wheels for the same project and tags.
+
+```sh
+wheelwindow footprint dist/widget-2.0-py3-none-any.whl --base previous/widget-1.9-py3-none-any.whl --max-growth 100KiB --html size.html
+```
+
+[Size budgets](docs/footprint.md) apply to the full compressed archive. The map shows unpacked bytes. A repeated file may be a required license.
+
+## Did the same files reach PyPI?
 
 **[spaCy&nbsp;3.8.14](https://a842869143-source.github.io/wheelwindow/files.html?lang=en#spacy-3.8.14)** &ensp; GitHub listed 40 files and PyPI listed 30. Nine wheels and one source archive were unique to GitHub.
 
@@ -25,26 +83,16 @@ WheelWindow checks Python releases. Find missing wheels before you publish, see 
 
 These [public records](docs/channels.md) were saved on 30 December 2026. Choose **Recheck** to request fresh listings or **Export → Offline HTML** to save a searchable report. The browser only reads metadata.
 
-## Quickstart
-
-[Paste a GitHub Release URL and a PyPI version](https://a842869143-source.github.io/wheelwindow/files.html?lang=en&check=1) to compare a public release in your browser. For the CLI, use a Python 3.10+ virtual environment. The only runtime dependency is [packaging](https://packaging.pypa.io/en/stable/).
-
-```sh
-python -m pip install https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/wheelwindow-0.5.0-py3-none-any.whl
-wheelwindow demo files --html files.html
-```
-
-Open `files.html` offline. Search for `cp314`, select a wheel and copy a note with the evidence. Try `wheelwindow demo digest` for lxml or `wheelwindow demo synced` for a complete match.
-
-[Release files and checksums](https://github.com/a842869143-source/wheelwindow/releases/tag/v0.5.0) · [Six offline upload replays](https://github.com/a842869143-source/wheelwindow/releases/download/v0.5.0/WheelWindow-offline.html)
-
-### Compare a live release
+<details>
+<summary><strong>Compare a live GitHub release with PyPI</strong></summary>
 
 ```sh
 wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-v3.8.14 --html files.html
 ```
 
 This check returned **1** for the saved example. A difference, a missing hash on a shared file or a PyPI yank needs review. The report lists the affected files. [Save both inventories](docs/channels.md#save-the-evidence-once) to rerun the check offline or [allow an intentional GitHub-only file](docs/channels.md#allow-an-intentional-difference) by exact name.
+
+</details>
 
 ## Late upload or missing build?
 
@@ -66,6 +114,8 @@ This check returned **1** for the saved example. A difference, a missing hash on
 At five minutes, cargo-xwin [0.22.0](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&after=2703&wait=1&v=0.22.0&target=3.12%40win_amd64#cargo-xwin) covered **3/8** targets. At 45 min 03 s it covered **8/8**. Both 0.24.1 and 0.24.2 stayed at **5/8**. Compare against the last complete release to [see the three lost targets](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&base=0.23.1&head=0.24.2&changed=1#cargo-xwin).
 
 [Compare PyPI versions](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&compare=1) with your own list of Python and platform pairs. Focus on gaps and delays, then export the full matrix as CSV. In [upload replay](https://a842869143-source.github.io/wheelwindow/?lang=en&check=1), jump straight to the first wheel that matches an environment.
+
+[Find the latest matching version](https://a842869143-source.github.io/wheelwindow/trials.html?lang=en&finder=1&target=3.12%40win_amd64#cargo-xwin) for a single platform or the entire target list. In this selection, Windows x64 lost two releases in a row and recovered in 0.25.0. [How versions are ranked](docs/history-choice.md)
 
 ## Check your release
 
@@ -127,12 +177,14 @@ A wheel missing from the receipt points to the build or artifact collection. A f
 
 ## GitHub Action
 
+Use the same action to [check pinned packages](docs/action.md#check-pinned-packages) or [limit wheel growth](docs/action.md#measure-wheel-size-and-growth). The example below checks a complete release directory.
+
 Try a read-only job after collecting the release files. Replace the example targets with yours. `warn` writes policy failures to the job summary and sets `passed=false`. Invalid inputs and operational errors still fail the step.
 
 ```yaml
 - name: Check assembled wheels
   id: wheels
-  uses: a842869143-source/wheelwindow@v0.5.0
+  uses: a842869143-source/wheelwindow@v0.6.0
   with:
     mode: warn
     source: dist/
@@ -149,7 +201,7 @@ Try a read-only job after collecting the release files. Replace the example targ
 In this example the requested environment matched, but the file's SHA-256 differed. Read `check-passed` and `reconciled` separately, or use `passed` for the combined result.
 
 ```yaml
-- uses: a842869143-source/wheelwindow@v0.5.0
+- uses: a842869143-source/wheelwindow@v0.6.0
   with:
     source: 'pypi:lxml==6.2.1'
     targets: '3.10@manylinux_2_28_i686'

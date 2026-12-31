@@ -21,6 +21,7 @@
   const liveKey = "@current";
   let problemsOnly = false;
   let pair = null,
+    choices,
     rows = [],
     columns = [];
   const validTime = (s) => s === "all" || (/^(0|[1-9]\d{0,9})$/.test(s) && Number(s) <= 3155760000);
@@ -82,18 +83,7 @@
     return duration(us, true) + (fraction ? "." + fraction : "");
   }
   function cell(i, j, data = example) {
-    const v = data.versions[j],
-      release = data.releases[v];
-    const [file, value] = release.cells[i];
-    const elapsed = file && uploadDelay(release.first, value);
-    const state = file
-      ? cutoff === "all" || elapsed <= Number(cutoff) * 1e6
-        ? "ok"
-        : "late"
-      : value === "yanked" || release.files === release.yanked
-        ? "yanked"
-        : "gap";
-    return { v, release, file, value, elapsed, state };
+    return releaseMatch(data, data.versions[j], i, cutoff);
   }
   function filterLibrary() {
     const term = $("filter").value.trim().toLowerCase();
@@ -144,6 +134,7 @@
     url.searchParams.set("lang", t("en", "zh"));
     if (cutoff !== "300") url.searchParams.set("after", cutoff);
     if (!pair && problemsOnly) url.searchParams.set("problems","1");
+    if (!pair && $("versionFinder").open) url.searchParams.set("finder", "1");
     if (!$("analysis").hidden) url.searchParams.set("wait", "1");
     const addPair = (params) => {
       if (!pair) return;
@@ -171,6 +162,7 @@
     return url.href;
   }
   function showDetails() {
+    showChoice();
     const { v, release, file, value, elapsed, state } = cell(row, col);
     const target = example.targets[row],
       [platform, py] = label(target);
@@ -384,6 +376,114 @@
   function scrollHint() {
     const area = $("matrix").parentElement;
     $("hint").hidden = area.scrollWidth <= area.clientWidth + 1;
+  }
+  const finder = $("versionFinder");
+  finder.open = query.get("finder") === "1";
+  finder.ontoggle = () => {
+    if (local || pair || preloading || document.querySelector("dialog[open]")) return;
+    $("history").href = link();
+    if (location.protocol.startsWith("http")) history.replaceState(null, "", link());
+  };
+  finder.onkeydown = (event) => {
+    if (event.key !== "Escape" || event.target.tagName === "SELECT") return;
+    finder.open = false;
+    finder.querySelector("summary").focus();
+  };
+  function inspectChoice(i, j, focus = true) {
+    if (rows.includes(i)) return choose(i, j, focus);
+    // A user can select a clean row while the matrix shows problems only.
+    problemsOnly = false;
+    row = i;
+    col = j;
+    drawGrid();
+    if (focus) choose(i, j, true);
+  }
+  $("finderTarget").onchange = (event) => inspectChoice(Number(event.target.value), col, false);
+
+  function showChoice() {
+    finder.hidden = !!pair || !rows.length;
+    if (finder.hidden) return;
+    const target = example.targets[row], item = choices.targets[target], common = choices.common;
+    const none = t("None", "无");
+    const [platform, py] = label(target, true);
+    $("finderLabel").textContent = platform + (target === "sdist" ? "" : " · Py " + py);
+    $("finderLatest").textContent = item.latest || none;
+    $("finderCommon").textContent = common.latest || none;
+    finder.classList.toggle("single-target", example.targets.length === 1);
+    $("finderTarget").value = String(row);
+    $("finderTotal").textContent = t("All " + example.targets.length + " targets", "全部 " + example.targets.length + " 项");
+    const timing = item.latest === item.latest_all_uploads && common.latest === common.latest_all_uploads;
+    $("finderCutoff").textContent = cutoff === "all"
+      ? t("All uploads", "全部上传")
+      : t("By +" + cutoff + "s", "等待 " + cutoff + " 秒");
+    $("finderFull").textContent = timing ? t("Matched after", "匹配耗时") : t("All uploads", "全部上传");
+    finder.classList.toggle("show-time", timing);
+
+    function jump(v, context, i = row) {
+      const j = example.versions.indexOf(v);
+      const state = cell(i, j).state;
+      const b = el("button", null, state);
+      b.append(icon(glyph[state]), el("span", v));
+      b.title = [context, v, example.targets[i], stateText(state)].join(" · ");
+      b.setAttribute("aria-label", b.title);
+      b.onclick = () => inspectChoice(i, j);
+      return b;
+    }
+    // For a common match, show the row whose upload completed that version.
+    function latest(id, v, all, time) {
+      if (time) time.textContent = "—";
+      if (!v) return $(id).replaceChildren(none);
+      const j = example.versions.indexOf(v);
+      let i = row;
+      if (all) {
+        const elapsed = example.targets.map((_, k) => cell(k, j).elapsed);
+        i = elapsed.indexOf(Math.max(...elapsed));
+      }
+      const context = all ? t("Last target to match", "最后匹配的目标") : t("Latest match", "最新匹配");
+      const limit = time ? $("finderCutoff").textContent : $("finderFull").textContent;
+      $(id).replaceChildren(jump(v, context + " · " + limit, i));
+      if (time) {
+        const [whole, fraction] = exactDuration(cell(i, j).elapsed).split(".");
+        time.textContent = whole;
+        if (fraction) time.append(el("wbr"), el("span", "." + fraction));
+      }
+    }
+    latest("targetBy", item.latest, false, $("targetTime"));
+    latest("commonBy", common.latest, true, $("commonTime"));
+    if (!timing) {
+      latest("targetFull", item.latest_all_uploads, false);
+      latest("commonFull", common.latest_all_uploads, true);
+    }
+
+    const gaps = $("finderGaps"), gap = item.last_gap;
+    gaps.replaceChildren();
+    if (gap) {
+      const rail = el("div", null, "finder-rail");
+      const step = (v, caption, kind) => {
+        if (!v) return;
+        const stop = el("div", null, kind);
+        stop.append(el("span", caption), jump(v, caption));
+        rail.append(stop);
+      };
+      step(gap.previous_match, t("Previous match", "此前匹配"), "previous");
+      step(gap.first, gap.count > 1 ? t("First gap", "缺口起点") : t("No match", "未匹配"), "first-gap");
+      if (gap.count > 1) step(gap.last, t("Last gap", "缺口末版"), "last-gap");
+      step(gap.recovered_at, gap.previous_match ? t("Returned", "恢复匹配") : t("First match", "首次匹配"), "return");
+      const message = gap.count === choices.versions.length
+        ? t("No match in any selected version", "所选版本均未匹配")
+        : t("Most recent gap · " + gap.count + (gap.count === 1 ? " release" : " releases"), "最近一次缺口涉及 " + gap.count + " 个所选版本");
+      gaps.append(el("h3", message), rail);
+    } else if (!item.yanked.length) {
+      gaps.append(el("p", t("A matching file appears in every selected version.", "每个所选版本均有匹配文件。")));
+    }
+    const exceptions = $("finderExceptions");
+    exceptions.replaceChildren();
+    for (const kind of ["late", "yanked"]) {
+      if (!item[kind].length) continue;
+      const line = el("div"), caption = stateText(kind);
+      line.append(el("span", caption), ...item[kind].map((v) => jump(v, caption)));
+      exceptions.append(line);
+    }
   }
   function difference(i) {
     const a = cell(i, pair.base),
@@ -664,6 +764,9 @@
     }
   };
   function drawGrid() {
+    choices = versionChoice(example, cutoff);
+    $("finderTarget").setAttribute("aria-label", t("Choose a target", "选择目标"));
+    $("finderTarget").replaceChildren(...example.targets.map((key, i) => new Option(key, String(i))));
     drawReadiness();
     drawPair();
     $("analysisTitle").textContent = pair
@@ -999,6 +1102,38 @@
       $("text").select();
     }
   }
+  function choiceMarkdown(point) {
+    const none = t("None", "无"), common = choices.common;
+    const lines = [
+      "",
+      t("#### Latest matches in selected versions", "#### 所选版本中的最新匹配"),
+      "",
+      t("| Target | By cutoff | All uploads | Last gap | Late | Yanked |", "| 目标 | 截止时 | 全部上传 | 最近一次缺口 | 晚到 | 撤回 |"),
+      "|---|---|---|---|---|---|",
+      "| " + [t("All targets", "全部目标"), common.latest || none, common.latest_all_uploads || none, "—", "—", "—"].join(" | ") + " |",
+    ];
+    for (const [key, entry] of Object.entries(choices.targets)) {
+      const gap = entry.last_gap;
+      let note = "—";
+      if (gap?.count === choices.versions.length) note = t("Missing throughout", "全程缺失");
+      else if (gap) {
+        note = gap.first;
+        if (gap.count > 1) note += " … " + gap.last + " (" + gap.count + ")";
+        if (gap.previous_match) note = t("Matched ", "此前匹配 ") + gap.previous_match + " → " + note;
+        if (gap.recovered_at)
+          note += " → " + (gap.previous_match ? t("returned ", "恢复匹配 ") : t("first match ", "首次匹配 ")) + gap.recovered_at;
+      }
+      lines.push("| " + [
+        "`" + key + "`", entry.latest || none, entry.latest_all_uploads || none, note,
+        entry.late.join(", ") || "—", entry.yanked.join(", ") || "—",
+      ].join(" | ") + " |");
+    }
+    lines.push("", point + t(
+      " · PEP 440 order. Gaps use all uploads and exclude yanked matches. Unselected versions are unknown.",
+      " · 按 PEP 440 排序。缺口按全部上传判断，排除撤回的匹配。未选版本不在结论范围内。"
+    ));
+    return lines;
+  }
   function markdown() {
     const stats = releaseReadiness(example, cutoff);
     const point = cutoff === "all" ? t("all uploads", "全部上传") : "+" + cutoff + "s";
@@ -1064,6 +1199,7 @@
         );
       }
     }
+    lines.push(...choiceMarkdown(point));
     const repeats = Object.entries(stats.recurring_gaps);
     if (repeats.length) {
       lines.push("", t("Recurring gaps", "重复缺口"), "");

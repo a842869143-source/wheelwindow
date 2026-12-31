@@ -9,6 +9,59 @@ function uploadDelay(first, utc) {
   );
 }
 
+// Keep the matrix, version finder and exported evidence on the same cutoff.
+function releaseMatch(project, v, i, cutoff) {
+  const release = project.releases[v];
+  const [file, value] = release.cells[i];
+  const elapsed = file && uploadDelay(release.first, value);
+  const state = file
+    ? cutoff === "all" || elapsed <= Number(cutoff) * 1e6
+      ? "ok"
+      : "late"
+    : value === "yanked" || release.files === release.yanked
+      ? "yanked"
+      : "gap";
+  return { v, release, file, value, elapsed, state };
+}
+
+// Mirror history.version_choice. The input retains the user's column order.
+// Only the summary follows the PEP 440 order supplied by Python or historyIndex.
+function versionChoice(project, cutoff) {
+  const versions = project.version_order;
+  const common = { latest: null, latest_all_uploads: null };
+  const targets = Object.fromEntries(project.targets.map((key) => [key, {
+    latest: null, latest_all_uploads: null, last_gap: null, late: [], yanked: [],
+  }]));
+  for (const [j, v] of versions.entries()) {
+    let ready = true, complete = true;
+    project.targets.forEach((key, i) => {
+      const item = targets[key];
+      const { state, file } = releaseMatch(project, v, i, cutoff);
+      if (state !== "ok") ready = false;
+      if (!file) complete = false;
+      if (state === "yanked") {
+        item.yanked.push(v);
+      } else if (state === "gap") {
+        if (!item.last_gap || item.last_gap.last !== versions[j - 1]) {
+          item.last_gap = {
+            first: v, count: 0, previous_match: item.latest_all_uploads, recovered_at: null,
+          };
+        }
+        item.last_gap.last = v;
+        item.last_gap.count++;
+      } else {
+        if (item.last_gap) item.last_gap.recovered_at ??= v;
+        item.latest_all_uploads = v;
+        if (state === "late") item.late.push(v);
+        else item.latest = v;
+      }
+    });
+    if (ready) common.latest = v;
+    if (complete) common.latest_all_uploads = v;
+  }
+  return { versions, common, targets };
+}
+
 // Aggregate by release, not by file. A slow upload in a release with a gap
 // does not mean that waiting can complete that release.
 function releaseReadiness(project, cutoff) {

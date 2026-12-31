@@ -1,4 +1,4 @@
-/* Shared frame for file checks, history and upload replays. */
+/* Shared frame, typography and evidence colours. */
 :root {
   color-scheme: light;
   --page: #fff;
@@ -365,4 +365,91 @@ main { padding-top:28px }
   .board,.inspect { border-radius:12px }
   .lead { margin-bottom:16px }
   main { padding-top:19px }
+}
+
+/* Tool switcher. Keep five destinations visible even on narrow screens. */
+.reader-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.bar nav { gap:clamp(16px,1.6vw,34px) }
+#findTool { gap:6px; border:1px solid var(--line); min-height:31px; padding-inline:8px; margin-right:4px }
+#findTool kbd { font:510 12px/1.4 var(--type) }
+#toolbox { padding:0; width:min(535px,calc(100% - 26px)); border-radius:14px; border:1px solid var(--line) }
+.tool-search,.tool-help { display:flex; align-items:center; color:var(--sub) }
+.tool-search { padding:10px 12px 10px 20px; border-bottom:1px solid var(--line) }
+.tool-search > svg:not([xmlns]) { width:19px; height:19px; color:var(--iris) }
+#toolbox #toolText { border:0; outline:none; font-size:16px; padding:0 12px; min-height:40px; background:transparent }
+.tool-help { gap:6px; font-size:12px; border-top:1px solid var(--line); padding:12px 20px }
+.tool-help span { margin-right:10px }
+.tool-help kbd { font-size:12px }
+#toolList { padding:8px; overflow:auto; max-height:min(475px,calc(100dvh - 190px)); overscroll-behavior:contain }
+#toolList [role=option] { display:flex; align-items:center; padding:10px 12px; border-radius:8px; color:var(--sub); cursor:pointer; gap:14px }
+#toolList [role=option] svg:first-child { width:20px; height:20px }
+#toolList [role=option] svg:last-child { margin-left:auto }
+#toolList [aria-selected=true] { background:var(--wash); color:var(--iris); box-shadow:inset 0 0 0 1px var(--tint) }
+#toolList strong { font-size:14px; color:var(--ink) }
+#toolList span { display:block; font-size:13px; color:var(--sub) }
+#emptyTools { padding:6px 22px 30px }
+@media(max-width:1420px) {
+  .bar { gap:clamp(16px,1.8vw,26px) }
+  .utilities .repo { display:none }
+  .bar nav { gap:18px }
+}
+@media(max-width:1250px) {
+  nav span:not(.short) { display:none }
+  nav .short { display:inline }
+  .bar { gap:17px }
+  .bar nav { gap:16px }
+  #findTool kbd { display:none }
+  #findTool { border:0; padding:0 6px; margin:0 }
+}
+@media(max-width:1060px) and (min-width:780px) {
+  .bar nav a svg { display:none }
+  .brand { font-size:18px; gap:8px }
+  .bar { gap:clamp(14px,2vw,26px) }
+  .utilities { gap:2px }
+  .utilities .primary { margin-left:3px; padding-inline:10px }
+}
+@media(max-width:900px) and (min-width:780px) {
+  .bar { gap:12px; padding-inline:17px }
+  .bar nav { gap:12px }
+  .bar nav a,.utilities .quiet,.utilities .primary { font-size:13px }
+  #lang svg,.utilities .primary svg { display:none }
+  .utilities .quiet { padding-inline:5px }
+}
+@media(max-width:779px) {
+  .bar nav { gap:7px }
+  .bar nav a { gap:5px }
+  .bar nav a svg { width:16px; height:16px }
+  .utilities .repo { display:none }
+}
+@media(max-width:520px) {
+  :root { --bar:112px }
+  .bar { grid-template-rows:55px 56px; min-height:calc(var(--bar) - 1px) }
+  .bar nav { gap:3px }
+  .bar nav a { flex-direction:column; gap:2px; font-size:12.5px; min-width:0; line-height:1.4 }
+  .bar nav a[aria-current]::after { inset-inline:7px }
+  .bar nav a svg { width:18px; height:18px }
+  .utilities .primary svg { display:none }
+}
+@media(max-width:435px) {
+  .bar .brand { font-size:16px; gap:5px }
+  .brand img,.brand svg { width:23px; height:23px }
+  .utilities .primary { padding-inline:7px; font-size:12.5px }
+  .utilities .quiet { padding-inline:5px }
+  #findTool { padding-inline:5px }
+}
+@media(max-width:385px) {
+  .bar .brand span { display:none }
+  .bar .brand img,.bar .brand svg { width:27px; height:27px }
+  .bar .utilities { gap:4px }
+  .bar .utilities .quiet { min-width:31px }
+  .bar .utilities .primary { padding-inline:9px }
+}
+@media(forced-colors:active) {
+  #toolList [aria-selected=true] { outline:2px solid Highlight }
+}
+@media print {
+  .masthead,.rail,.tools-menu,.work-actions,.primary,.skip,.quiet,dialog,#toast { display:none!important }
+  html,body { background:white; color:black }
+  .layout,.workspace,.inspect { display:block; position:static }
+  .inspect,.board { box-shadow:none }
 }

@@ -6,11 +6,19 @@ A target passes when one wheel in the selected release has a compatible filename
 
 - `pypi:distribution==version` sends one release-specific [PyPI JSON API](https://docs.pypi.org/api/json/#get-a-release) query with bounded retries on transient errors. The CLI never follows file URLs. It reads the `urls` array and per-file metadata. The project-level `info.requires_python` cannot establish the requirements of every wheel.
 - A flat distribution directory contains one project and version. Only `.whl`, `.tar.gz` and `.zip` files enter the inventory. Gather platform artifacts from nested job directories first. Links, empty files, mixed releases, invalid wheel metadata and unsupported archive names fail the check. Keep unrelated ZIP files elsewhere.
-- WheelWindow reads the sole top-level `.dist-info/METADATA` header block in each wheel and checks name and version. It hashes local files and treats source archives as opaque bytes. It does not check internal `WHEEL` tags, validate `RECORD`, inspect native libraries, run builds or import the inspected project.
-- A snapshot stores normalized project and version, origin, filenames, SHA-256, per-file Python requirements, upload timestamps and yank flags. New build receipts also record file sizes. Old receipts without sizes still work for digest comparisons. The build receipt has no upload dates. Its digest is meaningful only if you trust the receipt and the index response.
+- The release inventory checker reads the sole top-level `.dist-info/METADATA` header block in each wheel and checks name and version. It hashes local files and treats source archives as opaque bytes. It does not check internal `WHEEL` tags, validate `RECORD`, inspect native libraries, run builds or import the inspected project.
+- A snapshot stores normalized project and version, origin, filenames, SHA-256, per-file Python requirements, upload timestamps and yank flags. Build receipts and new snapshots from the PyPI release JSON API also record file sizes when available. Old receipts without sizes still work for digest comparisons. The build receipt has no upload dates. Its digest is meaningful only if you trust the receipt and the index response.
 - A `host` profile records the current interpreter's release triple and [packaging.tags.sys_tags](https://packaging.pypa.io/en/stable/tags.html#packaging.tags.sys_tags). It does not query the user's pip installation. Prerelease suffixes are omitted, and pip may bundle a different version of packaging. Inspect the file before sharing it.
 
+### Check several packages or inspect a local archive
+
+[Stack](stack.md) applies the wheel matcher independently to every exact pin and target. A target is complete only if **every** listed version has a matching non-yanked wheel. The download estimate uses the first matching file for each package and omits incomplete totals. No package is installed.
+
+[Wheel size](footprint.md) reads one or two local wheel archives. It also checks the inner `WHEEL` tags, streams or bounds decompression, and compares members by content digest. Full compressed archive bytes drive size and growth gates. Per-file differences describe unpacked bytes.
+
 ### Compare several releases
+
+[Find a matching release](history-choice.md) explains how the highest matching version, gaps and recovery are computed from the selected versions.
 
 `wheelwindow plan pypi:project==version --python 3.12 -o targets.txt` drafts a list using eligible wheels in one reference release. Repeat `--python` to include multiple minors. It keeps the lowest matching modeled floors within a platform family when their tag sets nest. One universal2 wheel can cover two targets. A pure Python wheel can cover many. A minor with no match is rejected. Review the proposed targets, especially Python versions, planned retirements and files outside the model. The `# wheelwindow-project:` comment prevents accidental use on a different project. Plain target lists remain valid.
 

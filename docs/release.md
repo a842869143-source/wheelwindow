@@ -14,12 +14,15 @@ python scripts/acceptance.py dist receipt.json
 python scripts/build_site.py --check --offline WheelWindow-offline.html
 python scripts/build_trials.py --check
 python scripts/build_files.py --check
+python scripts/build_workbench.py --check
 node scripts/check_files.cjs
+node scripts/check_stack.cjs
+node scripts/check_wheel_reader.cjs
 node scripts/coverage.cjs --check
 python scripts/release_assets.py dist WheelWindow-offline.html receipt.json SHA256SUMS.txt
 ```
 
-4. Install the wheel in a fresh environment and run the offline demos, including `files`, `digest` and `synced`. Check the file pairs in the installed wheel against the hosted results. Make sure the wheel and sdist contain no local configuration. Inspect the source diff and run the public repository's check workflow on the exact release commit.
+4. Install the wheel in a fresh environment and run the offline demos, including `stack`, `footprint`, `files`, `digest` and `synced`. Check the stack, local wheel comparison and file pairs in the installed wheel against the hosted results. Test the two new action modes using saved inputs. Verify all five Pages tools and the read-only browser job. Make sure the wheel and sdist contain no local configuration. Inspect the source diff and run the public repository's check workflow on the exact release commit.
 5. For releases with the frozen evidence bundle, verify the [study results](../study/README.md) and regenerate the final manifest with `WheelWindow-study.zip` as the last argument to `scripts/release_assets.py`. This checks the archive's contents and includes its own file digest. The four ordinary build artifacts should be identical to CI.
 6. Compare the local SHA-256 sums with the CI log. Resolve any differences. Tag the reviewed commit and attach the wheel, sdist, offline HTML, receipt, study archive if applicable, and sums to the corresponding GitHub release. Verify all published asset digests.
 7. Check the site and links, record known limitations in the notes and preserve any real discrepancies as regression tests. Publishing to package indexes is a separate decision.

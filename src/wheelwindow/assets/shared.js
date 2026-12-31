@@ -25,8 +25,10 @@ function toolsForPage(translate, glyphFor) {
     } catch {}
   };
   media.addEventListener("change",applyTheme);
+  const updateTools = toolFinder(translate, glyphFor);
   function update() {
     applyTheme();
+    updateTools();
     const language = document.getElementById("lang");
     language.lang = translate("zh-CN","en");
     language.replaceChildren(glyphFor("globe"),translate("中文","English"));
@@ -93,4 +95,121 @@ function toolsForPage(translate, glyphFor) {
     return mark;
   }
   return {update, wheel, linkFiles};
+}
+
+// All actions point to controls already on this page. No search query leaves the tab.
+function toolFinder(t, icon) {
+  const $ = id => document.getElementById(id);
+  const opener = $("findTool"), dialog = $("toolbox"), box = $("toolText"), list = $("toolList");
+  const shortcuts = [
+    ["stack","layers","Check pinned packages across platforms","按平台检查固定版本的依赖","pins python requirements.txt dependencies 依赖清单 依赖检查 兼容性"],
+    ["footprint","area","Compare wheel contents and sizes","比较两个 wheel 的内容和体积","local diff budget growth duplicates duplicate files treemap 体积预算 体积分析 文件大小 本地 重复文件 增长"],
+    ["fileAudit","align","Match GitHub and PyPI files","核对 GitHub 和 PyPI 的文件","sha256 sha-256 digest hash assets reconcile 摘要 哈希 文件核对"],
+    ["history","grid","Find a version with the wheels you need","查找满足目标的历史版本","latest recovery versions platform 最新 恢复"],
+    ["replay","timeline","Replay the upload timeline","回放文件到达的时间线","delay late upload time 延迟 耗时"],
+  ];
+  let rows = [], index = 0;
+  const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+  opener.querySelector("kbd").textContent = shortcut;
+  function mark(move) {
+    for (const [i, node] of Array.from(list.children).entries()) {
+      node.setAttribute("aria-selected", String(index === i));
+      if (index === i) {
+        box.setAttribute("aria-activedescendant", node.id);
+        if (move) node.scrollIntoView({block:"nearest"});
+      }
+    }
+  }
+  function choose(i) {
+    const item = rows[i];
+    if (!item) return;
+    dialog.close();
+    item.el.click();
+  }
+  function draw() {
+    index = 0;
+    box.removeAttribute("aria-activedescendant");
+    list.replaceChildren();
+    const match = box.value.trim().toLowerCase().split(/\s+/);
+    const actions = [];
+    const current = document.querySelector("nav [aria-current]");
+    const primary = document.querySelector(".utilities .primary:not([hidden])");
+    if (primary && !primary.disabled) {
+      actions.push({el:primary, key:"new open 新建 打开", symbol:"open",
+        name:primary.textContent.trim(), note:current.querySelector("span").textContent});
+    }
+    for (const [id,symbol,en,cn,keywords] of shortcuts) {
+      const el = $(id);
+      const name = el.querySelector("span").textContent;
+      actions.push({el, symbol, name, note:t(en,cn),
+        key:[id,en,cn,keywords,el.querySelector("span").dataset.t].join(" ")});
+    }
+    actions.push({el:$("theme"),symbol:"moon",name:$("theme").title,note:t("Appearance","外观"),key:"theme dark light 主题 深色 浅色"});
+    rows = actions.filter(row=>match.every(q=>(row.name+" "+row.key+" "+row.note).toLowerCase().includes(q)));
+    $("emptyTools").hidden = !!rows.length;
+    rows.forEach(({el,symbol,name,note},i)=>{
+      const option = document.createElement("div"), text = document.createElement("div");
+      option.id = "tool-option-" + i;
+      option.setAttribute("role","option");
+      const title = document.createElement("strong"), detail = document.createElement("span");
+      title.textContent = name;
+      detail.textContent = note;
+      text.append(title,detail);
+      option.append(icon(symbol),text,icon(el === current ? "check" : "right"));
+      option.onclick = () => choose(i);
+      option.onpointermove = () => { if (index !== i) { index = i; mark(false); } };
+      list.append(option);
+    });
+    list.scrollTop = 0;
+    mark(false);
+  }
+  function open() {
+    if (opener.hidden || document.querySelector("dialog[open]")) return;
+    box.value = "";
+    draw();
+    dialog.showModal();
+    box.focus();
+  }
+  document.addEventListener("keydown", e=>{
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== "k" || opener.hidden) return;
+    if (document.querySelector("dialog[open]") && !dialog.open) return;
+    e.preventDefault();
+    if (dialog.open) dialog.close();
+    else open();
+  });
+  box.oninput = draw;
+  box.onkeydown = e=>{
+    if (e.isComposing) return;
+    if (e.key === "Escape") { e.preventDefault(); dialog.close(); }
+    if (!rows.length) return;
+    if (e.key === "Enter") { e.preventDefault(); choose(index); }
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      index = (index + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length;
+      mark(true);
+    }
+  };
+  $("closeTools").onclick = () => dialog.close();
+  opener.onclick = open;
+  dialog.addEventListener("click",e=>{
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  return () => {
+    opener.hidden = document.querySelector("nav").hidden;
+    box.placeholder = t("Find a tool or action…","查找工具或操作…");
+    opener.title = t("Find a tool","查找工具") + " (" + shortcut + ")";
+    opener.setAttribute("aria-label",opener.title);
+    $("closeTools").setAttribute("aria-label", t("Close","关闭"));
+    for (const [id, ,en,cn] of shortcuts) {
+      const link = $(id);
+      link.title = t(en,cn);
+      if ((id === "stack" || id === "footprint") && !link.hasAttribute("aria-current")) {
+        const base = document.getElementById("liveBtn")?.hidden ?
+          "https://a842869143-source.github.io/wheelwindow/" : "";
+        link.href = base + id + ".html?lang=" + t("en","zh");
+      }
+    }
+  };
 }

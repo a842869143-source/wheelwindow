@@ -8,7 +8,7 @@ function historyIndex(catalog) {
   }
   const decimal = (s) => (s || "0").replace(/^0+(?=\d)/, "");
   function version(text) {
-    if (typeof text !== "string" || text.length > 80) return null;
+    if (typeof text !== "string" || text.length > 100) return null;
     const m = text
       .toLowerCase()
       .match(
@@ -35,20 +35,43 @@ function historyIndex(catalog) {
       epoch,
       parts,
       post,
+      pre: kind ? [kind, decimal(m[4])] : null,
+      dev: m[8] ? decimal(m[9]) : null,
+      local,
       key: prefix + parts.join(".") + suffix,
       value,
       stable: !kind && !m[8] && !local,
     };
   }
-  function stableOrder(a, b) {
+  // Compare normalized PEP 440 components as decimal strings. A user can
+  // explicitly select pre/dev/local versions as well as stable releases.
+  function versionOrder(a, b) {
     function cmp(x, y) {
       return x.length - y.length || (x > y ? 1 : x < y ? -1 : 0);
+    }
+    function stage(v) {
+      if (v.pre) return { a: 0, b: 1, rc: 2 }[v.pre[0]];
+      return v.dev !== null && v.post === null ? -1 : 3;
     }
     let d = cmp(a.epoch, b.epoch);
     for (let i = 0; !d && i < Math.max(a.parts.length, b.parts.length); i++) {
       d = cmp(a.parts[i] || "0", b.parts[i] || "0");
     }
-    return d || cmp(a.post ?? "", b.post ?? "");
+    d ||= stage(a) - stage(b) || cmp(a.pre?.[1] ?? "", b.pre?.[1] ?? "");
+    d ||= cmp(a.post ?? "", b.post ?? "");
+    if (d) return d;
+    if (a.dev !== b.dev) {
+      if (a.dev === null || b.dev === null) return a.dev === null ? 1 : -1;
+      return cmp(a.dev, b.dev);
+    }
+    const x = a.local?.split(".") ?? [], y = b.local?.split(".") ?? [];
+    for (let i = 0; i < Math.min(x.length, y.length); i++) {
+      if (x[i] === y[i]) continue;
+      const numX = /^\d+$/.test(x[i]), numY = /^\d+$/.test(y[i]);
+      if (numX !== numY) return numX ? 1 : -1;
+      return numX ? cmp(x[i], y[i]) : x[i] > y[i] ? 1 : -1;
+    }
+    return x.length - y.length;
   }
   function selection(text, last) {
     if (last) {
@@ -167,7 +190,7 @@ function historyIndex(catalog) {
       selected.versions ||
       Array.from(groups.values(), (g) => g.v)
         .filter((v) => v.stable)
-        .sort(stableOrder)
+        .sort(versionOrder)
         .slice(-selected.last);
     require(versions.length, "empty");
     const probe = preview.probes(labels);
@@ -202,7 +225,8 @@ function historyIndex(catalog) {
       const cells = matches.map((m) => (m.status === "ready" ? [m.filename, m.uploaded] : [null, m.status]));
       if (sdist) {
         const source = files.find((f) => !f.yanked && !f.filename.endsWith(".whl"));
-        cells.push(source ? [source.filename, source.uploaded] : [null, "missing-sdist"]);
+        const withdrawn = files.some((f) => !f.yanked) && files.some((f) => !f.filename.endsWith(".whl"));
+        cells.push(source ? [source.filename, source.uploaded] : [null, withdrawn ? "yanked" : "missing-sdist"]);
       }
       releases[v.value] = {
         first: files[0].uploaded,
@@ -219,6 +243,7 @@ function historyIndex(catalog) {
       skipped,
       sdist,
       versions: versions.map((v) => v.value),
+      version_order: versions.slice().sort(versionOrder).map((v) => v.value),
       targets: sdist ? labels.concat("sdist") : labels,
       releases,
       focus: versions.at(-1).value,

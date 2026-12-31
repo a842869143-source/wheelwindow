@@ -1,24 +1,32 @@
 name: WheelWindow release check
-description: Check Python wheel coverage and compare PyPI files with a build or GitHub Release.
+description: Check releases, test pinned package coverage or track wheel size changes.
 author: WheelWindow contributors
 branding:
   color: blue
   icon: package
 inputs:
+  command:
+    description: 'Choose check for a release, stack for pinned projects or footprint for a local wheel.'
+    default: 'check'
   source:
-    description: 'A distribution directory, snapshot path, pypi:project==version or pypi:from-build with built.'
+    description: 'Release input, stack bundle or public pins file, or local wheel for footprint.'
     required: true
+  pypi:
+    description: 'For stack only. Send exact public names and versions in the pins file to pypi.org.'
+    default: 'false'
   mode:
     description: 'enforce fails on policy violations. warn records them without blocking. Operational errors always fail.'
     default: 'enforce'
   file-limit:
-    description: 'Maximum size per staged file, e.g. 100MiB.'
+    description: 'Maximum size per staged file for check or maximum archive size for footprint, e.g. 100MiB.'
+  max-growth:
+    description: 'Maximum allowed wheel archive growth for footprint, e.g. 1MiB or 0. Requires base.'
   project-limit:
     description: 'Maximum total size after upload, e.g. 10GiB. Requires project-used.'
   project-used:
     description: 'Current usage as a byte count or size. Set pypi to estimate from public metadata.'
   base:
-    description: 'Previous version as a snapshot, distribution directory or pypi:project==version.'
+    description: 'Previous snapshot, dist directory or pypi:project==version for check. Local wheel for footprint.'
   built:
     description: 'Expected dist directory or build snapshot for the same version.'
   github-repository:
@@ -48,7 +56,7 @@ inputs:
     default: 'false'
 outputs:
   receipt:
-    description: Snapshot JSON path
+    description: Release snapshot or stack bundle JSON path, empty for footprint
     value: ${{ steps.check.outputs.receipt }}
   report:
     description: Full JSON report path
@@ -60,17 +68,32 @@ outputs:
     description: True if all enabled checks passed, even in advisory mode
     value: ${{ steps.check.outputs.passed }}
   check-passed:
-    description: Coverage and build decision independent of GitHub reconciliation
+    description: Command decision independent of optional GitHub reconciliation
     value: ${{ steps.check.outputs.check-passed }}
   attempts:
-    description: Number of release checks, including the initial check
+    description: Number of checks, including the initial check
     value: ${{ steps.check.outputs.attempts }}
   lost:
     description: Number of previously covered targets that lost their wheel
     value: ${{ steps.check.outputs.lost }}
   missing:
-    description: Number of missing required targets
+    description: Missing required targets for check or missing package and target matches for stack
     value: ${{ steps.check.outputs.missing }}
+  blocked:
+    description: Number of distinct pinned projects missing a match on at least one target for stack
+    value: ${{ steps.check.outputs.blocked }}
+  complete:
+    description: Number of targets with all pins covered for stack
+    value: ${{ steps.check.outputs.complete }}
+  archive-bytes:
+    description: Exact candidate wheel size in bytes for footprint
+    value: ${{ steps.check.outputs.archive-bytes }}
+  unpacked-bytes:
+    description: Sum of uncompressed file sizes in the candidate wheel for footprint
+    value: ${{ steps.check.outputs.unpacked-bytes }}
+  growth-bytes:
+    description: Signed archive size change for footprint, empty without a baseline
+    value: ${{ steps.check.outputs.growth-bytes }}
   differences:
     description: Number of differences from the build receipt
     value: ${{ steps.check.outputs.differences }}
@@ -107,13 +130,16 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Compare release inventories
+    - name: Inspect Python distributions
       id: check
       shell: bash
       env:
+        WW_COMMAND: ${{ inputs.command }}
         WW_SOURCE: ${{ inputs.source }}
+        WW_PYPI: ${{ inputs.pypi }}
         WW_MODE: ${{ inputs.mode }}
         WW_FILE_LIMIT: ${{ inputs.file-limit }}
+        WW_MAX_GROWTH: ${{ inputs.max-growth }}
         WW_PROJECT_LIMIT: ${{ inputs.project-limit }}
         WW_PROJECT_USED: ${{ inputs.project-used }}
         WW_BASE: ${{ inputs.base }}

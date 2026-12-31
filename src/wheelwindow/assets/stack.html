@@ -1,0 +1,51 @@
+<div class="study-grid">
+  <section class="sheet" id="coverage" aria-labelledby="outcome">
+    <div class="overview">
+      <div id="ring"></div>
+      <div class="statement" aria-live="polite">
+        <h2 id="outcome"></h2>
+        <p id="issue"></p>
+      </div>
+      <div id="switchTargets" hidden>
+        <label class="reader-only" for="quickPython" data-t="Change Python version for every target|切换所有目标的 Python 版本"></label>
+        <select id="quickPython"></select>
+        <button id="editTargets" class="icon" data-alt="Edit platforms and versions|调整平台与版本"><svg><use href="#sliders"/></svg></button>
+      </div>
+    </div>
+    <div class="work-tools">
+      <div class="work-tabs">
+        <button id="allPins"><b data-t="All|全部"></b><span></span></button>
+        <button id="blockers"><b data-t="Blocked|有缺口"></b><span></span></button>
+      </div>
+      <label><svg><use href="#search"/></svg><input id="filter" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+    </div>
+    <div id="matrixWrap" tabindex="0" role="region" data-alt="Coverage by package and target|各依赖和目标的覆盖情况">
+      <table id="pins">
+        <thead><tr id="platforms"></tr></thead>
+        <tbody id="results"></tbody>
+        <tfoot><tr id="totals"></tr></tfoot>
+      </table>
+    </div>
+    <div class="work-empty" id="blank" hidden>
+      <p></p>
+      <button id="clearFilters" data-t="Show all packages|显示全部依赖"></button>
+    </div>
+    <div id="matrixKey" class="work-bottom">
+      <span><svg><use href="#check"/></svg><span data-t="Matching wheel|匹配的 wheel"></span></span>
+      <span><svg><use href="#gap"/></svg><span data-t="No match|没有匹配"></span></span>
+      <span data-t="Select a cell to see the file evidence.|点选单元格查看文件依据。"></span>
+    </div>
+  </section>
+  <aside class="detail" id="pinDetail" tabindex="-1" aria-labelledby="pinTitle">
+    <div class="detail-title"><h2 id="pinTitle" data-t="Wheel evidence|匹配依据"></h2>
+      <button class="quiet" id="copyCell"><svg><use href="#copy"/></svg><span data-t="Copy note|复制说明"></span></button>
+    </div>
+    <div class="detail-body" id="pinEvidence"></div>
+    <div id="pinLinks" class="detail-foot"></div>
+  </aside>
+</div>
+<section class="method">
+  <h2 data-t="What this check covers|检查范围"></h2>
+  <p data-t="Each cell checks Python, ABI and platform tags, Requires-Python and the current yank flag. Only listed pins count. No dependency resolution, installation or import test.|每格核对 Python、ABI、平台标签、Requires-Python 和当前撤回状态。仅检查列出的固定版本，不解析其他依赖，也不安装或导入软件。"></p>
+  <p data-t="Estimates add up the first matching wheel for each pin. A dash means a wheel or size is missing. Filters never change the totals.|预估体积按各包首个匹配的 wheel 求和。横线表示缺少匹配文件或大小未知，筛选不会影响合计。"></p>
+</section>

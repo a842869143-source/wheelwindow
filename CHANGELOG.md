@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0
+
+- Check 1–24 explicit pins across up to 48 environments with [Stack](docs/stack.md). Export the exact inputs for local rechecks. Try the frozen Linux ARM64 case with `wheelwindow demo stack`.
+- [Inspect a local wheel](docs/footprint.md), compare versions, see per-file sizes and digests, and set compressed size or growth limits. The browser reads both files on your device. Try `wheelwindow demo footprint`.
+- Find the [latest matching release](docs/history-choice.md) for one target or an entire selection, with the most recent gap and recovery. Compare matches at a cutoff with matches after all uploads.
+- Use `command: stack` or `command: footprint` in [GitHub Actions](docs/action.md). Existing workflows default to `check`.
+- Press Ctrl K or ⌘ K to search the five hosted tools in English or Chinese. Copy public example links, export interactive offline reports and use the same saved inputs across the browser and CLI.
+- Preserve byte sizes from PyPI release metadata when available. Older snapshots still load. Redirected CLI output uses UTF-8 on Windows. Report writers reject hard-linked destinations.
+
 ## 0.5.0
 
 - Compare a GitHub Release with the same PyPI version in the [browser](https://a842869143-source.github.io/wheelwindow/files.html), [CLI](docs/channels.md) or [GitHub Action](docs/action.md). Inspect one-sided files, SHA-256 differences, missing hashes and PyPI yanks. Allow intentional GitHub-only files by exact name.

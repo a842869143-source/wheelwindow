@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-__DIGEST__'; font-src 'none'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>__TITLE__ · WheelWindow</title>
+<meta name="description" content="__DESCRIPTION__">
+<!-- hosted assets -->
+<style>/*STYLE*/</style>
+</head>
+<body class="no-rail">
+<!-- shell -->
+<noscript>Enable JavaScript to explore this report or use the WheelWindow command line.</noscript>
+<main id="content" tabindex="-1">
+  <header class="work-head">
+    <div>
+      <div class="work-heading"><h1 id="workTitle">__TITLE__</h1><span id="sourceLabel"></span></div>
+      <p id="workNote"></p>
+    </div>
+    <div class="work-actions">
+      <button id="resetCase" hidden><svg><use href="#restart"/></svg><span data-t="Example|示例"></span></button>
+      <button id="sampleLink" hidden class="icon" data-alt="Copy example link|复制示例链接"><svg><use href="#link"/></svg></button>
+      <button id="command"><svg><use href="#terminal"/></svg><span data-t="Run locally|本地运行"></span></button>
+      <button id="exportBtn" aria-haspopup="dialog"><svg><use href="#exportIcon"/></svg><span data-t="Export|导出"></span><svg><use href="#down"/></svg></button>
+    </div>
+  </header>
+  <!-- tool -->
+  <footer><span id="buildInfo"></span>
+    <a id="method" rel="noreferrer" target="_blank"><span data-t="How it works|检查方法"></span><svg><use href="#external"/></svg></a>
+    <a href="https://github.com/a842869143-source/wheelwindow/blob/main/docs/action.md" rel="noreferrer" target="_blank"><span data-t="Use in CI|接入 CI"></span><svg><use href="#external"/></svg></a>
+    <a href="https://github.com/a842869143-source/wheelwindow/issues" rel="noreferrer" target="_blank"><span data-t="Report an issue|反馈问题"></span><svg><use href="#external"/></svg></a>
+  </footer>
+</main>
+<dialog id="exports" aria-labelledby="exportTitle">
+  <div class="dialogTitle"><h2 id="exportTitle" data-t="Export report|导出报告"></h2><button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button></div>
+  <div id="downloads"></div>
+  <p id="exportNote"></p>
+</dialog>
+<dialog id="runHere" aria-labelledby="runTitle">
+  <div class="dialogTitle"><h2 id="runTitle" data-t="Run locally|本地运行"></h2><button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button></div>
+  <div id="commands"></div>
+</dialog>
+<dialog id="manualCopy" aria-labelledby="selectText">
+  <div class="dialogTitle"><h2 id="selectText" data-t="Select and copy|选中并复制"></h2><button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button></div>
+  <textarea readonly aria-labelledby="selectText" id="copyText"></textarea>
+</dialog>
+<!-- hosted form -->
+<div role="status" id="toast" hidden></div>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

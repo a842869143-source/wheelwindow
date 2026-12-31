@@ -2,12 +2,14 @@
 
 ## Reporting a concern
 
-Use [GitHub private vulnerability reporting](https://github.com/a842869143-source/wheelwindow/security/advisories/new) for sensitive details if available. If that channel is unavailable, request a private contact using a minimal issue with no exploit details, credentials or private files. Never attach a real secret or an unredacted CI log. Use the current 0.5 series for fixes.
+Use [GitHub private vulnerability reporting](https://github.com/a842869143-source/wheelwindow/security/advisories/new) for sensitive details if available. If that channel is unavailable, request a private contact using a minimal issue with no exploit details, credentials or private files. Never attach a real secret or an unredacted CI log. Use the current 0.6 series for fixes.
 
 ## Trust boundaries
 
 - Treat release inputs and reports as data from their creator. A report can be edited. Recreate important checks from a trusted build receipt and the expected index.
 - The CLI reads ZIP metadata and hashes files. Use a clean, read-only distribution directory with no concurrent writers. The tool is not a sandbox. Use disposable, unprivileged workers and resource limits for unfamiliar archives.
+- The [wheel inspector](docs/footprint.md#privacy-and-limits) decompresses members within size limits and hashes their contents. It never runs package code or writes extracted files. The browser inspector has a `connect-src 'none'` policy, including when you provide a baseline. Reports include internal paths and hashes. Review them before sharing.
+- The stack checker accepts exact versions only. In the browser, **Check on PyPI** sends each project name and version to PyPI. The CLI requires `--pypi` for a public pins file. In the action use `pypi: 'true'`. Leave private names out. Importing a saved bundle, changing targets or opening a link does not start a lookup. Bundle and report exports may identify your stack.
 - PyPI queries use the release JSON API or the project Index API. This includes the optional storage estimate. Do not use `pypi:` or the hosted lookup for confidential project names. With local inputs, `--offline` refuses PyPI and GitHub lookups.
 - JSON reports and snapshots include filenames, project names, versions, hashes and compatibility data. A host profile can reveal platform and interpreter details. History reports may include host tags, filenames and exact timestamps. Review files before sharing. The tool does not intentionally include local absolute paths or credentials in report payloads. Errors printed by the OS can include paths.
 - The hosted viewer reads imported files locally in the browser. GitHub Pages serves the app without analytics or third-party scripts. After submission, the history form sends the package name to the PyPI Index API. The replay form sends the name and requested versions to PyPI. The file check sends the project and version to PyPI and the public repository and tag to `api.github.com`, then requests the asset pages by release ID. GitHub lookups use no token. No distribution or asset URLs are followed. Opening the saved examples requires no API requests.

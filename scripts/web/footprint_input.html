@@ -1,0 +1,46 @@
+<dialog id="wheelInput" class="import-dialog" aria-labelledby="wheelTitle">
+  <div class="dialogTitle">
+    <h2 id="wheelTitle" data-t="Inspect local wheels|分析本地 wheel"></h2>
+    <button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button>
+  </div>
+  <form id="wheelForm">
+    <div class="input-wheels">
+      <label for="candidateFile" class="file-zone"><svg><use href="#cube"/></svg>
+        <strong data-t="Current wheel|当前版本"></strong>
+        <span id="candidateName"></span>
+        <input type="file" accept=".whl" id="candidateFile">
+      </label>
+      <button id="reverse" class="icon" type="button" data-alt="Swap versions|交换两个版本"><svg><use href="#swap"/></svg></button>
+      <label for="baseFile" class="file-zone"><svg><use href="#cube"/></svg>
+        <strong data-t="Previous wheel · optional|旧版本（可选）"></strong>
+        <span id="baseName"></span>
+        <input type="file" accept=".whl" id="baseFile">
+      </label>
+    </div>
+    <div class="form-hint">
+      <span data-t="Use the same project and wheel tags. Up to 128 MiB per archive.|请使用项目名与兼容标签相同的 wheel，每个压缩包不超过 128 MiB。"></span>
+      <button id="clearWheels" type="button" class="quiet" data-t="Clear|清空"></button>
+    </div>
+    <p class="local-promise"><svg><use href="#open"/></svg><span data-t="Read locally. No upload, installation or execution.|只在本机读取，不上传、不安装、不执行。"></span></p>
+    <p id="wheelError" class="form-error" role="alert" hidden></p>
+    <div class="form-actions">
+      <span id="wheelProgress" role="status"></span>
+      <button type="button" id="cancelWheels" data-t="Cancel|取消"></button>
+      <button class="primary" type="submit" id="inspectWheel" data-t="Inspect files|开始分析"></button>
+    </div>
+  </form>
+</dialog>
+<dialog id="budgetInput" class="import-dialog" aria-labelledby="budgetTitle">
+  <div class="dialogTitle">
+    <h2 id="budgetTitle" data-t="Set a size budget|设置体积预算"></h2>
+    <button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button>
+  </div>
+  <form id="budgetForm">
+    <p class="form-hint" id="budgetHint"></p>
+    <label class="budget-field"><span data-t="Maximum archive size|压缩包体积上限"></span><input id="limitBytes" placeholder="1MiB" maxlength="24" autocomplete="off"></label>
+    <label class="budget-field" id="growthControl"><span data-t="Maximum increase over previous wheel|比旧版最多增加"></span><input id="growthBytes" placeholder="10KiB" maxlength="24" autocomplete="off"></label>
+    <p class="form-hint" data-t="Use whole bytes or B, KiB, MiB, GiB, KB, MB, GB. Leave a field blank to remove that budget.|请输入整数字节数，可加 B、KiB、MiB、GiB、KB、MB 或 GB。留空可取消该项限制。"></p>
+    <p id="budgetError" class="form-error" role="alert" hidden></p>
+    <div class="form-actions"><button class="quiet" type="button" id="removeBudget" data-t="Remove budgets|清除预算"></button><button class="primary" type="submit" id="applyBudget" data-t="Apply|应用"></button></div>
+  </form>
+</dialog>

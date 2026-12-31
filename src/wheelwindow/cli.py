@@ -6,11 +6,11 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import __version__, budget, render
+from . import __version__, budget, footprint, render, stack
 from .changes import changes, format_changes
 from .channels import fetch_github, format_reconciliation, reconcile
 from .engine import Options, check
-from .examples import CASES, FILE_CASES, demo, file_demo
+from .examples import CASES, FILE_CASES, demo, file_demo, footprint_demo, stack_demo
 from .history import format_history, history, read_history
 from .model import Release, require, timestamp
 from .plan import plan
@@ -52,20 +52,25 @@ def selection(audit: argparse.ArgumentParser) -> None:
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(
         prog="wheelwindow",
-        description="Check Python wheel coverage, file integrity and release timing.",
+        description="Check Python wheel coverage, contents, size and release timing.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Try offline\n"
+            "  wheelwindow demo stack --html stack.html\n"
+            "  wheelwindow demo footprint --html size.html\n"
             "  wheelwindow demo files --html files.html\n"
             "  wheelwindow demo delay --html replay.html\n"
             "  wheelwindow check dist/ --target 3.13@win_amd64 --offline\n\n"
             "Public metadata\n"
+            "  wheelwindow stack requirements.txt --pypi --target 3.12@win_amd64\n"
             "  wheelwindow reconcile pypi:spacy==3.8.14 --github explosion/spaCy --tag release-v3.8.14\n"
             "  wheelwindow history pypi:pandas --last 3 --target 3.12@win_amd64\n"
         ),
     )
     root.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = root.add_subparsers(dest="command", required=True)
+    stack.add_parser(commands)
+    footprint.add_parser(commands, outputs)
     audit = commands.add_parser("check", help="Check a build or a published release")
     audit.add_argument("source", help=SOURCE + " or pypi:from-build with --built")
     audit.add_argument("--base", help=f"Previous version: {SOURCE}")
@@ -162,10 +167,10 @@ def parser() -> argparse.ArgumentParser:
     example = commands.add_parser("demo", help="Replay a known outcome offline")
     example.add_argument(
         "case",
-        choices=(*CASES, *FILE_CASES),
+        choices=("stack", "footprint", *CASES, *FILE_CASES),
         default="delay",
         nargs="?",
-        help="File checks: files (missing), digest (different hash), synced (all match). Other cases replay uploads.",
+        help="Try pinned packages (stack), wheel size (footprint), file checks (files, digest, synced) or an upload replay.",
     )
     outputs(example)
     return root
@@ -246,7 +251,7 @@ def validate_paths(args: argparse.Namespace) -> None:
         if x and not (isinstance(x, str) and x.startswith("pypi:"))
     }
     seen = set()
-    for key in ("out", "json", "markdown", "html", "save_github", "save_pypi"):
+    for key in ("out", "json", "markdown", "html", "save_github", "save_pypi", "save_bundle"):
         path = getattr(args, key, None)
         if not path:
             continue
@@ -254,6 +259,11 @@ def validate_paths(args: argparse.Namespace) -> None:
         require(output not in seen, "Choose distinct report destinations")
         require(output not in paths, "An output would overwrite an input")
         if isinstance(output, Path):
+            # resolve() follows symlinks, but hard links can alias another file.
+            require(
+                not output.exists() or output.stat().st_nlink <= 1,
+                "Refusing to overwrite a hard-linked report destination",
+            )
             require(
                 not output.name.lower().endswith((".whl", ".zip", ".tar.gz")),
                 "Refusing to write a report over a distribution",
@@ -302,10 +312,41 @@ def write_comparison(args: argparse.Namespace, result: dict) -> None:
         emit("-", format_reconciliation(result, all_files=args.all))
 
 
+def write_workbench_demo(args: argparse.Namespace) -> None:
+    if args.case == "stack":
+        from .stack_text import format_stack as describe
+        from .workbench import stack_html as html
+
+        result = stack_demo()
+    else:
+        from functools import partial
+
+        from .workbench import footprint_html as html
+
+        describe = partial(footprint.format_footprint, all_files=args.all)
+        result = footprint_demo()
+    if args.json:
+        emit(args.json, json_text(result))
+    if args.markdown:
+        emit(args.markdown, describe(result, markdown=True))
+    if args.html:
+        emit(args.html, html(result))
+    if "-" not in (args.json, args.markdown, args.html):
+        emit("-", describe(result))
+
+
 def main(argv: list[str] | None = None) -> int:
+    # Windows pipes and files can inherit a legacy locale. Keep redirected
+    # Markdown, JSON and self-contained HTML in the same encoding as --out.
+    if not sys.stdout.isatty() and hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     args = parser().parse_args(argv)
     try:
         validate_paths(args)
+        if args.command == "stack":
+            return stack.run(args, emit)
+        if args.command == "footprint":
+            return footprint.run(args, emit)
         if args.command == "host":
             emit(args.out, json_text(host().host_dict()))
             return 0
@@ -357,6 +398,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "demo" and args.case in FILE_CASES:
             write_comparison(args, file_demo(args.case))
+            return 0
+        if args.command == "demo" and args.case in ("stack", "footprint"):
+            write_workbench_demo(args)
             return 0
         report = demo(args.case) if args.command == "demo" else evaluate(args)
         if args.json:

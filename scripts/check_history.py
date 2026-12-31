@@ -48,6 +48,7 @@ def verify_history(archive: Path | None = None) -> None:
             "cells": [r["cells"] for r in view["releases"].values()],
             "matches": [[match(r, t, False) for t in machines] for r in releases],
             "windows": [s["readiness"] for s in summaries],
+            "choices": [s["version_choice"] for s in summaries],
         }
         checks += len(releases) * len(view["targets"])
 
@@ -73,6 +74,22 @@ def verify_history(archive: Path | None = None) -> None:
         probe = Release("probe", "1", "pypi", files)
         for py in BROWSER_PYTHONS:
             add(f"probe-{py}", [probe], [f"{py}@{os}" for os in BROWSER_PLATFORMS], False)
+        # Deliberately unsorted. A late return, partial withdrawal and missing
+        # wheel can all appear in the same selection.
+        start = timestamp("2026-01-01T00:00:00Z")
+        later = timestamp("2026-01-01T00:05:00.000001Z")
+        releases = []
+        for v in ("1.10", "1.9", "1.11rc1", "1.11", "1!1.dev1", "1.11.post1"):
+            platform = "win32" if v in {"1.10", "1.11rc1"} else "win_amd64"
+            source = File(f"probe-{v}.tar.gz", "a" * 64, uploaded=start, yanked=v == "1.11.post1")
+            wheel = File(
+                f"probe-{v}-py3-none-{platform}.whl",
+                "b" * 64,
+                uploaded=later if v == "1.11" else start,
+                yanked=v == "1!1.dev1",
+            )
+            releases.append(Release("probe", v, "pypi", (source, wheel)))
+        add("order", releases, ["3.12@win_amd64", "3.12@win32"], True)
     run = subprocess.run(
         ["node", str(Path(__file__).with_suffix(".cjs"))],
         input=json.dumps({"catalog": catalog(), "cases": cases}),
@@ -85,7 +102,9 @@ def verify_history(archive: Path | None = None) -> None:
     for name, fields in expected.items():
         for field, data in fields.items():
             require(got[name][field] == data, f"History differs for {name}: {field}")
-    print(f"Browser and CLI agree on {checks} history cells and {len(cases) * len(TIMES)} windows.")
+    print(
+        f"Browser and CLI agree on {checks} history cells and {len(cases) * len(TIMES)} windows and version choices."
+    )
 
 
 if __name__ == "__main__":

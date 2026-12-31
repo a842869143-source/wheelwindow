@@ -153,6 +153,57 @@ def readiness(rows: list[dict]) -> dict:
     }
 
 
+def version_choice(rows: list[dict], labels: list[str]) -> dict:
+    """Find the highest matching *selected* versions, independent of column order."""
+    ordered = sorted(rows, key=lambda row: Version(row["version"]))
+    common = {"latest": None, "latest_all_uploads": None}
+    for row in ordered:
+        if row["state"] == "ready":
+            common["latest"] = row["version"]
+        if row["complete_at"] is not None:
+            common["latest_all_uploads"] = row["version"]
+
+    def target(key: str) -> dict:
+        latest = full = gap = None
+        late, yanked = [], []
+        in_gap = False
+        for row in ordered:
+            v = row["version"]
+            # A withdrawn file breaks a run of missing versions. Only an actual
+            # file match (even a late one) supplies evidence of a return.
+            if row["state"] == "yanked" or row["missing"].get(key) == "yanked":
+                yanked.append(v)
+            elif key in row["missing"]:
+                if not in_gap:
+                    gap = {"first": v, "count": 0, "previous_match": full, "recovered_at": None}
+                gap["last"] = v
+                gap["count"] += 1
+                in_gap = True
+                continue
+            else:
+                if gap and gap["recovered_at"] is None:
+                    gap["recovered_at"] = v
+                full = v
+                if key in row["later"]:
+                    late.append(v)
+                else:
+                    latest = v
+            in_gap = False
+        return {
+            "latest": latest,
+            "latest_all_uploads": full,
+            "last_gap": gap,
+            "late": late,
+            "yanked": yanked,
+        }
+
+    return {
+        "versions": [row["version"] for row in ordered],
+        "common": common,
+        "targets": {key: target(key) for key in labels},
+    }
+
+
 def history(
     releases: list[Release],
     machines: list[Target],
@@ -188,17 +239,20 @@ def history(
                     late[row["target"]] = evidence["filename"]
             else:
                 missing[row["target"]] = evidence["status"]
+        fully_yanked = all(f.yanked for f in release.files)
         if require_sdist:
             source = next((f for f in release.files if not f.tags and not f.yanked), None)
             if source is None:
-                missing["sdist"] = "missing-sdist"
+                # Fully yanked releases already carry a release-wide state.
+                withdrawn = not fully_yanked and any(not f.tags for f in release.files)
+                missing["sdist"] = "yanked" if withdrawn else "missing-sdist"
             else:
                 matched_times.append(source.uploaded)
                 first_matches["sdist"] = [source.filename, iso(source.uploaded)]
                 if not summary["sdists"]:
                     late["sdist"] = source.filename
         complete = max(matched_times) if not missing else None
-        if all(f.yanked for f in release.files):
+        if fully_yanked:
             state = "yanked"
         elif missing:
             state = "gap"
@@ -224,16 +278,18 @@ def history(
                 "first_matches": first_matches,
             }
         )
+    labels = [m.label for m in machines]
     return {
         "schema": "wheelwindow.history/v1",
         "engine": {"wheelwindow": __version__, "packaging": packaging.__version__},
         "project": releases[0].project,
         "after": after,
-        "targets": [m.label for m in machines],
+        "targets": labels,
         "require_sdist": require_sdist,
         "requirements": len(machines) + int(require_sdist),
         "skipped_index_filenames": skipped,
         "readiness": readiness(rows),
+        "version_choice": version_choice(rows, labels + (["sdist"] if require_sdist else [])),
         "rows": rows,
     }
 
@@ -245,10 +301,30 @@ def _elapsed(value: float | None) -> str:
     return f"{hours:02}:{seconds // 60:02}:{seconds % 60:02}"
 
 
+def _gap_text(choice: dict, total: int) -> str:
+    gap = choice["last_gap"]
+    if not gap:
+        return "—"
+    if gap["count"] == total:
+        return "Missing throughout"
+    versions = gap["first"]
+    if gap["count"] > 1:
+        versions += f" … {gap['last']} ({gap['count']})"
+    if gap["previous_match"]:
+        versions = f"Matched {gap['previous_match']} → " + versions
+    if gap["recovered_at"]:
+        label = "returned" if gap["previous_match"] else "first match"
+        versions += f" → {label} {gap['recovered_at']}"
+    return versions
+
+
 def format_history(result: dict, *, markdown: bool = False) -> str:
     total = result["requirements"]
-    title = f"{result['project']} / {total} requirements / +{result['after']}s"
+    requirements = "requirement" if total == 1 else "requirements"
+    title = f"{result['project']} / {total} {requirements} / +{result['after']}s"
     window = result["readiness"]
+    choice = result["version_choice"]
+    common = choice["common"]
     count = len(result["rows"])
     lines = [
         ("### WheelWindow · " if markdown else "") + title,
@@ -256,6 +332,9 @@ def format_history(result: dict, *, markdown: bool = False) -> str:
         f"{window['ready']}/{count} releases complete at +{result['after']}s. "
         f"{window['late']} complete later, {window['gap']} incomplete, "
         f"{window['yanked']} fully yanked.",
+        "",
+        f"Latest common file match in selection · +{result['after']}s {common['latest'] or 'none'}"
+        f" · all uploads {common['latest_all_uploads'] or 'none'}.",
     ]
     next_step = next((m for m in window["milestones"] if m["after"] > result["after"]), None)
     if next_step:
@@ -304,6 +383,34 @@ def format_history(result: dict, *, markdown: bool = False) -> str:
                 notes.append(f"- {row['version']} · {key} · {preview}{more}")
     if notes:
         lines += ["", *notes]
+    heading = "Latest matches in selected versions (PEP 440 order)"
+    lines += ["", ("#### " if markdown else "") + heading, ""]
+    if markdown:
+        lines += [
+            f"| Target | By +{result['after']}s | All uploads | Last gap | Late | Yanked |",
+            "|---|---|---|---|---|---|",
+        ]
+    for label, entry in choice["targets"].items():
+        by = entry["latest"] or "none"
+        full = entry["latest_all_uploads"] or "none"
+        gap = _gap_text(entry, count)
+        late = ", ".join(entry["late"])
+        yanked = ", ".join(entry["yanked"])
+        if markdown:
+            lines.append(f"| `{label}` | {by} | {full} | {gap} | {late or '—'} | {yanked or '—'} |")
+        else:
+            parts = [f"- {label}", f"+{result['after']}s {by}", f"all uploads {full}"]
+            if entry["last_gap"]:
+                parts.append(f"last gap · {gap}")
+            if late:
+                parts.append(f"late {late}")
+            if yanked:
+                parts.append(f"yanked {yanked}")
+            lines.append(" · ".join(parts))
+    lines += [
+        "",
+        "Gaps use all uploads and exclude yanked matches. Unselected versions are unknown.",
+    ]
     gaps = window["recurring_gaps"]
     if gaps:
         lines += ["", "Recurring gaps across full snapshots (excluding yanked matches)", ""]

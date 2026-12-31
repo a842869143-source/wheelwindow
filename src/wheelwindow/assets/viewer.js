@@ -676,7 +676,7 @@
     }
     const repo = "https://github.com/a842869143-source/wheelwindow";
     command(tr("Install from GitHub","从 GitHub 安装"),
-      "python -m pip install " + repo + "/releases/download/v0.5.0/wheelwindow-0.5.0-py3-none-any.whl");
+      "python -m pip install " + repo + "/releases/download/v0.6.0/wheelwindow-0.6.0-py3-none-any.whl");
     if (Object.hasOwn(labels,report.example)) {
       command(tr("Replay offline","离线回放"),"wheelwindow demo " + report.example + " --html replay.html");
     }

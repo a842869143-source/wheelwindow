@@ -186,8 +186,9 @@ def main() -> None:
         "0.3.0",
         "0.4.0",
         "0.5.0",
+        "0.6.0",
     ):
-        raise SystemExit("Use packaging 26.4 with WheelWindow 0.1.0, 0.2.0, 0.3.0, 0.4.0 or 0.5.0")
+        raise SystemExit("Use packaging 26.4 with a supported WheelWindow version (0.1.0 to 0.6.0)")
     if args.live or args.pack:
         pack(args.archive, args.pack)
     content, digest = read_archive(args.archive)
@@ -206,10 +207,12 @@ def main() -> None:
     writer = csv.DictWriter(output, COLUMNS, lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
-    # Versions 0.3 through 0.5 preserve the 0.2 matching rules.
+    # Versions 0.3 through 0.6 preserve the 0.2 matching rules.
     # An explicit --write always targets its own version, never the previous baseline.
     baseline = (
-        "0.2.0" if __version__ in ("0.3.0", "0.4.0", "0.5.0") and not args.write else __version__
+        "0.2.0"
+        if __version__ in ("0.3.0", "0.4.0", "0.5.0", "0.6.0") and not args.write
+        else __version__
     )
     destination = STUDY / f"results-{baseline}.csv"
     if args.write:

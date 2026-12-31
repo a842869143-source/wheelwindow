@@ -15,20 +15,28 @@ const textures = {
   dial: fs.readFileSync(process.argv[2]).toString("base64"),
 };
 
-// Read the same evidence as the file check instead of transcribing counts.
-const pair = JSON.parse(fs.readFileSync(path.join(root,"src/wheelwindow/samples/channels/spacy-3.8.14.json"), "utf8"));
-const listed = new Map(pair.pypi.files.map(f => [f.filename, f.sha256]));
-const summary = {
-  name: "spaCy " + pair.pypi.version,
-  total: pair.github.assets.length,
-  shared: pair.github.assets.filter(f => listed.has(f.name) && listed.get(f.name) === f.sha256).length
+// Derive the cover's grid from the report embedded in the shipped site.
+const site = fs.readFileSync(path.join(root,"docs/stack.html"),"utf8");
+const {report} = JSON.parse(site.match(/<script id="payload" type="application\/json">([^<]+)<\/script>/)[1]);
+const labels = {
+  manylinux_2_28_x86_64: "Linux x64",
+  manylinux_2_28_aarch64: "Linux ARM64",
+  macosx_12_0_arm64: "macOS ARM64",
+  win_amd64: "Windows x64",
 };
-if (summary.shared !== listed.size || summary.total !== 40 || pair.pypi.files.some(f=>f.yanked))
-  throw Error("Review the two file lists before redrawing the banner.");
+const summary = report.targets.map(({target, ready}, i) => {
+  const [py, os] = target.split("@");
+  if (!labels[os] || py !== "3.12") throw Error("Review the platform labels.");
+  return {name:labels[os], ready, status:report.packages.map(p=>p.cells[i].status === "ready")};
+});
+if (summary.length!==4 || report.packages.length!==6 || report.summary.missing!==1 ||
+    report.packages[0].project!=="hdbscan" || summary[1].status[0]) {
+  throw Error("Review the public pin set before drawing the cover.");
+}
 
 function paint({ dark, social, zh, mobile, summary }) {
   const W = mobile ? 428 : social ? 1280 : 1000,
-    H = mobile ? 230 : social ? 640 : 342;
+    H = mobile ? 268 : social ? 640 : 382;
   const ctx = document.querySelector("canvas").getContext("2d");
   const ratio = social ? 1 : mobile ? 3 : 2;
   ctx.canvas.width = W * ratio;
@@ -55,10 +63,10 @@ function paint({ dark, social, zh, mobile, summary }) {
   const ground = dark ? "#13132a" : "#f5f6fe";
   ctx.fillStyle = ground;
   ctx.fillRect(0, 0, W, H);
-  const s = mobile ? 0.575 : social ? 1.42 : 1;
-  const x = mobile ? 336 : social ? 985 : 784,
-    y = mobile ? 113 : social ? 315 : 170;
-  const size = mobile ? 199 : social ? 585 : 373;
+  const s = mobile ? 0.52 : social ? 1.38 : 1.06;
+  const x = mobile ? 338 : social ? 998 : 767,
+    y = mobile ? 132 : social ? 317 : 190;
+  const size = mobile ? 185 : social ? 531 : 428;
   {
     glow(
       x - 85 * s,
@@ -153,66 +161,69 @@ function paint({ dark, social, zh, mobile, summary }) {
     ctx.letterSpacing = tracking + "px";
     ctx.fillText(value, x, y);
   }
-  const titleSize = mobile ? 36 : social ? 96 : 73;
-  const titleY = mobile ? 55 : social ? 213 : 99;
-  type("WheelWindow", left - 2, titleY, titleSize, 700, ink, -0.048 * titleSize);
+  const titleSize = mobile ? 35.5 : social ? 94 : 71;
+  const titleY = mobile ? 54 : social ? 178 : 96;
+  type("WheelWindow",left-2,titleY,titleSize,700,ink,-.049*titleSize);
   const lines = zh
-    ? mobile ? ["GitHub 和 PyPI 的", "发行文件一致吗？"] : ["GitHub 和 PyPI 的发行文件一致吗？"]
-    : mobile ? ["Do GitHub and PyPI", "list the same files?"] : ["Do GitHub and PyPI list the same files?"];
-  const subSize = mobile ? 16 : social ? 31 : zh ? 23 : 24;
-  lines.forEach((line, i) => type(line, left, titleY + (mobile ? 28 : social ? 59 : 44)
-      + i * 22, subSize, zh ? 500 : 490, copy, zh ? 0 : -0.023 * subSize, zh));
+    ? mobile ? ["哪些依赖缺少", "匹配的 wheel？"] : ["哪些依赖缺少匹配的 wheel？"]
+    : mobile ? ["Which packages are", "missing wheels?"] : ["Which packages are missing wheels?"];
+  const subSize = mobile ? 17 : social ? 34 : 24;
+  lines.forEach((line,i)=>type(line,left,titleY+(mobile?30:social?56:43)+i*22,
+    subSize,zh ? 500:490,copy,zh?0:-.018*subSize,zh));
 
-  // A pair of aligned strips. Each pair of marks represents one real filename.
-  const top = mobile ? 144 : social ? 381 : 209;
-  const unit = mobile ? 13 : social ? 23 : 17;
-  const x0 = left + (mobile ? 77 : social ? 160 : 119);
-  const dx = mobile ? 3.65 : social ? 11 : 8.25;
-  const h = mobile ? 13 : social ? 22 : 17;
-  const gap = mobile ? 1.1 : social ? 3 : 2.3;
-  const full = dark ? "#53d6b2" : "#0c997d";
-  const diff = dark ? "#ff8a9f" : "#d94b69";
-  const action = dark ? "#bab4ff" : "#5145cd";
-  type(summary.name, left, top, unit, 660, ink, -unit * 0.02);
-  if (!social) {
-    const label = zh ? "查看核对结果" : "Inspect files";
-    const end = x0 + dx * summary.total - gap;
-    ctx.textAlign = "right";
-    type(label, end - unit * 1.1, top, unit * .95, zh ? 550 : 630, action, 0, zh);
-    ctx.textAlign = "left";
-    ctx.save();
-    ctx.translate(end - unit * .4, top - unit * .36);
-    ctx.scale(unit / 17, unit / 17);
-    ctx.strokeStyle = action;
-    ctx.lineWidth = 1.8;
-    ctx.lineJoin = "round"; ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-5, 5); ctx.lineTo(5, -5);
-    ctx.moveTo(-4, -5); ctx.lineTo(5, -5); ctx.lineTo(5, 4);
-    ctx.stroke();
-    ctx.restore();
-  }
-  for (const [i, channel, n] of [[0,"GitHub",summary.total],[1,"PyPI",summary.shared]]) {
-    const y = top + (mobile ? 24 : social ? 53 : 38) + i * (mobile ? 22 : social ? 41 : 30);
-    type(channel, left, y, unit, 540, copy, -unit*.023);
-    type(String(n), left+(mobile ? 49 : social ? 100 : 76), y, unit, 670, ink);
-    for (let j=0; j<summary.total; j++) {
-      const x = x0 + j * dx;
-      const y0 = y - h*.84;
-      const present = j<n;
-      const tone = j<summary.shared ? full : diff;
+  // Six pins by four targets. Colour and shape both show the missing wheel.
+  const start = mobile ? 148 : social ? 321 : 194;
+  const rowH = mobile ? 22 : social ? 46 : 32;
+  const label = mobile ? 12.2 : social ? 22 : 16;
+  const x0 = left+(mobile?96:social?194:137);
+  const dx = mobile ? 17 : social ? 58 : 43;
+  const cell = mobile ? 14.5 : social ? 50 : 37;
+  const cellH = mobile ? 13 : social ? 28 : 20;
+  const end = x0+5*dx+cell+(mobile?35:social?90:65);
+  const full = dark ? "#41cda7" : "#118d76";
+  const diff = dark ? "#ff8396" : "#c83d5d";
+  const action = dark ? "#b6b1ff" : "#493abc";
+  type("Python 3.12",left,start,label*1.05,660,ink,-label*.015);
+  ctx.textAlign = "right";
+  type(zh ? "查看实测矩阵" : "Open matrix",end-label*1.16,start,label*.96,zh?530:610,action,0,zh);
+  ctx.textAlign = "left";
+  ctx.save();
+  ctx.translate(end-label*.42,start-label*.36);
+  ctx.scale(label/17,label/17);
+  ctx.strokeStyle=action; ctx.lineWidth=1.8;
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(-5,5); ctx.lineTo(5,-5);
+  ctx.moveTo(-4,-5); ctx.lineTo(5,-5); ctx.lineTo(5,4);
+  ctx.stroke();
+  ctx.restore();
+  summary.forEach(({name,ready,status},i)=>{
+    const y = start + (mobile?26:social?62:42) + i*rowH;
+    type(name,left,y,label,540,copy,-label*.018);
+    status.forEach((ok,j)=>{
+      const cx = x0+j*dx+cell/2, cy = y-label*.35;
+      ctx.fillStyle = ok?full:diff;
       ctx.beginPath();
-      ctx.roundRect(x,y0,dx-gap,h,mobile ? 0.8:1.55);
-      if (present) {
-        ctx.fillStyle=tone;
-        ctx.fill();
+      ctx.roundRect(cx-cell/2,cy-cellH/2,cell,cellH,label*.24);
+      ctx.fill();
+      ctx.lineWidth = label*.115;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = dark?"#171833":"#fff";
+      ctx.beginPath();
+      if (ok) {
+        ctx.moveTo(cx-label*.27,cy); ctx.lineTo(cx-label*.08,cy+label*.19);
+        ctx.lineTo(cx+label*.28,cy-label*.20);
       } else {
-        ctx.strokeStyle=tone;
-        ctx.lineWidth=mobile ? 0.7:1.1;
-        ctx.stroke();
+        ctx.moveTo(cx-label*.24,cy);
+        ctx.lineTo(cx+label*.24,cy);
       }
-    }
-  }
+      ctx.stroke();
+    });
+    ctx.textAlign="right";
+    type(ready+" / 6",end,y,label,640,ready===6?ink:diff);
+    ctx.textAlign="left";
+  });
   ctx.restore();
   return ctx.canvas.toDataURL("image/png").split(",")[1];
 }

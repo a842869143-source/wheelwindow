@@ -1,0 +1,51 @@
+<dialog id="stackInput" class="import-dialog" aria-labelledby="inputTitle">
+  <div class="dialogTitle">
+    <h2 id="inputTitle" data-t="Check your packages|检查你的依赖"></h2>
+    <button class="icon quiet" data-dismiss><svg><use href="#close"/></svg></button>
+  </div>
+  <form id="stackForm">
+    <div class="mode-buttons">
+      <button type="button" id="pinsMode" data-t="Public pins|公开依赖"></button>
+      <button type="button" id="bundleMode" data-t="Local bundle|本地快照"></button>
+      <button type="button" id="reuseMode" data-t="Current targets|调整目标"></button>
+    </div>
+    <div id="pinsBlock">
+      <div class="field-title">
+        <label for="pinInput" data-t="One exact version per line|每行一个固定版本"></label>
+        <button type="button" id="openTxt" class="quiet"><svg><use href="#open"/></svg><span data-t="Open .txt|选择 .txt"></span></button>
+      </div>
+      <input type="file" id="pinsFile" hidden accept=".txt,.in,text/plain">
+      <textarea id="pinInput" spellcheck="false" autocomplete="off" placeholder="numpy==2.2.6&#10;scipy==1.15.3"></textarea>
+      <div class="form-hint"><span data-t="Up to 24 public pins. No URLs, ranges, options or markers.|最多 24 个公开依赖。不接受链接、版本范围、参数或环境标记。"></span>
+        <button type="button" class="quiet" id="useSample" data-t="Fill example|填入示例"></button>
+      </div>
+    </div>
+    <div id="bundleBlock">
+      <label class="file-zone" for="bundleFile"><svg><use href="#open"/></svg>
+        <strong data-t="Open a bundle or PyPI snapshot|打开快照包或 PyPI 快照"></strong>
+        <span id="bundleName">JSON</span>
+        <input type="file" id="bundleFile" accept=".json,application/json">
+      </label>
+      <p class="form-hint" data-t="Choose bundle.json from the browser export or CLI. This check stays on your device.|选择网页或命令行导出的 bundle.json。本次检查仅在本机完成。"></p>
+    </div>
+    <p class="form-hint" id="reuseNote" data-t="Recheck the same package versions from memory without contacting PyPI.|用已有快照重算当前清单，不会访问 PyPI。"></p>
+    <div class="field-title">
+      <label for="targetText" data-t="Target environments|目标环境"></label>
+      <button type="button" id="preset" class="quiet" data-t="Reset to four platforms|恢复四个平台"></button>
+    </div>
+    <div class="target-picker">
+      <select id="targetPython" data-alt="Python version|Python 版本"></select>
+      <select id="targetOs" data-alt="Platform tag|平台标签"></select>
+      <button type="button" id="addTarget" data-t="Add|添加"></button>
+    </div>
+    <textarea id="targetText" spellcheck="false" autocomplete="off" aria-describedby="targetLimit"></textarea>
+    <p id="targetLimit" class="form-hint" data-t="One target per line, up to 48. A trailing t selects free-threaded Python.|每行一个目标，最多 48 个。版本末尾的 t 表示自由线程版。"></p>
+    <p id="privacy" class="local-promise"><svg><use href="#globe"/></svg><span data-t="Only the package names and versions will be sent to PyPI. Keep private names out.|仅将包名和版本发往 PyPI。请勿填入私有包名。"></span></p>
+    <p id="stackError" class="form-error" role="alert" hidden></p>
+    <div class="form-actions">
+      <span id="progress" role="status"></span>
+      <button type="button" data-t="Cancel|取消" id="cancelStack"></button>
+      <button class="primary" type="submit" id="runStack"></button>
+    </div>
+  </form>
+</dialog>

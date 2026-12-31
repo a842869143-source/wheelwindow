@@ -107,6 +107,44 @@ def file_demo(key: str) -> dict:
     return result
 
 
+STACK_TARGETS = [
+    "3.12@manylinux_2_28_x86_64",
+    "3.12@manylinux_2_28_aarch64",
+    "3.12@macosx_12_0_arm64",
+    "3.12@win_amd64",
+]
+
+
+def stack_bundle() -> dict:
+    return decode(files("wheelwindow").joinpath("samples", "tools", "stack.json").read_bytes())
+
+
+def stack_demo() -> dict:
+    from .stack import evaluate
+
+    report = evaluate(stack_bundle(), targets(STACK_TARGETS, []))
+    if (
+        report["summary"]["missing"] != 1
+        or report["targets"][1]["blocked"] != ["hdbscan"]
+        or len(report["packages"]) != 6
+    ):
+        raise ValueError("Recheck the Linux ARM64 stack example")
+    return report
+
+
+def footprint_demo() -> dict:
+    report = decode(
+        files("wheelwindow").joinpath("samples", "tools", "footprint.json").read_bytes()
+    )
+    if (
+        report["summary"]["growth"] != 44_832
+        or report["candidate"]["size"] != 169_126
+        or report["base"]["size"] != 124_294
+    ):
+        raise ValueError("Recheck the WheelWindow size example")
+    return report
+
+
 def sample(name: str) -> Release:
     path = files("wheelwindow").joinpath("samples", name + ".json")
     return Release.from_dict(decode(path.read_bytes()))

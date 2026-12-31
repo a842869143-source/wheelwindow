@@ -1,0 +1,12 @@
+{
+  "name": "wheelwindow-browser-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development-only Chrome checks for WheelWindow's static reports",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "scripts": {
+    "test": "node test_navigation.cjs && node test_stack.cjs && node test_footprint.cjs && node test_files.cjs && node test_history.cjs && node test_trials.cjs && node test_viewer.cjs"
+  }
+}

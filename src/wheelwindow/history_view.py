@@ -7,6 +7,8 @@ import hashlib
 import json
 from importlib.resources import files
 
+from packaging.version import Version
+
 from . import __version__
 from .interface import interface
 from .model import require, timestamp
@@ -66,7 +68,13 @@ def page(
         markup = markup.replace("<!-- hosted form -->", live_form)
         script = script.replace("/*HOSTED_QUERY*/", live_script)
     digest = base64.b64encode(hashlib.sha256(script.encode("utf8")).digest()).decode("ascii")
-    data = {"version": __version__, "projects": projects, "local": local, "after": after}
+    # The visible matrix keeps explicit input order. Offline reports and saved
+    # examples can use Python's version ordering without bundling an index reader.
+    ordered = {
+        name: {**p, "version_order": sorted(p["versions"], key=Version)}
+        for name, p in projects.items()
+    }
+    data = {"version": __version__, "projects": ordered, "local": local, "after": after}
     return (
         markup.replace("/*STYLE*/", css)
         .replace("__DIGEST__", digest)

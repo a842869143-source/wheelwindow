@@ -444,3 +444,73 @@ td button[aria-pressed=true] { background:color-mix(in srgb,var(--shade) 90%,var
   .long-name .actions { margin-left:0 }
   .switcher.long-name .nav-project { margin-left:auto }
 }
+
+/* The selected target and the full set share one release scale. */
+#versionFinder {
+  container-type:inline-size; border-top:1px solid var(--line);
+  color:var(--sub); font-size:13px; overflow-wrap:anywhere;
+}
+#versionFinder summary {
+  display:flex; align-items:center; gap:8px 20px; padding:13px 2px;
+  min-height:48px; cursor:pointer; list-style:none;
+}
+#versionFinder summary::-webkit-details-marker { display:none }
+.finder-title,.finder-item { display:flex; align-items:center; gap:7px; min-width:0 }
+.finder-title { font-size:14px; font-weight:620; color:var(--ink); margin-right:auto }
+.finder-item strong { color:var(--ink); font-size:14px }
+.finder-title svg,#versionFinder summary:hover .finder-title { color:var(--iris) }
+#versionFinder summary>svg { transition:transform var(--fast) }
+#versionFinder[open] summary>svg { transform:rotate(180deg) }
+.finder-body { padding:0 2px 17px }
+.finder-body p { font-size:12.5px; color:var(--sub); max-width:76ch; margin-top:10px }
+.finder-matches {
+  display:grid; grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr));
+  gap:6px 10px; align-items:center; text-align:center;
+}
+.finder-matches>span { font-size:12.5px; align-self:end }
+#finderCutoff { grid-column:2 }
+#finderTarget { grid-area:2/1; min-height:34px; font-size:13px; color:var(--ink); padding-left:8px }
+.finder-matches strong { text-align:left; padding-left:9px; color:var(--text); font-weight:520 }
+.finder-selected,.show-time :is(#targetFull,#commonFull),#versionFinder:not(.show-time) time { display:none }
+.single-target :is(.finder-item:last-of-type,#finderTotal,#commonBy,#commonFull,#commonTime) { display:none }
+.finder-matches time { color:var(--text); font-size:12.5px; line-height:1.3 }
+.finder-matches time span { color:var(--sub); white-space:nowrap }
+.finder-body button {
+  max-width:100%; color:var(--signal); font-size:13px; font-weight:610;
+  min-height:32px; padding:4px 9px; gap:5px; white-space:normal; border-radius:6px;
+  border-color:transparent; background:var(--shade);
+}
+.finder-body button span { min-width:0; overflow-wrap:anywhere }
+.finder-body button:hover { border-color:var(--plot) }
+.finder-body button svg { width:15px; height:15px; stroke-width:2.1 }
+#finderGaps h3 { font-size:13.5px; color:var(--text); letter-spacing:0; margin:17px 0 10px }
+.finder-rail { display:flex; margin:0 -4px; isolation:isolate }
+.finder-rail>div {
+  flex:1; min-width:0; position:relative; display:flex; flex-direction:column;
+  align-items:center; gap:6px; padding-inline:4px; font-size:12.5px; text-align:center;
+}
+.finder-rail>div+div::before {
+  content:""; position:absolute; top:16px; height:1px; width:100%;
+  background:var(--stroke); left:-50%; z-index:-1;
+}
+.finder-rail button { order:-1; box-shadow:0 0 0 5px var(--page) }
+#finderExceptions>div { display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-top:12px }
+#finderExceptions>div>span { padding-right:5px; font-size:12.5px }
+@container (max-width:540px) {
+  #versionFinder summary { display:grid; grid-template-columns:1fr auto; gap:8px 12px }
+  #versionFinder summary>svg { grid-area:1/2; justify-self:end }
+  .finder-title { grid-area:1/1 }
+  .finder-item { font-size:12.5px; gap:5px; flex-wrap:wrap }
+  .finder-item strong { font-size:13px }
+  .finder-matches { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:3px }
+  #finderTarget { grid-area:1/1/2/-1; margin-bottom:6px; min-height:38px }
+  .finder-selected { display:block }
+  .finder-matches strong { padding-left:0 }
+  .finder-matches time { font-size:12px }
+  .finder-body button { padding-inline:5px; min-height:36px; gap:3px }
+  .finder-body button svg { width:13px }
+  .finder-rail { flex-direction:column; gap:5px; margin:0 }
+  .finder-rail>div { flex-direction:row; flex:initial; gap:14px; padding:0; text-align:left }
+  .finder-rail>div+div::before { width:1px; height:100%; top:-50%; left:48px }
+  .finder-rail button { width:96px; box-shadow:0 0 0 1px var(--page); flex:none }
+}

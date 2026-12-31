@@ -429,6 +429,23 @@ async function run() {
     await p.click("#exports summary");
     const retained = new URLSearchParams(new URL(await copy("copySetup")).hash.slice(6));
     assert.equal(retained.get("targets"), [...targets, "3.13@win_arm64"].join(","));
+    // The finder follows version order but jumps to the original column.
+    const explicit = new URLSearchParams({
+      name: "cargo-xwin", targets: "3.12@win_amd64", versions: "0.25.0,0.24.2,0.23.1",
+    });
+    const beforeLookup = requests.length;
+    await p.goto(trials + "?lang=en&finder=1#pypi?" + explicit);
+    await p.locator("#lookup").waitFor({ state: "visible" });
+    assert.equal(requests.length, beforeLookup);
+    await submit();
+    await p.locator("#lookup").waitFor({ state: "hidden" });
+    assert.equal(await text("finderLatest"), "0.25.0");
+    assert(await p.isHidden("#finderCommon"), "a single target needs one answer");
+    assert.equal(await p.locator("#finderGaps .first-gap button").innerText(), "0.24.2");
+    await p.click("#finderGaps .return button");
+    assert.equal(await p.locator("td [aria-pressed=true]").evaluate((b) => b.parentElement.cellIndex), 1);
+    assert.match(await text("evidence"), /Release 0\.25\.0/);
+    assert.equal(requests.length, beforeLookup + 1);
     assert.deepEqual(errors, []);
     console.log(
       layouts +

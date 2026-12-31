@@ -22,7 +22,18 @@ def interface(name: str) -> tuple[str, str, str]:
         current = "history"
     else:
         mark = asset("mark.svg").replace("<svg ", '<svg aria-hidden="true" ')
-        if name == "files":
+        if name in ("stack", "footprint"):
+            current = name
+            icon, caption = (
+                ("layers", "Check pins|检查依赖")
+                if name == "stack"
+                else ("open", "Open wheel|打开 wheel")
+            )
+            action = (
+                f'<button id="newStudy" class="primary" hidden><svg><use href="#{icon}"/></svg>'
+                f'<span data-t="{caption}"></span></button>'
+            )
+        elif name == "files":
             action = (
                 '<button id="newCheck" class="primary" hidden><svg><use href="#search"/></svg>'
                 '<span data-t="Check files|核对文件"></span></button>'
@@ -36,9 +47,15 @@ def interface(name: str) -> tuple[str, str, str]:
         .replace("<!-- primary -->", action)
         .replace(f'id="{current}"', f'id="{current}" aria-current="page"')
     )
-    markup = asset(name + ".html").replace("<!-- shell -->", header)
-    style = asset("shared.css") + "\n" + asset(name + ".css")
+    markup = asset(name + ".html")
+    style = asset("shared.css")
     modules = ["shared.js"]
+    if name in ("stack", "footprint"):
+        markup = asset("workbench.html").replace("<!-- tool -->", markup)
+        style += "\n" + asset("workbench.css")
+        modules.append("workbench.js")
+    markup = markup.replace("<!-- shell -->", header)
+    style += "\n" + asset(name + ".css")
     if name == "trials":
         modules.append("readiness.js")
     modules.append(name + ".js")

@@ -1,0 +1,1237 @@
+{
+  "schema": "wheelwindow.stack-bundle/v1",
+  "releases": [
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "hdbscan",
+      "version": "0.8.42",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "hdbscan-0.8.42-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "2ab4c7fba52f648fe4276d7b60f6831a9009089872a5ca05f91d6ed1bbe52d23",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:01.737016Z",
+          "yanked": false,
+          "size": 4405675
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e14d7309c91e1a59f592936555fe4282e66061719225d9cb2d7bf18040bb8b54",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:01.775537Z",
+          "yanked": false,
+          "size": 4535332
+        },
+        {
+          "filename": "hdbscan-0.8.42.tar.gz",
+          "sha256": "3bd749a3df39c7e965bd8b2173c3804cdb11ad73d524a5df1201360814293614",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:04.367190Z",
+          "yanked": false,
+          "size": 7089885
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "f0cc0f279f0f83203277fb5b09422cbfab577fe269e3f71d0082354f65d71cf3",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:06.171903Z",
+          "yanked": false,
+          "size": 4551160
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp310-cp310-win_amd64.whl",
+          "sha256": "2c86d215b5940a5414ceb468af5987941d3526e49d09418296830528161ccdd6",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:08.571683Z",
+          "yanked": false,
+          "size": 685903
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "cd86e30bfe1f1363b9b97a8a84cbeebf761c5ff4262037f9cf0d068b590fe541",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:17:23.403391Z",
+          "yanked": false,
+          "size": 4623350
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp310-cp310-macosx_15_0_x86_64.whl",
+          "sha256": "1459d777d16800361b504656982ae3988fc412b97a8f244ffbd565c72a39ca41",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:18:06.800687Z",
+          "yanked": false,
+          "size": 753736
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp313-cp313-macosx_10_13_universal2.whl",
+          "sha256": "7e0f160ee0d5e61d9a2411c44fa41c12849e814899851cab8e17e924487018e1",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:18:09.929477Z",
+          "yanked": false,
+          "size": 1383016
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp311-cp311-win_amd64.whl",
+          "sha256": "f265f1ae267713c7a8dfa14ddc530c1ccf87905cf003db65769b9afed519d910",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:18:25.995278Z",
+          "yanked": false,
+          "size": 685988
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp311-cp311-macosx_10_9_universal2.whl",
+          "sha256": "bc428bff42b9ec8ecbaf5d790b6b6de9e2cb120059350d0caecb92311f44b869",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:19:15.751383Z",
+          "yanked": false,
+          "size": 1391546
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp313-cp313-win_amd64.whl",
+          "sha256": "990b9f9ce14f290eb8bd9343048cb50b890560de99ced4fb31c486cb0c9f0f74",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:19:59.603615Z",
+          "yanked": false,
+          "size": 670554
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp312-cp312-win_amd64.whl",
+          "sha256": "fd9f0d5f65a5aa4437b8f69ff8cb4ae6d42723e543254dca49c62f02192c2791",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:20:21.832227Z",
+          "yanked": false,
+          "size": 670598
+        },
+        {
+          "filename": "hdbscan-0.8.42-cp312-cp312-macosx_10_13_universal2.whl",
+          "sha256": "31541afa4ce2d42ad828ffd5da1bf40d8212fa8318cc28e58c65ffe719e9083b",
+          "requires_python": null,
+          "uploaded": "2026-03-27T19:20:45.349616Z",
+          "yanked": false,
+          "size": 1390158
+        }
+      ]
+    },
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "scikit-learn",
+      "version": "1.6.1",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "scikit_learn-1.6.1-cp310-cp310-macosx_10_9_x86_64.whl",
+          "sha256": "d056391530ccd1e501056160e3c9673b4da4805eb67eb2bdf4e983e1f9c9204e",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:05:56.515535Z",
+          "yanked": false,
+          "size": 12067702
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp310-cp310-macosx_12_0_arm64.whl",
+          "sha256": "0c8d036eb937dbb568c6242fa598d551d88fb4399c0344d95c001980ec1c7d36",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:00.272882Z",
+          "yanked": false,
+          "size": 11112765
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "8634c4bd21a2a813e0a7e3900464e6d593162a29dd35d25bdf0103b3fce60ed5",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:04.813893Z",
+          "yanked": false,
+          "size": 12643991
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "775da975a471c4f6f467725dff0ced5c7ac7bda5e9316b260225b48475279a1b",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:08.420414Z",
+          "yanked": false,
+          "size": 13497182
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp310-cp310-win_amd64.whl",
+          "sha256": "8a600c31592bd7dab31e1c61b9bbd6dea1b3433e67d264d17ce1017dbdce8002",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:12.783324Z",
+          "yanked": false,
+          "size": 11125517
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp311-cp311-macosx_10_9_x86_64.whl",
+          "sha256": "72abc587c75234935e97d09aa4913a82f7b03ee0b74111dcc2881cba3c5a7b33",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:16.675434Z",
+          "yanked": false,
+          "size": 12102620
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp311-cp311-macosx_12_0_arm64.whl",
+          "sha256": "b3b00cdc8f1317b5f33191df1386c0befd16625f49d979fe77a8d44cae82410d",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:21.830639Z",
+          "yanked": false,
+          "size": 11116234
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "dc4765af3386811c3ca21638f63b9cf5ecf66261cc4815c1db3f1e7dc7b79db2",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:27.309224Z",
+          "yanked": false,
+          "size": 12592155
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "25fc636bdaf1cc2f4a124a116312d837148b5e10872147bdaf4887926b8c03d8",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:32.515576Z",
+          "yanked": false,
+          "size": 13497069
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp311-cp311-win_amd64.whl",
+          "sha256": "fa909b1a36e000a03c382aade0bd2063fd5680ff8b8e501660c0f59f021a6415",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:35.514868Z",
+          "yanked": false,
+          "size": 11139809
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp312-cp312-macosx_10_13_x86_64.whl",
+          "sha256": "926f207c804104677af4857b2c609940b743d04c4c35ce0ddc8ff4f053cddc1b",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:40.009749Z",
+          "yanked": false,
+          "size": 12104516
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp312-cp312-macosx_12_0_arm64.whl",
+          "sha256": "2c2cae262064e6a9b77eee1c8e768fc46aa0b8338c6a8297b9b6759720ec0ff2",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:43.305455Z",
+          "yanked": false,
+          "size": 11167837
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "1061b7c028a8663fb9a1a1baf9317b64a257fcb036dae5c8752b2abef31d136f",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:47.618295Z",
+          "yanked": false,
+          "size": 12253728
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "2e69fab4ebfc9c9b580a7a80111b43d214ab06250f8a7ef590a4edf72464dd86",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:50.888162Z",
+          "yanked": false,
+          "size": 13147700
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp312-cp312-win_amd64.whl",
+          "sha256": "70b1d7e85b1c96383f872a519b3375f92f14731e279a7b4c6cfd650cf5dffc52",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:54.115537Z",
+          "yanked": false,
+          "size": 11110613
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "2ffa1e9e25b3d93990e74a4be2c2fc61ee5af85811562f1288d5d055880c4322",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:06:58.613654Z",
+          "yanked": false,
+          "size": 12010001
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313-macosx_12_0_arm64.whl",
+          "sha256": "dc5cf3d68c5a20ad6d571584c0750ec641cc46aeef1c1507be51300e6003a7e1",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:01.556984Z",
+          "yanked": false,
+          "size": 11096360
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "c06beb2e839ecc641366000ca84f3cf6fa9faa1777e29cf0c04be6e4d096a348",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:06.931109Z",
+          "yanked": false,
+          "size": 12209004
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "e8ca8cb270fee8f1f76fa9bfd5c3507d60c6438bbee5687f81042e2bb98e5a97",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:11.715046Z",
+          "yanked": false,
+          "size": 13171776
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313-win_amd64.whl",
+          "sha256": "7a1c43c8ec9fde528d664d947dc4c0789be4077a3647f232869f41d9bf50e0fb",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:16.088213Z",
+          "yanked": false,
+          "size": 11071865
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313t-macosx_10_13_x86_64.whl",
+          "sha256": "a17c1dea1d56dcda2fac315712f3651a1fea86565b64b48fa1bc090249cbf236",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:20.385923Z",
+          "yanked": false,
+          "size": 11955804
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313t-macosx_12_0_arm64.whl",
+          "sha256": "6a7aa5f9908f0f28f4edaa6963c0a6183f1911e63a69aa03782f0d924c830a35",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:23.675813Z",
+          "yanked": false,
+          "size": 11100530
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "0650e730afb87402baa88afbf31c07b84c98272622aaba002559b614600ca691",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:26.817789Z",
+          "yanked": false,
+          "size": 12433852
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp313-cp313t-win_amd64.whl",
+          "sha256": "3f59fe08dc03ea158605170eb52b22a105f238a5d512c4470ddeca71feae8e5f",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:31.084700Z",
+          "yanked": false,
+          "size": 11337256
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp39-cp39-macosx_10_9_x86_64.whl",
+          "sha256": "6849dd3234e87f55dce1db34c89a810b489ead832aaf4d4550b7ea85628be6c1",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:34.189195Z",
+          "yanked": false,
+          "size": 12101868
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp39-cp39-macosx_12_0_arm64.whl",
+          "sha256": "e7be3fa5d2eb9be7d77c3734ff1d599151bb523674be9b834e8da6abe132f44e",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:37.670158Z",
+          "yanked": false,
+          "size": 11144062
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "44a17798172df1d3c1065e8fcf9019183f06c87609b49a124ebdf57ae6cb0107",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:42.713455Z",
+          "yanked": false,
+          "size": 12693173
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "b8b7a3b86e411e4bce21186e1c180d792f3d99223dcfa3b4f597ecc92fa1a422",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:46.551246Z",
+          "yanked": false,
+          "size": 13518605
+        },
+        {
+          "filename": "scikit_learn-1.6.1-cp39-cp39-win_amd64.whl",
+          "sha256": "7a73d457070e3318e32bdb3aa79a8d990474f19035464dfd8bede2883ab5dc3b",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:51.376120Z",
+          "yanked": false,
+          "size": 11155078
+        },
+        {
+          "filename": "scikit_learn-1.6.1.tar.gz",
+          "sha256": "b4fc2525eca2c69a59260f583c56a7557c6ccdf8deafdba6e060f94c1c59738e",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-01-10T08:07:55.348032Z",
+          "yanked": false,
+          "size": 7068312
+        }
+      ]
+    },
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "numpy",
+      "version": "2.2.6",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-macosx_10_9_x86_64.whl",
+          "sha256": "b412caa66f72040e6d268491a59f2c43bf03eb6c96dd8f0307829feb7fa2b6fb",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:27:58.555672Z",
+          "yanked": false,
+          "size": 21165245
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-macosx_11_0_arm64.whl",
+          "sha256": "8e41fd67c52b86603a91c1a505ebaef50b3314de0213461c7a6e99c9a3beff90",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:28:21.406817Z",
+          "yanked": false,
+          "size": 14360048
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-macosx_14_0_arm64.whl",
+          "sha256": "37e990a01ae6ec7fe7fa1c26c55ecb672dd98b19c3d0e1d1f326fa13cb38d163",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:28:30.931985Z",
+          "yanked": false,
+          "size": 5340542
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-macosx_14_0_x86_64.whl",
+          "sha256": "5a6429d4be8ca66d889b7cf70f536a397dc45ba6faeb5f8c5427935d9592e9cf",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:28:41.613655Z",
+          "yanked": false,
+          "size": 6878301
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "efd28d4e9cd7d7a8d39074a4d44c63eda73401580c5c76acda2ce969e0a38e83",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:29:02.780197Z",
+          "yanked": false,
+          "size": 14297320
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:29:27.675703Z",
+          "yanked": false,
+          "size": 16801050
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-musllinux_1_2_aarch64.whl",
+          "sha256": "74d4531beb257d2c3f4b261bfb0fc09e0f9ebb8842d82a7b4209415896adc680",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:29:51.102552Z",
+          "yanked": false,
+          "size": 15807034
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-musllinux_1_2_x86_64.whl",
+          "sha256": "8fc377d995680230e83241d8a96def29f204b5782f371c532579b4f20607a289",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:30:18.703028Z",
+          "yanked": false,
+          "size": 18614185
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-win32.whl",
+          "sha256": "b093dd74e50a8cba3e873868d9e93a85b78e0daf2e98c6797566ad8044e8363d",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:30:29.788988Z",
+          "yanked": false,
+          "size": 6527149
+        },
+        {
+          "filename": "numpy-2.2.6-cp310-cp310-win_amd64.whl",
+          "sha256": "f0fd6321b839904e15c46e0d257fdd101dd7f530fe03fd6359c1ea63738703f3",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:30:48.994208Z",
+          "yanked": false,
+          "size": 12904620
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-macosx_10_9_x86_64.whl",
+          "sha256": "f9f1adb22318e121c5c69a09142811a201ef17ab257a1e66ca3025065b7f53ae",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:31:19.360701Z",
+          "yanked": false,
+          "size": 21176963
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "c820a93b0255bc360f53eca31a0e676fd1101f673dda8da93454a12e23fc5f7a",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:31:41.087018Z",
+          "yanked": false,
+          "size": 14406743
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-macosx_14_0_arm64.whl",
+          "sha256": "3d70692235e759f260c3d837193090014aebdf026dfd167834bcba43e30c2a42",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:31:50.072848Z",
+          "yanked": false,
+          "size": 5352616
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-macosx_14_0_x86_64.whl",
+          "sha256": "481b49095335f8eed42e39e8041327c05b0f6f4780488f61286ed3c01368d491",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:32:01.712013Z",
+          "yanked": false,
+          "size": 6889579
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "b64d8d4d17135e00c8e346e0a738deb17e754230d7e0810ac5012750bbd85a5a",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:32:23.332718Z",
+          "yanked": false,
+          "size": 14312005
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "ba10f8411898fc418a521833e014a77d3ca01c15b0c6cdcce6a0d2897e6dbbdf",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:32:47.991518Z",
+          "yanked": false,
+          "size": 16821570
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-musllinux_1_2_aarch64.whl",
+          "sha256": "bd48227a919f1bafbdda0583705e547892342c26fb127219d60a5c36882609d1",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:33:11.728386Z",
+          "yanked": false,
+          "size": 15818548
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "9551a499bf125c1d4f9e250377c1ee2eddd02e01eac6644c080162c0c51778ab",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:33:39.139676Z",
+          "yanked": false,
+          "size": 18620521
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-win32.whl",
+          "sha256": "0678000bb9ac1475cd454c6b8c799206af8107e310843532b04d49649c717a47",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:33:50.273695Z",
+          "yanked": false,
+          "size": 6525866
+        },
+        {
+          "filename": "numpy-2.2.6-cp311-cp311-win_amd64.whl",
+          "sha256": "e8213002e427c69c45a52bbd94163084025f533a55a59d6f9c5b820774ef3303",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:34:09.135403Z",
+          "yanked": false,
+          "size": 12907455
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-macosx_10_13_x86_64.whl",
+          "sha256": "41c5a21f4a04fa86436124d388f6ed60a9343a6f767fced1a8a71c3fbca038ff",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:34:39.648118Z",
+          "yanked": false,
+          "size": 20875348
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "de749064336d37e340f640b05f24e9e3dd678c57318c7289d222a8a2f543e90c",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:35:01.241648Z",
+          "yanked": false,
+          "size": 14119362
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-macosx_14_0_arm64.whl",
+          "sha256": "894b3a42502226a1cac872f840030665f33326fc3dac8e57c607905773cdcde3",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:35:10.622687Z",
+          "yanked": false,
+          "size": 5084103
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-macosx_14_0_x86_64.whl",
+          "sha256": "71594f7c51a18e728451bb50cc60a3ce4e6538822731b2933209a1f3614e9282",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:35:21.414192Z",
+          "yanked": false,
+          "size": 6625382
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "f2618db89be1b4e05f7a1a847a9c1c0abd63e63a1607d892dd54668dd92faf87",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:35:42.174843Z",
+          "yanked": false,
+          "size": 14018462
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:36:06.711735Z",
+          "yanked": false,
+          "size": 16527618
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-musllinux_1_2_aarch64.whl",
+          "sha256": "37c0ca431f82cd5fa716eca9506aefcabc247fb27ba69c5062a6d3ade8cf8f49",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:36:29.965821Z",
+          "yanked": false,
+          "size": 15505511
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-musllinux_1_2_x86_64.whl",
+          "sha256": "fe27749d33bb772c80dcd84ae7e8df2adc920ae8297400dabec45f0dedb3f6de",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:36:56.883221Z",
+          "yanked": false,
+          "size": 18313783
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-win32.whl",
+          "sha256": "4eeaae00d789f66c7a25ac5f34b71a7035bb474e679f410e5e1a94deb24cf2d4",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:37:07.368766Z",
+          "yanked": false,
+          "size": 6246506
+        },
+        {
+          "filename": "numpy-2.2.6-cp312-cp312-win_amd64.whl",
+          "sha256": "c1f9540be57940698ed329904db803cf7a402f3fc200bfe599334c9bd84a40b2",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:37:26.213462Z",
+          "yanked": false,
+          "size": 12614190
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "0811bb762109d9708cca4d0b13c4f67146e3c3b7cf8d34018c722adb2d957c84",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:37:56.699551Z",
+          "yanked": false,
+          "size": 20867828
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "287cc3162b6f01463ccd86be154f284d0893d2b3ed7292439ea97eafa8170e0b",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:38:18.291850Z",
+          "yanked": false,
+          "size": 14143006
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-macosx_14_0_arm64.whl",
+          "sha256": "f1372f041402e37e5e633e586f62aa53de2eac8d98cbfb822806ce4bbefcb74d",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:38:27.319895Z",
+          "yanked": false,
+          "size": 5076765
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-macosx_14_0_x86_64.whl",
+          "sha256": "55a4d33fa519660d69614a9fad433be87e5252f4b03850642f88993f7b2ca566",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:38:38.141749Z",
+          "yanked": false,
+          "size": 6617736
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "f92729c95468a2f4f15e9bb94c432a9229d0d50de67304399627a943201baa2f",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:38:58.433546Z",
+          "yanked": false,
+          "size": 14010719
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "1bc23a79bfabc5d056d106f9befb8d50c31ced2fbc70eedb8155aec74a45798f",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:39:22.638677Z",
+          "yanked": false,
+          "size": 16526072
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-musllinux_1_2_aarch64.whl",
+          "sha256": "e3143e4451880bed956e706a3220b4e5cf6172ef05fcc397f6f36a550b1dd868",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:39:45.865691Z",
+          "yanked": false,
+          "size": 15503213
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "sha256": "b4f13750ce79751586ae2eb824ba7e1e8dba64784086c98cdbbcc6a42112ce0d",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:40:13.331895Z",
+          "yanked": false,
+          "size": 18316632
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-macosx_10_13_x86_64.whl",
+          "sha256": "0bca768cd85ae743b2affdc762d617eddf3bcf8724435498a1e80132d04879e6",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:40:44.000300Z",
+          "yanked": false,
+          "size": 20963467
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-macosx_11_0_arm64.whl",
+          "sha256": "fc0c5673685c508a142ca65209b4e79ed6740a4ed6b2267dbba90f34b0b3cfda",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:41:05.695469Z",
+          "yanked": false,
+          "size": 14225144
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-macosx_14_0_arm64.whl",
+          "sha256": "5bd4fc3ac8926b3819797a7c0e2631eb889b4118a9898c84f585a54d475b7e40",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:41:15.903505Z",
+          "yanked": false,
+          "size": 5200217
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-macosx_14_0_x86_64.whl",
+          "sha256": "fee4236c876c4e8369388054d02d0e9bb84821feb1a64dd59e137e6511a551f8",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:41:27.321953Z",
+          "yanked": false,
+          "size": 6712014
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "e1dda9c7e08dc141e0247a5b8f49cf05984955246a327d4c48bda16821947b2f",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:41:49.738755Z",
+          "yanked": false,
+          "size": 14077935
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "f447e6acb680fd307f40d3da4852208af94afdfab89cf850986c3ca00562f4fa",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:42:14.046967Z",
+          "yanked": false,
+          "size": 16600122
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-musllinux_1_2_aarch64.whl",
+          "sha256": "389d771b1623ec92636b0786bc4ae56abafad4a4c513d36a55dce14bd9ce8571",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:42:37.464109Z",
+          "yanked": false,
+          "size": 15586143
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-musllinux_1_2_x86_64.whl",
+          "sha256": "8e9ace4a37db23421249ed236fdcdd457d671e25146786dfc96835cd951aa7c1",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:43:05.189721Z",
+          "yanked": false,
+          "size": 18385260
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-win32.whl",
+          "sha256": "038613e9fb8c72b0a41f025a7e4c3f0b7a1b5d768ece4796b674c8f3fe13efff",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:43:16.254388Z",
+          "yanked": false,
+          "size": 6377225
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313t-win_amd64.whl",
+          "sha256": "6031dd6dfecc0cf9f668681a37648373bddd6421fff6c66ec1624eed0180ee06",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:43:35.479240Z",
+          "yanked": false,
+          "size": 12771374
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-win32.whl",
+          "sha256": "5beb72339d9d4fa36522fc63802f469b13cdbe4fdab4a288f0c441b74272ebfd",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:43:46.099204Z",
+          "yanked": false,
+          "size": 6244532
+        },
+        {
+          "filename": "numpy-2.2.6-cp313-cp313-win_amd64.whl",
+          "sha256": "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:44:05.145474Z",
+          "yanked": false,
+          "size": 12610885
+        },
+        {
+          "filename": "numpy-2.2.6-pp310-pypy310_pp73-macosx_10_15_x86_64.whl",
+          "sha256": "0b605b275d7bd0c640cad4e5d30fa701a8d59302e127e5f79138ad62762c3e3d",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:44:35.948937Z",
+          "yanked": false,
+          "size": 21040391
+        },
+        {
+          "filename": "numpy-2.2.6-pp310-pypy310_pp73-macosx_14_0_x86_64.whl",
+          "sha256": "7befc596a7dc9da8a337f79802ee8adb30a552a94f792b9c9d18c840055907db",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:44:47.446829Z",
+          "yanked": false,
+          "size": 6786754
+        },
+        {
+          "filename": "numpy-2.2.6-pp310-pypy310_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "ce47521a4754c8f4593837384bd3424880629f718d87c5d44f8ed763edd63543",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:45:11.871134Z",
+          "yanked": false,
+          "size": 16643476
+        },
+        {
+          "filename": "numpy-2.2.6-pp310-pypy310_pp73-win_amd64.whl",
+          "sha256": "d042d24c90c41b54fd506da306759e06e568864df8ec17ccc17e9e884634fd00",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T21:45:31.426122Z",
+          "yanked": false,
+          "size": 12812666
+        },
+        {
+          "filename": "numpy-2.2.6.tar.gz",
+          "sha256": "e29554e2bef54a90aa5cc07da6ce955accb83f21ab5de01a62c8478897b264fd",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-17T22:38:04.611431Z",
+          "yanked": false,
+          "size": 20276440
+        }
+      ]
+    },
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "scipy",
+      "version": "1.15.3",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-macosx_10_13_x86_64.whl",
+          "sha256": "a345928c86d535060c9c2b25e71e87c39ab2f22fc96e9636bd74d1dbf9de448c",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:20.849092Z",
+          "yanked": false,
+          "size": 38702770
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-macosx_12_0_arm64.whl",
+          "sha256": "ad3432cb0f9ed87477a8d97f03b763fd1d57709f1bbde3c9369b1dff5503b253",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:27.103448Z",
+          "yanked": false,
+          "size": 30094511
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-macosx_14_0_arm64.whl",
+          "sha256": "aef683a9ae6eb00728a542b796f52a5477b78252edede72b8327a886ab63293f",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:31.731018Z",
+          "yanked": false,
+          "size": 22368151
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-macosx_14_0_x86_64.whl",
+          "sha256": "1c832e1bd78dea67d5c16f786681b28dd695a8cb1fb90af2e27580d3d0967e92",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:36.596488Z",
+          "yanked": false,
+          "size": 25121732
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "263961f658ce2165bbd7b99fa5135195c3a12d9bef045345016b8b50c315cb82",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:43.546082Z",
+          "yanked": false,
+          "size": 35547617
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "9e2abc762b0811e09a0d3258abee2d98e0c703eee49464ce0069590846f31d40",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:49.431692Z",
+          "yanked": false,
+          "size": 37662964
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-musllinux_1_2_aarch64.whl",
+          "sha256": "ed7284b21a7a0c8f1b6e5977ac05396c0d008b89e05498c8b7e8f4a1423bba0e",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:04:55.215749Z",
+          "yanked": false,
+          "size": 37238749
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-musllinux_1_2_x86_64.whl",
+          "sha256": "5380741e53df2c566f4d234b100a484b420af85deb39ea35a1cc1be84ff53a5c",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:01.914635Z",
+          "yanked": false,
+          "size": 40022383
+        },
+        {
+          "filename": "scipy-1.15.3-cp310-cp310-win_amd64.whl",
+          "sha256": "9d61e97b186a57350f6d6fd72640f9e99d5a4a2b8fbf4b9ee9a841eab327dc13",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:08.166983Z",
+          "yanked": false,
+          "size": 41259201
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-macosx_10_13_x86_64.whl",
+          "sha256": "993439ce220d25e3696d1b23b233dd010169b62f6456488567e830654ee37a6b",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:14.596346Z",
+          "yanked": false,
+          "size": 38714255
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-macosx_12_0_arm64.whl",
+          "sha256": "34716e281f181a02341ddeaad584205bd2fd3c242063bd3423d61ac259ca7eba",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:20.152380Z",
+          "yanked": false,
+          "size": 30111035
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-macosx_14_0_arm64.whl",
+          "sha256": "3b0334816afb8b91dab859281b1b9786934392aa3d527cd847e41bb6f45bee65",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:24.494052Z",
+          "yanked": false,
+          "size": 22384499
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-macosx_14_0_x86_64.whl",
+          "sha256": "6db907c7368e3092e24919b5e31c76998b0ce1684d51a90943cb0ed1b4ffd6c1",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:29.313469Z",
+          "yanked": false,
+          "size": 25152602
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "721d6b4ef5dc82ca8968c25b111e307083d7ca9091bc38163fb89243e85e3889",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:34.699728Z",
+          "yanked": false,
+          "size": 35503415
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "39cb9c62e471b1bb3750066ecc3a3f3052b37751c7c3dfd0fd7e48900ed52982",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:40.762918Z",
+          "yanked": false,
+          "size": 37652622
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-musllinux_1_2_aarch64.whl",
+          "sha256": "795c46999bae845966368a3c013e0e00947932d68e235702b5c3f6ea799aa8c9",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:48.119996Z",
+          "yanked": false,
+          "size": 37244796
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "18aaacb735ab38b38db42cb01f6b92a2d0d4b6aabefeb07f02849e47f8fb3594",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:05:54.220453Z",
+          "yanked": false,
+          "size": 40047684
+        },
+        {
+          "filename": "scipy-1.15.3-cp311-cp311-win_amd64.whl",
+          "sha256": "ae48a786a28412d744c62fd7816a4118ef97e5be0bee968ce8f0a2fba7acf3bb",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:00.437557Z",
+          "yanked": false,
+          "size": 41246504
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-macosx_10_13_x86_64.whl",
+          "sha256": "6ac6310fdbfb7aa6612408bd2f07295bcbd3fda00d2d702178434751fe48e019",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:06.471795Z",
+          "yanked": false,
+          "size": 38766735
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-macosx_12_0_arm64.whl",
+          "sha256": "185cd3d6d05ca4b44a8f1595af87f9c372bb6acf9c808e99aa3e9aa03bd98cf6",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:11.686594Z",
+          "yanked": false,
+          "size": 30173284
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-macosx_14_0_arm64.whl",
+          "sha256": "05dc6abcd105e1a29f95eada46d4a3f251743cfd7d3ae8ddb4088047f24ea477",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:15.970562Z",
+          "yanked": false,
+          "size": 22446958
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-macosx_14_0_x86_64.whl",
+          "sha256": "06efcba926324df1696931a57a176c80848ccd67ce6ad020c810736bfd58eb1c",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:20.394932Z",
+          "yanked": false,
+          "size": 25242454
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "c05045d8b9bfd807ee1b9f38761993297b10b245f012b11b13b91ba8945f7e45",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:26.159706Z",
+          "yanked": false,
+          "size": 35210199
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "271e3713e645149ea5ea3e97b57fdab61ce61333f97cfae392c28ba786f9bb49",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:32.778069Z",
+          "yanked": false,
+          "size": 37309455
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-musllinux_1_2_aarch64.whl",
+          "sha256": "6cfd56fc1a8e53f6e89ba3a7a7251f7396412d655bca2aa5611c8ec9a6784a1e",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:39.249963Z",
+          "yanked": false,
+          "size": 36885140
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-musllinux_1_2_x86_64.whl",
+          "sha256": "0ff17c0bb1cb32952c09217d8d1eed9b53d1463e5f1dd6052c7857f83127d539",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:45.729833Z",
+          "yanked": false,
+          "size": 39710549
+        },
+        {
+          "filename": "scipy-1.15.3-cp312-cp312-win_amd64.whl",
+          "sha256": "52092bc0472cfd17df49ff17e70624345efece4e1a12b23783a1ac59a1b728ed",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:52.623830Z",
+          "yanked": false,
+          "size": 40966184
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "2c620736bcc334782e24d173c0fdbb7590a0a436d2fdf39310a8902505008759",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:06:58.696555Z",
+          "yanked": false,
+          "size": 38728256
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-macosx_12_0_arm64.whl",
+          "sha256": "7e11270a000969409d37ed399585ee530b9ef6aa99d50c019de4cb01e8e54e62",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:04.209774Z",
+          "yanked": false,
+          "size": 30109540
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-macosx_14_0_arm64.whl",
+          "sha256": "8c9ed3ba2c8a2ce098163a9bdb26f891746d02136995df25227a20e71c396ebb",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:08.998071Z",
+          "yanked": false,
+          "size": 22383115
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-macosx_14_0_x86_64.whl",
+          "sha256": "0bdd905264c0c9cfa74a4772cdb2070171790381a5c4d312c973382fc6eaf730",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:14.091479Z",
+          "yanked": false,
+          "size": 25163884
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "79167bba085c31f38603e11a267d862957cbb3ce018d8b38f79ac043bc92d825",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:19.427521Z",
+          "yanked": false,
+          "size": 35174018
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "c9deabd6d547aee2c9a81dee6cc96c6d7e9a9b1953f74850c179f91fdc729cb7",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:25.712955Z",
+          "yanked": false,
+          "size": 37269716
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-musllinux_1_2_aarch64.whl",
+          "sha256": "dde4fc32993071ac0c7dd2d82569e544f0bdaff66269cb475e0f369adad13f11",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:31.468726Z",
+          "yanked": false,
+          "size": 36872342
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "sha256": "f77f853d584e72e874d87357ad70f44b437331507d1c311457bed8ed2b956126",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:38.002131Z",
+          "yanked": false,
+          "size": 39670869
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-macosx_10_13_x86_64.whl",
+          "sha256": "3ac07623267feb3ae308487c260ac684b32ea35fd81e12845039952f558047b8",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:44.039550Z",
+          "yanked": false,
+          "size": 38863011
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-macosx_12_0_arm64.whl",
+          "sha256": "6487aa99c2a3d509a5227d9a5e889ff05830a06b2ce08ec30df6d79db5fcd5c5",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:49.891784Z",
+          "yanked": false,
+          "size": 30266407
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-macosx_14_0_arm64.whl",
+          "sha256": "50f9e62461c95d933d5c5ef4a1f2ebf9a2b4e83b0db374cb3f1de104d935922e",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:54.121400Z",
+          "yanked": false,
+          "size": 22540030
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-macosx_14_0_x86_64.whl",
+          "sha256": "14ed70039d182f411ffc74789a16df3835e05dc469b898233a245cdfd7f162cb",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:07:58.506095Z",
+          "yanked": false,
+          "size": 25218709
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "sha256": "0a769105537aa07a69468a0eefcd121be52006db61cdd8cac8a0e68980bbb723",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:03.929509Z",
+          "yanked": false,
+          "size": 34809045
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "sha256": "9db984639887e3dffb3928d118145ffe40eff2fa40cb241a306ec57c219ebbbb",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:09.558176Z",
+          "yanked": false,
+          "size": 36703062
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-musllinux_1_2_aarch64.whl",
+          "sha256": "40e54d5c7e7ebf1aa596c374c49fa3135f04648a0caabcb66c52884b943f02b4",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:15.340141Z",
+          "yanked": false,
+          "size": 36393132
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-musllinux_1_2_x86_64.whl",
+          "sha256": "5e721fed53187e71d0ccf382b6bf977644c533e506c4d33c3fb24de89f5c3ed5",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:21.513545Z",
+          "yanked": false,
+          "size": 38979503
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313t-win_amd64.whl",
+          "sha256": "76ad1fb5f8752eabf0fa02e4cc0336b4e8f021e2d5f061ed37d6d264db35e3ca",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:27.627845Z",
+          "yanked": false,
+          "size": 40308097
+        },
+        {
+          "filename": "scipy-1.15.3-cp313-cp313-win_amd64.whl",
+          "sha256": "b90ab29d0c37ec9bf55424c064312930ca5f4bde15ee8619ee44e69319aab163",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:08:33.671024Z",
+          "yanked": false,
+          "size": 40988851
+        },
+        {
+          "filename": "scipy-1.15.3.tar.gz",
+          "sha256": "eae3cf522bc7df64b42cad3925c876e1b0b6c35c1337c93e12c0f366f55b0eaf",
+          "requires_python": ">=3.10",
+          "uploaded": "2025-05-08T16:13:05.955670Z",
+          "yanked": false,
+          "size": 59419214
+        }
+      ]
+    },
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "joblib",
+      "version": "1.4.2",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "joblib-1.4.2-py3-none-any.whl",
+          "sha256": "06d478d5674cbc267e7496a410ee875abd68e4340feff4490bcb7afb88060ae6",
+          "requires_python": ">=3.8",
+          "uploaded": "2024-05-02T12:15:00.765677Z",
+          "yanked": false,
+          "size": 301817
+        },
+        {
+          "filename": "joblib-1.4.2.tar.gz",
+          "sha256": "2382c5816b2636fbd20a09e0f4e9dad4736765fdfb7dca582943b9c1366b3f0e",
+          "requires_python": ">=3.8",
+          "uploaded": "2024-05-02T12:15:05.765501Z",
+          "yanked": false,
+          "size": 2116621
+        }
+      ]
+    },
+    {
+      "schema": "wheelwindow.snapshot/v1",
+      "project": "threadpoolctl",
+      "version": "3.6.0",
+      "origin": "pypi",
+      "files": [
+        {
+          "filename": "threadpoolctl-3.6.0-py3-none-any.whl",
+          "sha256": "43a0b8fd5a2928500110039e43a5eed8480b918967083ea48dc3ab9f13c4a7fb",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-03-13T13:49:21.846456Z",
+          "yanked": false,
+          "size": 18638
+        },
+        {
+          "filename": "threadpoolctl-3.6.0.tar.gz",
+          "sha256": "8ab8b4aa3491d812b623328249fab5302a68d2d71745c8a4c719a2fcaba9f44e",
+          "requires_python": ">=3.9",
+          "uploaded": "2025-03-13T13:49:23.031538Z",
+          "yanked": false,
+          "size": 21274
+        }
+      ]
+    }
+  ]
+}
