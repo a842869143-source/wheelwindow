@@ -11,17 +11,23 @@ client = (() => {
     download(standalone[0] + json + standalone[1],"files.html","text/html;charset=utf-8");
   };
   let pending;
+  const field = id => $(id).value.trim();
+  function clearError() {
+    $("formError").hidden = $("openSaved").hidden = true;
+    $("openSaved").onclick = null;
+  }
+  $("lookupForm").addEventListener("input",clearError);
   function translate() {
     $("dismiss").setAttribute("aria-label",t("Close","关闭"));
   }
   function put({project,version,repository,tag}) {
+    clearError();
     $("packageName").value = project || "";
     $("version").value = version || "";
     $("repository").value = repository || "";
     $("tag").value = tag || "";
   }
   function open(data) {
-    $("formError").hidden = true;
     put(data);
     dialog.showModal();
     (data.project && !data.repository ? $("repository") : $("packageName")).select();
@@ -64,8 +70,38 @@ client = (() => {
     wrongVersion:t("This release includes a different version of the same package. Check the tag.","此 Release 包含同一包的其他版本，请核对发布标签。"),
     format:t("The listings could not be verified. Inspect them with the CLI.","无法验证返回的文件清单，请用命令行核实。"),
     large:t("A listing exceeds the browser limit. Try a smaller release.","返回的清单超过网页限制，请选择文件较少的版本。"),
-    rate:t("GitHub denied this public request. Check the API rate limit and try later.","GitHub 拒绝了公开请求，请检查 API 额度，稍后再试。")
+    rate:t("GitHub declined the public request. Try again later.","GitHub 拒绝了公开请求，请稍后再试。")
   })[reason] || t("Could not read both sites. Retry or explore a saved check.","无法读取两个站点的记录，请重试或查看已保存的示例。");
+  function explain(error) {
+    let text = message(error.message);
+    if (error.message === "rate") {
+      if (error.resume) {
+        const when = new Intl.DateTimeFormat(t("en","zh-CN"),{
+          month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"
+        }).format(error.resume);
+        text = t("GitHub limited this request. Try again after " + when + " (local time).",
+          "GitHub 暂时限制了请求。请在当地时间 " + when + " 后重试。");
+      }
+      // Only offer a dated, explicit choice for this exact release. Tags are case-sensitive.
+      const saved = entries.find(([, {result:r}]) =>
+        r.project === field("packageName").toLowerCase() && r.version === field("version") &&
+        r.repository.toLowerCase() === field("repository").toLowerCase() && r.tag === field("tag"));
+      if (saved) {
+        const [id, data] = saved;
+        const button = $("openSaved");
+        button.textContent = t("View saved example","查看已保存样例") + " · " + data.checked.slice(0,10);
+        button.hidden = false;
+        button.onclick = () => {
+          dialog.close();
+          show(id,data);
+          $("content").focus({preventScroll:true});
+        };
+      }
+    }
+    $("formError").textContent = text;
+    $("formError").hidden = false;
+    $("formError").scrollIntoView({block:"nearest"});
+  }
   $("start").onclick = $("newCheck").onclick = () => open({});
   $("again").onclick = () => open(report);
   $("fillExample").onclick = () => put(cases["spacy-3.8.14"].result);
@@ -77,8 +113,7 @@ client = (() => {
     const controller = new AbortController();
     pending = controller;
     const timer = setTimeout(() => controller.abort(),45000);
-    const field = id => $(id).value.trim();
-    $("formError").hidden = true;
+    clearError();
     $("fields").disabled = $("run").disabled = true;
     $("run").textContent = t("Checking…","正在核对…");
     try {
@@ -91,10 +126,7 @@ client = (() => {
       $("content").focus({preventScroll:true});
     } catch (error) {
       controller.abort();
-      if (dialog.open) {
-        $("formError").textContent = message(error.message);
-        $("formError").hidden = false;
-      }
+      if (dialog.open) explain(error);
     } finally {
       clearTimeout(timer);
       pending = null;

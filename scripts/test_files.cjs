@@ -203,10 +203,67 @@ async function test(p) {
   assert.deepEqual(errors,[]);
   console.log(layouts+" file layouts, keyboard, filters, sharing, pagination, digests and export checks passed.");
 }
+async function testLimits(p) {
+  p.setDefaultTimeout(6000);
+  const reset = Math.floor(Date.now()/1000) + 600;
+  const f = fixture("lxml-6.2.1");
+  let status = 403, headers = {"x-ratelimit-remaining":"0","x-ratelimit-reset":String(reset)};
+  let githubCalls = 0;
+  await p.route(/^https?:\/\//,async route=>{
+    const request = route.request();
+    const cors = {"access-control-allow-origin":"*","access-control-allow-headers":"*",
+      "access-control-expose-headers":"Retry-After, X-RateLimit-Remaining, X-RateLimit-Reset"};
+    if (request.method()==="OPTIONS") return route.fulfill({headers:cors,status:204});
+    if (request.url().startsWith("https://api.github.com/")) {
+      githubCalls++;
+      return route.fulfill({headers:{...cors,...headers},status,body:"{}"});
+    }
+    const {data} = await f.result(request.url());
+    return route.fulfill({headers:cors,json:data});
+  });
+  const query = "#check?name=lxml&version=6.2.1&repo=lxml%2Flxml&tag=lxml-6.2.1";
+  const submit = async () => {
+    await p.click("#run");
+    await p.locator("#formError").waitFor();
+    return p.innerText("#formError");
+  };
+  await p.goto(url + "?lang=en" + query);
+  const text = await submit();
+  const expected = await p.evaluate(s=>new Intl.DateTimeFormat("en",{
+    month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"
+  }).format(s*1000),reset);
+  assert(text.replace(/\s/g,"").includes(expected.replace(/\s/g,"")));
+  assert.equal(await p.inputValue("#tag"),"lxml-6.2.1");
+  assert.match(await p.innerText("#openSaved"),/saved example · \d{4}-\d{2}-\d{2}/);
+  assert(await p.locator("#lookup").evaluate(e=>e.scrollWidth<=e.clientWidth));
+  await p.click("#openSaved");
+  assert.match(await p.innerText("#observation"),/Saved example/);
+  assert.match(await p.innerText("#headline"),/1 hash differs/);
+  assert.equal(githubCalls,1,"opening the dated result must not trigger a retry");
+  await p.goto(url + "?lang=zh" + query);
+  status = 429;
+  headers = {"retry-after":"120"};
+  assert.match(await submit(),/当地时间/);
+  assert(await p.isVisible("#openSaved"));
+  await p.fill("#tag","LXML-6.2.1");
+  assert(await p.isHidden("#openSaved") && await p.isHidden("#formError"));
+  headers = {"x-ratelimit-remaining":"0","x-ratelimit-reset":"no-time"};
+  assert.match(await submit(),/稍后再试/);
+  assert(await p.isHidden("#openSaved"));
+  status = 403;
+  headers = {"x-ratelimit-remaining":"50","x-ratelimit-reset":String(reset)};
+  await p.fill("#tag","lxml-6.2.1");
+  await p.fill("#repository","another/lxml");
+  assert.match(await submit(),/稍后再试/);
+  assert(await p.isHidden("#openSaved"));
+  assert.equal(githubCalls,4);
+  console.log("GitHub rate hints, denied requests and dated offline fallback passed.");
+}
 (async()=>{
   const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL||"chrome",headless:true,chromiumSandbox:true});
   try {
     await test(await browser.newPage({locale:"en-US",viewport:{width:1440,height:950}}));
+    await testLimits(await browser.newPage({timezoneId:"Asia/Shanghai",viewport:{width:320,height:710}}));
   } finally {
     await browser.close();
   }

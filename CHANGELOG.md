@@ -7,6 +7,7 @@
 - Find the [latest matching release](docs/history-choice.md) for one target or an entire selection, with the most recent gap and recovery. Compare matches at a cutoff with matches after all uploads.
 - Use `command: stack` or `command: footprint` in [GitHub Actions](docs/action.md). Existing workflows default to `check`.
 - Press Ctrl K or ⌘ K to search the five hosted tools in English or Chinese. Copy public example links, export interactive offline reports and use the same saved inputs across the browser and CLI.
+- See when a GitHub file comparison can be retried in local time if the API supplies a reset time. Open a dated example when the exact release is already in the collection.
 - Preserve byte sizes from PyPI release metadata when available. Older snapshots still load. Redirected CLI output uses UTF-8 on Windows. Report writers reject hard-linked destinations.
 
 ## 0.5.0

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-rg7TNedd6hj4FLM8vHEX39RKX/FM6Og06UZD7NXh1+c='; img-src 'self' data:; font-src 'self'; connect-src https://pypi.org; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-6xiyV7BtIZob96DLo2xg2FJJFMqqzqHxOSUcBd8Q/rM='; img-src 'self' data:; font-src 'self'; connect-src https://pypi.org; base-uri 'none'; form-action 'none';">
 <title>WheelWindow | Python wheel release history</title>
 <meta name="description" content="Compare public PyPI releases for your platforms. See when wheels arrived, try a different wait time and trace repeated gaps to the files.">
 <!-- social -->
@@ -3392,7 +3392,20 @@ async function readMetadata(url, signal, {accept = "application/json", missing =
     headers, signal, credentials:"omit", redirect:"error", referrerPolicy:"no-referrer", cache:"no-store"
   });
   if (response.status === 404) throw Error(missing);
-  if (github && [403,429].includes(response.status)) throw Error("rate");
+  if (github && [403,429].includes(response.status)) {
+    // A 403 alone does not establish a rate limit. Use only explicit reset hints.
+    const error = Error("rate");
+    const remaining = response.headers.get("X-RateLimit-Remaining");
+    const reset = response.headers.get("X-RateLimit-Reset");
+    const delay = response.headers.get("Retry-After");
+    const now = Date.now();
+    const resume = Math.max(
+      remaining === "0" && /^\d{1,12}$/.test(reset) ? Number(reset) * 1000 : 0,
+      /^\d{1,5}$/.test(delay) ? now + Number(delay) * 1000 : 0
+    );
+    if (resume > now && resume <= now + 86400000) error.resume = resume;
+    throw error;
+  }
   if (response.status !== 200) throw Error("network");
   if (!response.headers.get("Content-Type")?.includes("json") || !response.body) throw Error("format");
   const reader = response.body.getReader();

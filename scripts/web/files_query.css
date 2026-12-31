@@ -8,6 +8,7 @@
 #fillExample { color:var(--iris); padding-inline:3px; margin:3px 0 12px }
 #disclosure { border-top:1px solid var(--line); padding-top:14px }
 #lookupForm #formError { color:var(--berry); font-weight:500; margin-top:14px; padding:10px 12px; background:var(--blush); border-radius:8px }
+#openSaved { color:var(--iris); margin-top:6px; padding-inline:3px; max-width:100%; white-space:normal; text-align:start }
 .submit-line { display:flex; gap:10px; justify-content:flex-end; margin-top:20px }
 .submit-line button { min-height:39px; padding-inline:18px }
 @media(max-width:490px) {

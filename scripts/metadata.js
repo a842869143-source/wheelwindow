@@ -6,7 +6,20 @@ async function readMetadata(url, signal, {accept = "application/json", missing =
     headers, signal, credentials:"omit", redirect:"error", referrerPolicy:"no-referrer", cache:"no-store"
   });
   if (response.status === 404) throw Error(missing);
-  if (github && [403,429].includes(response.status)) throw Error("rate");
+  if (github && [403,429].includes(response.status)) {
+    // A 403 alone does not establish a rate limit. Use only explicit reset hints.
+    const error = Error("rate");
+    const remaining = response.headers.get("X-RateLimit-Remaining");
+    const reset = response.headers.get("X-RateLimit-Reset");
+    const delay = response.headers.get("Retry-After");
+    const now = Date.now();
+    const resume = Math.max(
+      remaining === "0" && /^\d{1,12}$/.test(reset) ? Number(reset) * 1000 : 0,
+      /^\d{1,5}$/.test(delay) ? now + Number(delay) * 1000 : 0
+    );
+    if (resume > now && resume <= now + 86400000) error.resume = resume;
+    throw error;
+  }
   if (response.status !== 200) throw Error("network");
   if (!response.headers.get("Content-Type")?.includes("json") || !response.body) throw Error("format");
   const reader = response.body.getReader();
